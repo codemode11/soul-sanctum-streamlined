@@ -1,0 +1,85 @@
+{
+  "durationSec": 264.274,
+  "sceneStarts": [
+    0,
+    47.944,
+    87.224,
+    133.08,
+    178.936,
+    231.512
+  ],
+  "beatTimes": {
+    "10": {
+      "absStart": 204.63400000000001,
+      "absEnd": 230.36200000000002,
+      "localStart": 25.697999999999997,
+      "localEnd": 51.426
+    },
+    "11": {
+      "absStart": 232.262,
+      "absEnd": 246.182,
+      "localStart": 0.75,
+      "localEnd": 14.67
+    },
+    "12": {
+      "absStart": 247.082,
+      "absEnd": 259.874,
+      "localStart": 15.57,
+      "localEnd": 28.362000000000002
+    },
+    "01": {
+      "absStart": 4.35,
+      "absEnd": 16.83,
+      "localStart": 4.35,
+      "localEnd": 16.83
+    },
+    "02": {
+      "absStart": 17.729999999999997,
+      "absEnd": 46.794,
+      "localStart": 17.729999999999997,
+      "localEnd": 46.794
+    },
+    "03": {
+      "absStart": 48.694,
+      "absEnd": 66.334,
+      "localStart": 0.75,
+      "localEnd": 18.39
+    },
+    "04": {
+      "absStart": 67.23400000000001,
+      "absEnd": 86.074,
+      "localStart": 19.29,
+      "localEnd": 38.129999999999995
+    },
+    "05": {
+      "absStart": 87.974,
+      "absEnd": 107.078,
+      "localStart": 0.75,
+      "localEnd": 19.854
+    },
+    "06": {
+      "absStart": 107.97800000000001,
+      "absEnd": 131.93,
+      "localStart": 20.753999999999998,
+      "localEnd": 44.706
+    },
+    "07": {
+      "absStart": 133.83,
+      "absEnd": 152.502,
+      "localStart": 0.75,
+      "localEnd": 19.422
+    },
+    "08": {
+      "absStart": 153.40200000000002,
+      "absEnd": 177.786,
+      "localStart": 20.322,
+      "localEnd": 44.706
+    },
+    "09": {
+      "absStart": 179.686,
+      "absEnd": 203.734,
+      "localStart": 0.75,
+      "localEnd": 24.798
+    }
+  }
+}

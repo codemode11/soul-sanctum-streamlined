@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        try {
+          var h = location.hostname;
+          if (h !== 'localhost' && h !== '127.0.0.1' && h.indexOf('ais-dev-') !== 0) return;
+          if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.addEventListener('message', function (e) {
+              if (e.data && e.data.type === 'SANCTUM_SW_EVICTED') location.reload();
+            });
+            navigator.serviceWorker.getRegistrations().then(function (regs) {
+              if (!regs || !regs.length) return;
+              Promise.all(regs.map(function (r) { return r.unregister(); })).then(function () {
+                var clearCaches = 'caches' in window
+                  ? caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); })
+                  : Promise.resolve();
+                clearCaches.finally(function () {
+                  if (!sessionStorage.getItem('ss_sw_killed_v3')) {
+                    sessionStorage.setItem('ss_sw_killed_v3', '1');
+                    location.reload();
+                  }
+                });
+              });
+            });
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1A110B" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Soul Sanctum" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="google-site-verification" content="mZoT6bZHzZGp9tNJBFsmaIS0uV1b9ZMZKwXtjrWKcjw" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://soul-sanctum.vercel.app/" />
+    <title>Soul Sanctum – Daily Mass Readings, Prayers &amp; Catechism</title>
+    <meta name="description" content="Pray the Daily Mass Readings, Divine Office, Rosary, Treasury of Prayers, Saint of the Day, Catechism, and 2,000-year Church History on Soul Sanctum." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Soul Sanctum" />
+    <meta property="og:url" content="https://soul-sanctum.vercel.app/" />
+    <meta property="og:title" content="Soul Sanctum – Daily Mass Readings, Prayers &amp; Catechism" />
+    <meta property="og:description" content="Pray the Daily Mass Readings, Divine Office, Rosary, Treasury of Prayers, Saint of the Day, Catechism, and 2,000-year Church History on Soul Sanctum." />
+    <meta property="og:image" content="https://soul-sanctum.vercel.app/images/sacred-art/eucharistic_adoration_altar.jpg" />
+    <meta property="og:image:width" content="1000" />
+    <meta property="og:image:height" content="667" />
+    <meta property="og:image:alt" content="Soul Sanctum – Catholic Daily Companion and Liturgical Treasury" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Soul Sanctum – Daily Mass Readings, Prayers &amp; Catechism" />
+    <meta name="twitter:description" content="Pray the Daily Mass Readings, Divine Office, Rosary, Treasury of Prayers, Saint of the Day, Catechism, and 2,000-year Church History on Soul Sanctum." />
+    <meta name="twitter:image" content="https://soul-sanctum.vercel.app/images/sacred-art/eucharistic_adoration_altar.jpg" />
+    <meta name="twitter:image:alt" content="Soul Sanctum – Catholic Daily Companion and Liturgical Treasury" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://soul-sanctum.vercel.app/#website",
+            "name": "Soul Sanctum",
+            "alternateName": "Soul Sanctum Catholic Companion",
+            "url": "https://soul-sanctum.vercel.app/",
+            "inLanguage": "en",
+            "description": "Catholic daily companion featuring Daily Mass Readings, Liturgy of the Hours, Saint of the Day, Catechism, Treasury of Prayers, Holy Mass Live, and 2,000-year Church History."
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://soul-sanctum.vercel.app/#webapp",
+            "name": "Soul Sanctum",
+            "url": "https://soul-sanctum.vercel.app/",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "All",
+            "inLanguage": "en",
+            "image": "https://soul-sanctum.vercel.app/images/sacred-art/eucharistic_adoration_altar.jpg",
+            "description": "Pray the Daily Mass Readings, Divine Office, Rosary, Treasury of Prayers, Saint of the Day, Catechism, and 2,000-year Church History on Soul Sanctum.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Daily Catholic Mass Readings with audio proclamation",
+              "Liturgy of the Hours (Divine Office)",
+              "Saint of the Day biographies and intercession",
+              "Treasury of 98 bilingual English and Latin Catholic prayers with indulgences",
+              "Catechism of the Catholic Church and Magisterium AI",
+              "2,000-year Catholic Church History Timeline and 21 Ecumenical Councils",
+              "Live Holy Mass and 24/7 Eucharistic Adoration streams",
+              "Patristic Bible Commentary and Scripture Memory Flashcards"
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.cdnfonts.com/css/trajan-pro" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/calluna" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-stone-950 text-stone-900 antialiased selection:bg-amber-200 selection:text-amber-900">
+    <div id="root"></div>
+    <script src="https://www.vaticannews.va/widget.js" async></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

@@ -1,0 +1,6 @@
+# Raw source music & local FFmpeg scripts used only when rendering new reels
+.eucharistic_hymns/
+
+# Local workspace metadata and temporary audit files
+.aistudio/
+_tmp_*
