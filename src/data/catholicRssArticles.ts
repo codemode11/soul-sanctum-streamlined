@@ -222,47 +222,47 @@ export interface HeroRightArticleConfig {
 
 export const HERO_RIGHT_ARTICLES: HeroRightArticleConfig[] = [
   {
-    id: 'ewtn-jubilee-year-our-lady-of-guadalupe',
-    sourceId: 'catholic-exchange',
-    sourceName: 'Catholic Exchange',
-    title: 'God’s Radical Humility and the Manger',
-    author: 'Catholic Exchange',
-    byline: 'by Catholic Exchange',
-    link: 'https://catholicexchange.com/gods-radical-humility-and-the-manger/',
-    publishedDate: 'December 16, 2026',
-    readTime: '5 min read',
-    summary: 'Pope Leo XIV has granted a special Jubilee Year honoring Our Lady of Guadalupe, marking the 50th anniversary of the basilica’s dedication and offering the faithful plenary indulgences and spiritual renewal.',
-    imageUrl: 'https://catholicexchange.com/wp-content/uploads/2026/12/Bartolome_Esteban_Murillo_-_The_Nativity_-_Google_Art_Project-1024x532.jpg',
+    id: 'ci-relic-christs-manger-rome-incarnation',
+    sourceId: 'catholic-insight',
+    sourceName: 'Catholic Insight',
+    title: 'Relic of Christ’s manger, preserved in Rome, makes tangible the Incarnation',
+    author: 'Hannah Brockhaus',
+    byline: 'by Hannah Brockhaus',
+    link: 'https://www.catholicworldreport.com/2026/12/23/relic-of-christs-manger-preserved-in-rome-makes-tangible-the-incarnation/',
+    publishedDate: 'December 23, 2026',
+    readTime: '6 min read',
+    summary: 'The relic of the Holy Crib (Sacra Culla) has been venerated in the Papal Basilica of St. Mary Major in Rome since the seventh century, making the historical humility of Bethlehem tangible for pilgrims.',
+    imageUrl: 'https://cdn.ewtn.com/v1/ecf768a0-f8bf-4e35-b0f2-125e5f047b58?w=1400&h=900&fit=cover&g=face&f=auto&q=82',
     imagePosition: 'object-center',
     isLead: true
   },
   {
-    id: 'wof-american-marvel-miguel-cabrera-tilma',
-    sourceId: 'ewtn-news',
-    sourceName: 'EWTN News',
-    title: 'The hidden message in the ancient ‘O Antiphons’ of Advent',
-    author: 'Margaret Peppiatt',
-    byline: 'by Katie Yoder',
-    link: 'https://www.ewtnnews.com/world/us/the-hidden-message-in-the-ancient-o-antiphons-of-advent',
-    publishedDate: 'December 17, 2026',
-    readTime: '6 min read',
-    summary: 'In 1751, master Baroque painter Miguel Cabrera and six fellow artists inspected St. Juan Diego’s tilma up close—and concluded its inexplicable beauty and preservation exceeded all human artistry.',
-    imageUrl: 'https://cdn.ewtn.com/v1/images/shutterstock-333608246?w=3840&h=2160&fit=cover&f=auto&q=80',
-    imagePosition: 'object-top'
+    id: 'ci-why-christmas-matters-george-weigel',
+    sourceId: 'catholic-insight',
+    sourceName: 'Catholic Insight',
+    title: 'Why Christmas matters',
+    author: 'George Weigel',
+    byline: 'by George Weigel',
+    link: 'https://www.catholicworldreport.com/2026/12/23/why-christmas-matters/',
+    publishedDate: 'December 23, 2026',
+    readTime: '5 min read',
+    summary: 'Culturally overshadowed by Christmas, Easter remains the critical climax of salvation history—yet Christmas anchors the Christian faith in real world history through the mystery of the Incarnation.',
+    imageUrl: 'https://www.catholicworldreport.com/wp-content/uploads/2019/12/Botticelli_Nativity.jpg',
+    imagePosition: 'object-center'
   },
   {
-    id: 'ewtn-mother-mary-magdalene-virgin-mary-zero-ad',
+    id: 'aleteia-meditate-joy-christmas-st-ephrem',
     sourceId: 'aleteia',
     sourceName: 'Aleteia',
-    title: 'Russia and Ukraine agree to Christmas ceasefires',
-    author: 'Daniel Esparza',
-    byline: 'by Daniel Esparza',
-    link: 'https://aleteia.org/2026/12/15/russia-and-ukraine-agree-to-christmas-ceasefires/',
-    publishedDate: 'December 15, 2026',
+    title: 'Meditate on the joy of Christmas with St. Ephrem',
+    author: 'Philip Kosloski',
+    byline: 'by Philip Kosloski',
+    link: 'https://aleteia.org/2026/12/21/meditate-on-the-joy-of-christmas-with-st-ephrem/',
+    publishedDate: 'December 21, 2026',
     readTime: '4 min read',
-    summary: 'Actress Deva Cassel—whose mother, Monica Bellucci, portrayed Mary Magdalene in Mel Gibson’s The Passion of the Christ—reflects on portraying the Blessed Virgin Mary in Zero A.D.: The Birth of Christ.',
-    imageUrl: 'https://img.aleteia.org/tr:w-1200,h-675,q-75/2026/09/000_B73H89E-scaled.jpg',
-    imagePosition: 'object-center'
+    summary: 'Known across Christian antiquity as the “Harp of the Holy Spirit,” St. Ephrem the Syrian poured forth his overflowing wonder at the Nativity in radiant, melodious hymns of Christmas joy.',
+    imageUrl: 'https://img.aleteia.org/tr:w-1200,h-675,q-80/uploads/2021/06/WEB3-SAINT-EPHREM-THE-SYRIAN-XSAINT-PD.jpg',
+    imagePosition: 'object-top'
   }
 ];
 
@@ -311,6 +311,50 @@ export function matchesRequestedCatholicArticle(
 
   const lowerTitle = normalizeMatchText(article.title || '');
   const normLink = normalizeMatchUrl(article.link || '');
+
+  if (
+    requestedId === 'ci-pope-leo-christmas-search-lost-humanity' ||
+    requestedId.includes('search-for-lost-humanity')
+  ) {
+    return (
+      article.id === 'ci-pope-leo-christmas-search-lost-humanity' ||
+      normLink.includes('pope-leo-xiv-christmas-reveals-gods-search-for-lost-humanity') ||
+      lowerTitle.includes('christmas reveals god')
+    );
+  }
+
+  if (
+    requestedId === 'ci-relic-christs-manger-rome-incarnation' ||
+    requestedId.includes('relic-of-christs-manger')
+  ) {
+    return (
+      article.id === 'ci-relic-christs-manger-rome-incarnation' ||
+      normLink.includes('relic-of-christs-manger-preserved-in-rome') ||
+      lowerTitle.includes('relic of christ')
+    );
+  }
+
+  if (
+    requestedId === 'ci-why-christmas-matters-george-weigel' ||
+    requestedId.includes('why-christmas-matters')
+  ) {
+    return (
+      article.id === 'ci-why-christmas-matters-george-weigel' ||
+      normLink.includes('why-christmas-matters') ||
+      lowerTitle === 'why christmas matters'
+    );
+  }
+
+  if (
+    requestedId === 'aleteia-meditate-joy-christmas-st-ephrem' ||
+    requestedId.includes('meditate-on-the-joy-of-christmas-with-st-ephrem')
+  ) {
+    return (
+      article.id === 'aleteia-meditate-joy-christmas-st-ephrem' ||
+      normLink.includes('meditate-on-the-joy-of-christmas-with-st-ephrem') ||
+      lowerTitle.includes('meditate on the joy of christmas with st ephrem')
+    );
+  }
 
   if (
     requestedId === 'spc-one-who-is-coming-advent-3' ||
@@ -927,7 +971,89 @@ When humanity forgets that its existence, reason, and relational capacity are gi
     categories: ['Theology', 'Magisterium', 'St. Augustine', 'University of Notre Dame'],
     isFullContentLoaded: true
   },
-  // Third Sunday of Advent (Gaudete Sunday) — Featured Main Story (St. Paul Center / Dr. Scott Hahn)
+  // Christmas Hero Main Story — Catholic Insight (Victoria Cardiel)
+  {
+    id: 'ci-pope-leo-christmas-search-lost-humanity',
+    sourceId: 'catholic-insight',
+    sourceName: 'Catholic Insight',
+    title: 'Pope Leo XIV: Christmas reveals God’s search for lost humanity',
+    author: 'Victoria Cardiel',
+    publishedDate: 'December 23, 2026',
+    readTime: '5 min read',
+    summary: 'In his final general audience before Christmas, Pope Leo XIV reflected on the mystery of the Incarnation and God’s loving desire to draw near and search for lost humanity.',
+    content: `In his final general audience before Christmas, Pope Leo XIV dedicated his catechesis to the awe-inspiring mystery of the Incarnation—inviting pilgrims gathered in Rome and faithful around the world to contemplate Christmas as the revelation of God’s tireless search for lost humanity.
+
+Reflecting on the birth of Christ in Bethlehem, the Holy Father contrasted the Christian revelation with ancient philosophical visions of a distant, unmoved divinity. God is not indifferent to the suffering, frailty, or wandering of His creatures. Because God is an overflowing abundance of love, He chooses not to remain aloof in inaccessible glory; instead, He steps out in search of humanity like the shepherd going after the lost sheep.
+
+Drawing upon the timeless Christmas sermons of Saint Leo the Great, Pope Leo XIV reminded the faithful that human beings could never bridge the infinite chasm separating sin-wounded creation from the Creator by their own strength. Therefore, the Eternal Word humbled Himself, assumed our mortal flesh, and entered the poverty of a Bethlehem manger so that men and women might be lifted up to share in His divine life.
+
+“Christmas is the festival of divine closeness,” the Pope reflected, urging families not to let the noise of secular rush obscure the tender humility of the Christ Child wrapped in swaddling clothes. In the silence of the crib, believers discover a God who refuses to abandon anyone in darkness and who invites every heart to welcome His peace, mercy, and redeeming light.`,
+    link: 'https://www.catholicworldreport.com/2026/12/23/pope-leo-xiv-christmas-reveals-gods-search-for-lost-humanity/',
+    imageUrl: 'https://cdn.ewtn.com/v1/8bce1b4a-fb40-4636-bb0f-2cb96c2f52af?w=1800&h=1050&fit=cover&g=face&f=auto&q=85',
+    categories: ['Pope Leo XIV', 'Christmas', 'Incarnation', 'Catholic Insight'],
+    isFullContentLoaded: true
+  },
+  // Christmas Hero Right Story 1 — Catholic Insight (Hannah Brockhaus)
+  {
+    id: 'ci-relic-christs-manger-rome-incarnation',
+    sourceId: 'catholic-insight',
+    sourceName: 'Catholic Insight',
+    title: 'Relic of Christ’s manger, preserved in Rome, makes tangible the Incarnation',
+    author: 'Hannah Brockhaus',
+    publishedDate: 'December 23, 2026',
+    readTime: '6 min read',
+    summary: 'The relic of the Holy Crib (Sacra Culla) has been venerated in the Papal Basilica of St. Mary Major in Rome since the seventh century, making the historical humility of Bethlehem tangible for pilgrims.',
+    content: `Beneath the high altar of the Papal Basilica of Saint Mary Major in Rome rests one of Christendom’s most moving treasures: the Sacra Culla, or Holy Crib—five slender pieces of ancient sycamore wood traditionally venerated as fragments of the manger in which the Blessed Virgin Mary laid the newborn Jesus in Bethlehem.
+
+Brought to Rome from the Holy Land in the mid-seventh century during the pontificate of Pope Theodore I, the sacred wood has been preserved and honored for more than thirteen centuries inside the oldest Marian basilica of the West, which itself came to be known as “Saint Mary at the Crib” (Sancta Maria ad Praesepium). Today, the fragments are enshrined within a gleaming nineteenth-century crystal and silver cradle-shaped reliquary crowned by a golden statue of the Christ Child.
+
+For pilgrims kneeling in the quiet Confession Chapel below the basilica’s nave—especially during the days of Christmas—the relic transforms the Nativity from an abstract story into concrete history. Church leaders at the basilica note that gazing upon the worn wood brings the reality of the Incarnation close enough to touch: the Eternal Son of God truly entered time, geography, and material poverty for our salvation.`,
+    link: 'https://www.catholicworldreport.com/2026/12/23/relic-of-christs-manger-preserved-in-rome-makes-tangible-the-incarnation/',
+    imageUrl: 'https://cdn.ewtn.com/v1/ecf768a0-f8bf-4e35-b0f2-125e5f047b58?w=1400&h=900&fit=cover&g=face&f=auto&q=82',
+    categories: ['Holy Crib', 'St. Mary Major', 'Christmas', 'Catholic Insight'],
+    isFullContentLoaded: true
+  },
+  // Christmas Hero Right Story 2 — Catholic Insight (George Weigel)
+  {
+    id: 'ci-why-christmas-matters-george-weigel',
+    sourceId: 'catholic-insight',
+    sourceName: 'Catholic Insight',
+    title: 'Why Christmas matters',
+    author: 'George Weigel',
+    publishedDate: 'December 23, 2026',
+    readTime: '5 min read',
+    summary: 'Culturally overshadowed by Christmas, Easter remains the critical climax of salvation history—yet Christmas anchors the Christian faith in real world history through the mystery of the Incarnation.',
+    content: `Culturally overshadowed by Christmas, Easter is nevertheless the critical moment of the Church’s year of grace. Everything before Easter leads toward it, and everything after Easter flows from it—for as Saint Paul declares, the truth of Christianity rests upon the bodily Resurrection of Jesus Christ. Yet Christmas matters profoundly because without the Incarnation celebrated at Bethlehem, there would be no Cross, no empty tomb, and no definitive bridge between heaven and earth.
+
+Drawing upon the Gospel of Saint Luke and the theological reflections of Pope Benedict XVI, George Weigel underscores that the Nativity anchors Christian faith firmly in real world history. Luke does not begin with “once upon a time”; he names Caesar Augustus and Quirinius, governor of Syria, situating the birth of Israel’s Messiah squarely within the concrete currents of human affairs.
+
+Furthermore, Christmas overcomes the crushing sense of “divine distance.” Jesus is not merely a wise moral teacher or distant prophet—He is Emmanuel, God-with-us. Born in a humble stable and announced first to lowly shepherds, the Christ Child turns worldly notions of power and prestige upside down, revealing that divine love has entered our world in flesh and blood to redeem human history from within.`,
+    link: 'https://www.catholicworldreport.com/2026/12/23/why-christmas-matters/',
+    imageUrl: 'https://www.catholicworldreport.com/wp-content/uploads/2019/12/Botticelli_Nativity.jpg',
+    categories: ['Christmas', 'Theology', 'George Weigel', 'Catholic Insight'],
+    isFullContentLoaded: true
+  },
+  // Christmas Hero Right Story 3 — Aleteia (Philip Kosloski)
+  {
+    id: 'aleteia-meditate-joy-christmas-st-ephrem',
+    sourceId: 'aleteia',
+    sourceName: 'Aleteia',
+    title: 'Meditate on the joy of Christmas with St. Ephrem',
+    author: 'Philip Kosloski',
+    publishedDate: 'December 21, 2026',
+    readTime: '4 min read',
+    summary: 'Known across Christian antiquity as the “Harp of the Holy Spirit,” St. Ephrem the Syrian poured forth his overflowing wonder at the Nativity in radiant, melodious hymns of Christmas joy.',
+    content: `Have you ever experienced a joy so deep that you could not keep it contained inside? Musicians, poets, and believers across the centuries have known that irrepressible impulse to break into song when encountering beauty beyond words. Few saints expressed the sheer wonder of the Nativity more luminously than Saint Ephrem the Syrian (306–373), the fourth-century deacon and Doctor of the Church revered across East and West as the “Harp of the Holy Spirit.”
+
+In his beloved Hymns on the Nativity, Saint Ephrem meditates with childlike awe on the astonishing paradox of Bethlehem: the Creator who holds the universe in the palm of His hand now rests as an infant in the Virgin Mary’s arms; the Bread of Life is laid in a feeding trough; the ancient Sun of Righteousness rises gently in the stillness of winter night.
+
+Saint Ephrem invites every Christian preparing for Christmas to set aside anxiety and join heaven and earth in grateful melody: “This is the day that gladdened the prophets, kings, and priests—for in it were their words fulfilled, and thus were they indeed performed! Today the Virgin brought forth Emmanuel in Bethlehem. The word that Isaiah spoke came into being today.” Meditating slowly on Ephrem’s Nativity hymns awakens the contemplative joy that lies at the very heart of Christmas.`,
+    link: 'https://aleteia.org/2026/12/21/meditate-on-the-joy-of-christmas-with-st-ephrem/',
+    imageUrl: 'https://img.aleteia.org/tr:w-1200,h-675,q-80/uploads/2021/06/WEB3-SAINT-EPHREM-THE-SYRIAN-XSAINT-PD.jpg',
+    categories: ['Christmas', 'St. Ephrem', 'Spirituality', 'Aleteia'],
+    isFullContentLoaded: true
+  },
+  // Third Sunday of Advent (Gaudete Sunday) — Archive Story (St. Paul Center / Dr. Scott Hahn)
   {
     id: 'spc-one-who-is-coming-advent-3',
     sourceId: 'st-paul-center',

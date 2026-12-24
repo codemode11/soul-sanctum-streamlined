@@ -71,6 +71,7 @@ import {
   handleCatholicCinemaArchiveSearch,
   handleCatholicCinemaResolve,
 } from './src/utils/catholicCinemaServer.js';
+import { getSaintForDate } from './src/data/saints';
 
 app.get('/api/catholic-radio/directory', handleCatholicRadioDirectory);
 app.get('/api/catholic-cinema/archive', handleCatholicCinemaArchiveSearch);
@@ -89,6 +90,8 @@ function registerStandaloneReelRoutes(cfg: {
   mp4Label: string;
   caption: string;
   ver?: number;
+  backHref?: string;
+  backLabel?: string;
 }) {
   const v = cfg.ver ?? 1;
   app.get(`/downloads/${cfg.mp4Name}`, (req, res) => {
@@ -221,6 +224,7 @@ function registerStandaloneReelRoutes(cfg: {
       <div class="btn-row">
         <a class="btn btn-primary" href="/downloads/${cfg.mp4Name}?download=1&amp;v=${v}" download="${cfg.downloadFilename}" data-stream-url="/downloads/${cfg.mp4Name}?stream=1&amp;v=${v}" data-filename="${cfg.downloadFilename}" onclick="return downloadReel(event, this)">${esc(cfg.mp4Label)}</a>
         <a class="btn btn-gold" href="/downloads/${cfg.posterName}?download=1&amp;v=${v}" download="${cfg.posterDownloadFilename}">Download Cover Image</a>
+        ${cfg.backHref ? `<a class="btn btn-secondary" href="${esc(cfg.backHref)}">${esc(cfg.backLabel || 'Browse Series')}</a>` : ''}
       </div>
       <div class="card">
         <div class="label">Ready-to-Post Reel Caption &amp; Hashtags</div>
@@ -4643,8 +4647,397 @@ app.get('/catherine-reel', (_req, res) => {
   res.redirect(302, '/catherine-of-siena-eucharistic-miracle-reel');
 });
 
+registerStandaloneReelRoutes({
+  slug: 'chiaravalle-bosco-eucharistic-miracle-reel',
+  mp4Name: 'chiaravalle-bosco-eucharistic-miracle-reel.mp4',
+  posterName: 'chiaravalle-bosco-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Chiaravalle-Bosco-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Chiaravalle-Bosco-Cover.jpg',
+  pageTitle: 'St. Bernard of Clairvaux & St. John Bosco — Eucharistic Miracles (1135 & 1848) | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'St. Bernard of Clairvaux & St. John Bosco (1135 & 1848)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>César Franck’s <em>Panis Angelicus</em></strong> and illustrated with <strong>five unique Caravaggio-and-Rembrandt-style sacred oil paintings</strong>—recounting Saint Bernard of Clairvaux confronting the schismatic Duke of Aquitaine with the Blessed Sacrament in 1135 AD, bringing him to his knees in repentance, and Saint John Bosco miraculously multiplying eight Sacred Hosts in 1848 so 360 youth in Turin could receive Holy Communion.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 40s • 7.0 MB)',
+  ver: 1,
+  caption: `St. Bernard of Clairvaux & St. John Bosco — Power of the Real Presence (1135 & 1848)
+
+In the twelfth century, Saint Bernard of Clairvaux traveled to Aquitaine to reconcile a proud, excommunicated duke who refused to enter the church. During Holy Mass, Bernard consecrated the Sacred Host upon the golden paten, stepped outside the abbey door, and warned him that the Lord and Judge of souls stood before him. Overwhelmed by an unseen divine force, the duke fell weeping to his knees in repentance.
+
+Seven centuries later, during Holy Mass for the Feast of the Annunciation in 1848, Saint John Bosco discovered only eight Sacred Hosts remained in the ciborium for 360 waiting youth in Turin. Trusting in the Bread of Angels, Don Bosco began distributing Holy Communion—and the Hosts multiplied continuously until every boy received Our Lord.
+
+Closing Prayer:
+Lord Jesus Christ, Who humbled a rebellious ruler in Aquitaine and multiplied Your Sacred Body for the youth of Turin, break every hardness in our hearts, satisfy our deepest hunger at Your altar, and keep us faithful to Your Real Presence forever. Amen.
+
+Music: César Franck — Panis Angelicus
+
+#EucharisticMiraclesOfTheWorld #StBernardOfClairvaux #StJohnBosco #DonBosco #Aquitaine #Turin #PanisAngelicus #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/chiaravalle-reel', (_req, res) => {
+  res.redirect(302, '/chiaravalle-bosco-eucharistic-miracle-reel');
+});
+
+app.get('/clairvaux-reel', (_req, res) => {
+  res.redirect(302, '/chiaravalle-bosco-eucharistic-miracle-reel');
+});
+
+app.get('/bosco-reel', (_req, res) => {
+  res.redirect(302, '/chiaravalle-bosco-eucharistic-miracle-reel');
+});
+
+app.get('/chiaravalle-bosco-reel', (_req, res) => {
+  res.redirect(302, '/chiaravalle-bosco-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'st-gilles-du-gard-eucharistic-miracle-reel',
+  mp4Name: 'st-gilles-du-gard-eucharistic-miracle-reel.mp4',
+  posterName: 'st-gilles-du-gard-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-St-Gilles-du-Gard-720-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-St-Gilles-du-Gard-720-Cover.jpg',
+  pageTitle: 'St. Giles & Charles Martel — Miraculous Absolution at Mass (720 AD) | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'St. Giles & The Angel at Mass (720 AD)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Anton Bruckner’s <em>Locus Iste</em></strong> and illustrated with <strong>five unique Caravaggio-and-Rembrandt-style sacred oil paintings</strong>—recounting the 8th-century Eucharistic miracle at St. Gilles-du-Gard in Provence, where Frankish leader Charles Martel sought absolution for an unconfessed sin and an angel appeared beside the altar holding a parchment book whose ink faded away completely during Holy Mass.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 26s • 6.7 MB)',
+  ver: 1,
+  caption: `St. Giles & The Miraculous Absolution of Charles Martel at Mass (St. Gilles-du-Gard, France, 720 AD)
+
+In eighth-century Provence, the beloved hermit and abbot Saint Giles (Saint Egidio) lived in deep prayer inside a woodland grotto beside a gentle forest fawn.
+
+Before his victory at Poitiers, Frankish leader Charles Martel was crushed by remorse over a grievous unconfessed sin. Too ashamed to speak it aloud, he journeyed to St. Gilles-du-Gard begging the holy abbot for mercy. While Saint Giles offered Holy Mass, a radiant angel appeared beside the altar holding an open parchment book recording the hidden transgression—and as the Mass unfolded, the ink faded line by line until every word vanished in divine absolution.
+
+Closing Prayer:
+Lord Jesus Christ, Who blotted out a hidden sin before Your Eucharistic altar in St. Gilles-du-Gard, grant us humble courage for a sincere confession, wash every stain from our souls in Your Precious Blood, and lead us home to Your mercy forever. Amen.
+
+Music: Anton Bruckner — Locus Iste
+
+#EucharisticMiraclesOfTheWorld #StGiles #StEgidio #StGillesDuGard #CharlesMartel #Confession #LocusIste #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/egidio-reel', (_req, res) => {
+  res.redirect(302, '/st-gilles-du-gard-eucharistic-miracle-reel');
+});
+
+app.get('/egidio-eucharistic-miracle-reel', (_req, res) => {
+  res.redirect(302, '/st-gilles-du-gard-eucharistic-miracle-reel');
+});
+
+app.get('/st-giles-reel', (_req, res) => {
+  res.redirect(302, '/st-gilles-du-gard-eucharistic-miracle-reel');
+});
+
+app.get('/saint-giles-reel', (_req, res) => {
+  res.redirect(302, '/st-gilles-du-gard-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'dulmen-eucharistic-miracle-reel',
+  mp4Name: 'dulmen-eucharistic-miracle-reel.mp4',
+  posterName: 'dulmen-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Dulmen-Emmerich-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Dulmen-Emmerich-Cover.jpg',
+  pageTitle: 'Blessed Anne Catherine Emmerich — Sustained by the Eucharist Alone (1813 AD) | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Blessed Anne Catherine Emmerich (1813 AD)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>J. S. Bach’s <em>Jesu, Joy of Man’s Desiring</em></strong> and illustrated with <strong>five unique Caravaggio-and-Rembrandt-style sacred oil paintings</strong>—recounting the extraordinary life of Blessed Anne Catherine Emmerich in Dülmen, Germany: born in Westphalia in 1774, bearing the sacred stigmata at Agnetenberg monastery, and living for over ten years sustained solely by water and daily Holy Communion.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 27s • 6.0 MB)',
+  ver: 1,
+  caption: `Blessed Anne Catherine Emmerich — Sustained by the Holy Eucharist Alone (Dülmen, Germany, 1813 AD)
+
+Born into a humble farming family in Westphalia in 1774, Blessed Anne Catherine Emmerich entered the Augustinian monastery of Agnetenberg at Dülmen, where her deep union with the crucified Christ marked her with the sacred stigmata.
+
+When her monastery was closed and failing health confined her to bed, for over a decade she consumed no earthly food whatsoever—miraculously sustained entirely by water and daily reception of the Holy Eucharist. Examined by physicians and ecclesiastical authorities, she also dictated her visions of Christ and Our Lady to writer Clemens von Brentano, inspiring the rediscovery of the House of the Virgin Mary in Ephesus.
+
+Closing Prayer:
+Lord Jesus Christ, Who nourished Blessed Anne Catherine Emmerich by Your Sacred Body alone, grant us a deeper hunger for Your altar, patience in every trial, and unending fidelity to Your Eucharistic love forever. Amen.
+
+Music: J. S. Bach — Jesu, Joy of Man's Desiring
+
+#EucharisticMiraclesOfTheWorld #AnneCatherineEmmerich #Dulmen #Eucharist #Stigmata #EucharisticFast #JesuJoyOfMansDesiring #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/emmerich-reel', (_req, res) => {
+  res.redirect(302, '/dulmen-eucharistic-miracle-reel');
+});
+
+app.get('/dulmen-reel', (_req, res) => {
+  res.redirect(302, '/dulmen-eucharistic-miracle-reel');
+});
+
+app.get('/anne-catherine-emmerich-reel', (_req, res) => {
+  res.redirect(302, '/dulmen-eucharistic-miracle-reel');
+});
+
+app.get('/emmerich-eucharistic-miracle-reel', (_req, res) => {
+  res.redirect(302, '/dulmen-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'st-francis-assisi-eucharistic-lamb-reel',
+  mp4Name: 'st-francis-assisi-eucharistic-lamb-reel.mp4',
+  posterName: 'st-francis-assisi-eucharistic-lamb-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-St-Francis-Assisi-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-St-Francis-Assisi-Cover.jpg',
+  pageTitle: 'St. Francis of Assisi — The Reverence of the Eucharistic Lamb (1222 AD) | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'St. Francis & The Eucharistic Lamb (1222 AD)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>William Byrd’s <em>Ave Verum Corpus</em></strong> and illustrated with <strong>five unique Caravaggio-and-Rembrandt-style sacred oil paintings</strong>—recounting the 13th-century Franciscan chronicles of Saint Francis of Assisi, Lady Jacopa of the Sette Soli in Rome, and the little lambs at the Portiuncula recorded by Thomas of Celano and Saint Bonaventure bowing down on bended knees during the Consecration of Holy Mass.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 25s • 6.3 MB)',
+  ver: 2,
+  caption: `St. Francis of Assisi — The Reverence of the Eucharistic Lamb (Assisi & Rome, Italy, 1222 AD)
+
+Saint Francis of Assisi cherished a tender love for lambs, seeing in them a living image of Jesus Christ, the spotless Lamb of God. In Rome, he entrusted a little lamb to noble Lady Jacopa of the Sette Soli—which walked faithfully with her to church each morning and even gently nudged her awake if she overslept.
+
+Later at the Portiuncula in Assisi, another sheep learned to enter the chapel during the Divine Office and bow before the altar of the Virgin Mary. As Thomas of Celano and Saint Bonaventure recorded, during Holy Mass at the Consecration and Elevation of the Sacred Host, the little lamb knelt down on bended knees in silent adoration of the Blessed Sacrament.
+
+Closing Prayer:
+Lord Jesus Christ, spotless Lamb of God Whom all creation instinctively adores, forgive our coldness at Your altar, awaken in us the humble reverence of Saint Francis of Assisi, and draw every heart to love Your Real Presence forever. Amen.
+
+Music: William Byrd — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #StFrancisOfAssisi #Assisi #Portiuncula #AgnusDei #EucharisticMiracle #AveVerumCorpus #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/francis-assisi-reel', (_req, res) => {
+  res.redirect(302, '/st-francis-assisi-eucharistic-lamb-reel');
+});
+
+app.get('/st-francis-reel', (_req, res) => {
+  res.redirect(302, '/st-francis-assisi-eucharistic-lamb-reel');
+});
+
+app.get('/eucharistic-lamb-reel', (_req, res) => {
+  res.redirect(302, '/st-francis-assisi-eucharistic-lamb-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'paris-frossard-eucharistic-miracle-reel',
+  mp4Name: 'paris-frossard-eucharistic-miracle-reel.mp4',
+  posterName: 'paris-frossard-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Paris-Andre-Frossard-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Paris-Andre-Frossard-Cover.jpg',
+  pageTitle: 'Paris, France (1935 AD) — André Frossard Before the Blessed Sacrament | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Paris, France — André Frossard (1935 AD)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gabriel Fauré’s <em>Cantique de Jean Racine</em></strong> and illustrated with <strong>five unique Caravaggio-and-Rembrandt-style sacred oil paintings</strong>—recounting the July 8, 1935 instantaneous conversion of French atheist writer André Frossard in a Latin Quarter chapel of Paris before the Blessed Sacrament, chronicled in his classic testimony <em>God Exists. I Have Met Him</em>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 18s • 5.7 MB)',
+  ver: 1,
+  caption: `Paris, France (July 8, 1935) — The Instantaneous Conversion of André Frossard
+
+On the morning of July 8, 1935, militant atheist writer André Frossard entered a quiet chapel in the Latin Quarter of Paris simply to look for a friend. Standing near the entrance while unaware that he was directly before the Eucharistic Tabernacle, his lifelong skepticism dissolved in a single instant.
+
+Struck by an overwhelming, radiant presence and a gentle sweetness capable of breaking the hardest heart, he knew with absolute clarity that God existed, that Christ was truly present, and that the Holy Eucharist was the humble way chosen by Divine Charity—later testifying in his classic book, "God Exists. I Have Met Him."
+
+Closing Prayer:
+Lord Jesus Christ, radiant Light hidden in the Sacred Host, just as You overwhelmed André Frossard in a moment of mercy, pierce our doubts with Your gentle grace and draw every wandering heart to Your altar forever. Amen.
+
+Music: Gabriel Fauré — Cantique de Jean Racine
+
+#EucharisticMiraclesOfTheWorld #AndreFrossard #Paris #LatinQuarter #GodExistsIHaveMetHim #EucharisticConversion #RealPresence #CantiqueDeJeanRacine #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/frossard-reel', (_req, res) => {
+  res.redirect(302, '/paris-frossard-eucharistic-miracle-reel');
+});
+
+app.get('/andre-frossard-reel', (_req, res) => {
+  res.redirect(302, '/paris-frossard-eucharistic-miracle-reel');
+});
+
+app.get('/paris-eucharistic-miracle-reel', (_req, res) => {
+  res.redirect(302, '/paris-frossard-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'plock-st-faustina-eucharistic-miracle-reel',
+  mp4Name: 'plock-st-faustina-eucharistic-miracle-reel.mp4',
+  posterName: 'plock-st-faustina-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Plock-St-Faustina-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Plock-St-Faustina-Cover.jpg',
+  pageTitle: 'Płock, Poland (1931 AD) — St. Faustina Kowalska & The Eucharistic Rays of Divine Mercy | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Płock, Poland — St. Faustina Kowalska (1931 AD)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Wolfgang Amadeus Mozart’s <em>Ave Verum Corpus</em></strong> and illustrated with <strong>five unique Caravaggio-and-Rembrandt-style sacred oil paintings</strong>—recounting the February 22, 1931 apparition in Płock, Poland, and the luminous Eucharistic rays of Divine Mercy flowing from Jesus’s Sacred Heart recorded in the Diary of Saint Faustina Kowalska.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 24s • 5.8 MB)',
+  ver: 1,
+  caption: `Płock, Poland (February 22, 1931) — St. Faustina Kowalska & The Eucharistic Rays of Divine Mercy
+
+On February 22, 1931, in her humble convent cell in Płock, Poland, Sister Faustina Kowalska beheld Jesus Christ clothed in a radiant white garment, His right hand raised in blessing. From His pierced Heart emanated two great rays: one pale, signifying the water that justifies souls, and one red, the blood that is their life.
+
+Throughout her Diary, Saint Faustina frequently recorded witnessing luminous rays pouring directly from the Sacred Host during prayer—revealing the Holy Eucharist as the living fountain of Divine Mercy sustaining souls through every trial.
+
+Closing Prayer:
+Lord Jesus Christ, living Fountain of Divine Mercy hidden in the Sacred Host, pour upon our darkened world the pale and crimson rays of Your Sacred Heart, and strengthen us to pray always, "Jesus, I trust in You." Amen.
+
+Music: Wolfgang Amadeus Mozart — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #StFaustina #DivineMercy #Plock #KrakowLagiewniki #JesusITrustInYou #EucharisticMiracle #AveVerumCorpus #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/kowalska-reel', (_req, res) => {
+  res.redirect(302, '/plock-st-faustina-eucharistic-miracle-reel');
+});
+
+app.get('/st-faustina-reel', (_req, res) => {
+  res.redirect(302, '/plock-st-faustina-eucharistic-miracle-reel');
+});
+
+app.get('/plock-reel', (_req, res) => {
+  res.redirect(302, '/plock-st-faustina-eucharistic-miracle-reel');
+});
+
+app.get('/plock-eucharistic-miracle-reel', (_req, res) => {
+  res.redirect(302, '/plock-st-faustina-eucharistic-miracle-reel');
+});
+
+app.get('/downloads/nativity-caravaggio-bouguereau.jpg', (req, res) => {
+  const candidates = [
+    path.resolve(__dirname, 'public', 'downloads', 'nativity-caravaggio-bouguereau.jpg'),
+    path.resolve(__dirname, 'dist', 'downloads', 'nativity-caravaggio-bouguereau.jpg'),
+  ];
+  const jpgPath = candidates.find((p) => fs.existsSync(p));
+  if (!jpgPath) {
+    res.status(404).type('text/plain').send('Image not found.');
+    return;
+  }
+  res.setHeader('Content-Type', 'image/jpeg');
+  if (req.query.download === '1') {
+    res.setHeader('Content-Disposition', 'attachment; filename="Nativity-of-Jesus-Caravaggio-Bouguereau.jpg"');
+  }
+  res.sendFile(jpgPath);
+});
+
+app.get('/nativity-painting', (_req, res) => {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.send(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Nativity of Jesus (Style of Caravaggio &amp; Bouguereau) | Soul Sanctum</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #091321; color: #f6f0e4; font-family: Georgia, "Times New Roman", serif; padding: 28px 18px 56px; display: flex; flex-direction: column; align-items: center; }
+    .wrap { width: 100%; max-width: 640px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+    .frame { width: 100%; max-width: 520px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(230, 198, 126, 0.45); box-shadow: 0 26px 70px rgba(0, 0, 0, 0.78); background: #000; }
+    img.art { width: 100%; height: auto; display: block; }
+    .eyebrow { font-size: 11.5px; letter-spacing: 0.22em; text-transform: uppercase; color: #e6c67e; }
+    h1 { margin: 0; font-size: 26px; color: #fbf7ef; }
+    p { margin: 0; font-size: 14.5px; line-height: 1.55; color: #cfd7e3; max-width: 540px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; border-radius: 9px; font-family: inherit; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .btn-gold { background: #e6c67e; color: #091321; }
+    .btn-secondary { background: #12233b; color: #f4efe6; border: 1px solid rgba(230, 198, 126, 0.35); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="/" style="display:inline-flex;align-items:center;text-decoration:none;" title="Return to Soul Sanctum">
+      <img src="/images/soul-sanctum-masthead-gold.png?v=8" alt="Soul Sanctum" style="height:28px;width:auto;" />
+    </a>
+    <div class="eyebrow">Sacred Art • Oil on Canvas Aesthetic</div>
+    <h1>The Nativity of Jesus</h1>
+    <p>In the combined tenebrist chiaroscuro of Caravaggio and figurative grace of William-Adolphe Bouguereau.</p>
+    <div class="frame">
+      <img class="art" src="/downloads/nativity-caravaggio-bouguereau.jpg" alt="The Nativity of Jesus in the style of Caravaggio and Bouguereau" />
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-gold" href="/downloads/nativity-caravaggio-bouguereau.jpg?download=1" download="Nativity-of-Jesus-Caravaggio-Bouguereau.jpg">Download Full-Resolution Painting</a>
+      <a class="btn btn-secondary" href="/">Back to Soul Sanctum</a>
+    </div>
+  </div>
+  </body>
+</html>`);
+});
+
+registerStandaloneReelRoutes({
+  slug: 'malestroit-eucharistic-miracle-reel',
+  mp4Name: 'malestroit-eucharistic-miracle-reel.mp4',
+  posterName: 'malestroit-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Malestroit-Mother-Yvonne-Aimee-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Malestroit-Cover.jpg',
+  pageTitle: 'Malestroit, France (1927–1941 AD) — Mother Yvonne-Aimée & The Rescued Host | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Malestroit, France — Mother Yvonne-Aimée (1927 AD)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong><em>O Salutaris Hostia</em></strong> and illustrated with <strong>five unique Caravaggio-and-Rembrandt-style sacred oil paintings</strong>—recounting the Eucharistic prodigies of Augustinian Hospitaller nun Mother Yvonne-Aimée of Malestroit, France, who saw a distant sacrilege near La Bradière on September 16, 1941 and sent her Guardian Angel to recover the bleeding Host upon a pine branch.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 18s • 5.6 MB)',
+  ver: 1,
+  caption: `Malestroit, France (1927–1941 AD) — Mother Yvonne-Aimée of Jesus & The Rescued Host
+
+Mother Yvonne-Aimée of Jesus, an Augustinian Hospitaller nun in Malestroit, Brittany, and decorated French Resistance heroine, possessed extraordinary mystical gifts centered wholly on the Real Presence of Christ in the Eucharist.
+
+On September 16, 1941, while praying near La Bradière, she perceived in an interior vision two men profaning a consecrated Host with an awl, causing blood to ooze from it. Urged by intense love for the suffering Savior, she instructed her Guardian Angel to retrieve the desecrated Host. Moments later, a luminous phenomenon manifested before eyewitnesses, placing the bleeding Host upon an evergreen pine branch—which was photographed and preserved under diocesan inquiry by the Diocese of Vannes.
+
+Closing Prayer:
+Lord Jesus Christ, meek Prisoner of the Tabernacle, forgive every coldness and outrage against Your Sacred Host, and grant us the ardent, watchful love of Mother Yvonne-Aimée to adore and console You forever. Amen.
+
+Music: O Salutaris Hostia
+
+#EucharisticMiraclesOfTheWorld #Malestroit #MotherYvonneAimee #LaBradiere #EucharisticMiracle #OSalutarisHostia #RealPresence #GuardianAngel #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/malestroit-reel', (_req, res) => {
+  res.redirect(302, '/malestroit-eucharistic-miracle-reel');
+});
+
+app.get('/yvonne-aimee-reel', (_req, res) => {
+  res.redirect(302, '/malestroit-eucharistic-miracle-reel');
+});
+
+app.get('/mother-yvonne-aimee-reel', (_req, res) => {
+  res.redirect(302, '/malestroit-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'balasar-eucharistic-miracle-reel',
+  mp4Name: 'balasar-eucharistic-miracle-reel.mp4',
+  posterName: 'balasar-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Balasar-Bl-Alexandrina-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Balasar-Cover.jpg',
+  pageTitle: 'Balasar, Portugal (1942 AD) — Bl. Alexandrina Maria da Costa | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Balasar, Portugal — Bl. Alexandrina Maria da Costa (1942 AD)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>César Franck’s <em>Panis Angelicus</em></strong> and illustrated with <strong>five unique Caravaggio-and-Rembrandt-style sacred oil paintings</strong>—recounting the extraordinary Eucharistic fast of Blessed Alexandrina Maria da Costa of Balasar, Portugal, who from March 27, 1942 until her death in 1955 lived over thirteen years nourished solely by the daily Holy Eucharist.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 24s • 5.5 MB)',
+  ver: 1,
+  caption: `Balasar, Portugal (1942–1955 AD) — Blessed Alexandrina Maria da Costa
+
+Born in Balasar, Portugal, Blessed Alexandrina Maria da Costa suffered total paralysis after defending her purity at age fourteen, uniting thirty years of bedridden suffering to Jesus in the tabernacle—"prisoners together for love."
+
+From March 27, 1942 until her death in 1955, she ceased all intake of food and water, living over thirteen years sustained solely by daily Holy Communion. In 1943, physicians at Foce do Douro Hospital in Oporto verified under strict forty-day observation the total absence of nourishment while her vital signs remained steady. She was beatified by Pope John Paul II on April 25, 2004.
+
+Closing Prayer:
+Lord Jesus Christ, true Bread of Life who miraculously sustained Blessed Alexandrina Maria da Costa for thirteen years, teach us to hunger above all for Your Sacred Body and unite every trial to Your altar forever. Amen.
+
+Music: César Franck — Panis Angelicus
+
+#EucharisticMiraclesOfTheWorld #Balasar #BlAlexandrina #AlexandrinaMariaDaCosta #EucharisticFast #PanisAngelicus #RealPresence #Portugal #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/balasar-reel', (_req, res) => {
+  res.redirect(302, '/balasar-eucharistic-miracle-reel');
+});
+
+app.get('/alexandrina-reel', (_req, res) => {
+  res.redirect(302, '/balasar-eucharistic-miracle-reel');
+});
+
+app.get('/blessed-alexandrina-reel', (_req, res) => {
+  res.redirect(302, '/balasar-eucharistic-miracle-reel');
+});
+
 app.get('/eucharistic-miracles-reels', (_req, res) => {
   const allItems = [
+    { slug: 'balasar-eucharistic-miracle-reel', title: 'Balasar, Portugal (1942 AD)', sub: 'Bl. Alexandrina Maria da Costa • Franck Panis Angelicus', poster: '/downloads/balasar-eucharistic-miracle-poster.jpg?v=1', mp4File: 'balasar-eucharistic-miracle-reel.mp4', meta: '1m 24s • 5.5 MB' },
+    { slug: 'malestroit-eucharistic-miracle-reel', title: 'Malestroit, France (1927–1941 AD)', sub: 'Mother Yvonne-Aimée • O Salutaris Hostia', poster: '/downloads/malestroit-eucharistic-miracle-poster.jpg?v=1', mp4File: 'malestroit-eucharistic-miracle-reel.mp4', meta: '1m 18s • 5.6 MB' },
+    { slug: 'plock-st-faustina-eucharistic-miracle-reel', title: 'Płock, Poland (1931 AD)', sub: 'St. Faustina’s Eucharistic Rays • Mozart Ave Verum Corpus', poster: '/downloads/plock-st-faustina-eucharistic-miracle-poster.jpg?v=1', mp4File: 'plock-st-faustina-eucharistic-miracle-reel.mp4', meta: '1m 24s • 5.8 MB' },
+    { slug: 'paris-frossard-eucharistic-miracle-reel', title: 'Paris, France (1935 AD)', sub: 'André Frossard’s Conversion • Fauré Cantique de Jean Racine', poster: '/downloads/paris-frossard-eucharistic-miracle-poster.jpg?v=1', mp4File: 'paris-frossard-eucharistic-miracle-reel.mp4', meta: '1m 18s • 5.7 MB' },
+    { slug: 'st-francis-assisi-eucharistic-lamb-reel', title: 'Assisi & Rome, Italy (1222 AD)', sub: 'St. Francis & The Eucharistic Lamb • Byrd Ave Verum Corpus', poster: '/downloads/st-francis-assisi-eucharistic-lamb-poster.jpg?v=2', mp4File: 'st-francis-assisi-eucharistic-lamb-reel.mp4', meta: '1m 25s • 6.3 MB' },
+    { slug: 'dulmen-eucharistic-miracle-reel', title: 'Dülmen, Germany (1813 AD)', sub: 'Bl. Anne Catherine Emmerich • Bach Jesu, Joy of Man’s Desiring', poster: '/downloads/dulmen-eucharistic-miracle-poster.jpg?v=1', mp4File: 'dulmen-eucharistic-miracle-reel.mp4', meta: '1m 27s • 6.0 MB' },
+    { slug: 'st-gilles-du-gard-eucharistic-miracle-reel', title: 'St. Gilles-du-Gard, France (720 AD)', sub: 'St. Giles & The Fading Ink Book • Bruckner Locus Iste', poster: '/downloads/st-gilles-du-gard-eucharistic-miracle-poster.jpg?v=1', mp4File: 'st-gilles-du-gard-eucharistic-miracle-reel.mp4', meta: '1m 26s • 6.7 MB' },
+    { slug: 'chiaravalle-bosco-eucharistic-miracle-reel', title: 'St. Bernard of Clairvaux & Don Bosco (1135 & 1848)', sub: 'The Repentant Duke & Multiplied Hosts • Franck Panis Angelicus', poster: '/downloads/chiaravalle-bosco-eucharistic-miracle-poster.jpg?v=1', mp4File: 'chiaravalle-bosco-eucharistic-miracle-reel.mp4', meta: '1m 40s • 7.0 MB' },
     { slug: 'catherine-of-siena-eucharistic-miracle-reel', title: 'St. Catherine of Siena, Italy (1370)', sub: 'The Undiminished Flame • Fauré Cantique de Jean Racine', poster: '/downloads/catherine-of-siena-eucharistic-miracle-poster.jpg?v=1', mp4File: 'catherine-of-siena-eucharistic-miracle-reel.mp4', meta: '1m 24s • 5.9 MB' },
     { slug: 'rosano-eucharistic-miracle-reel', title: 'Rosano, Italy (1948–1950)', sub: 'The Weeping & Bleeding Sacred Heart • Byrd Ave Verum Corpus', poster: '/downloads/rosano-eucharistic-miracle-poster.jpg?v=1', mp4File: 'rosano-eucharistic-miracle-reel.mp4', meta: '1m 32s • 6.5 MB' },
     { slug: 'weingarten-eucharistic-miracle-reel', title: 'Weingarten, Germany (1056–1094)', sub: 'Nine Centuries of the Precious Blood • O Salutaris Hostia', poster: '/downloads/weingarten-eucharistic-miracle-poster.jpg?v=3', mp4File: 'weingarten-eucharistic-miracle-reel.mp4', meta: '1m 48s • 7.5 MB' },
@@ -4798,6 +5191,10 @@ app.get('/eucharistic-miracles-reels', (_req, res) => {
   <div class="eyebrow">Soul Sanctum Documentary Series • 1080×1920 Vertical HD</div>
   <h1>The Eucharistic Miracles of the World</h1>
   <p class="lead">Individual documentary reels inspired by Saint Carlo Acutis’s international exhibition—featuring museum masterpieces, moderate contemplative narration, sacred classical music, and a closing Eucharistic prayer.</p>
+  <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+    <a class="btn" href="/saint-of-the-day-reels">Saint of the Day (Jan 1–Dec 31)</a>
+    <a class="btn" href="/saint-quotes-reels">Wisdom of the Saints</a>
+  </div>
 </header>
 <section class="grid">${cardsHtml}</section>
 </div></body></html>`);
@@ -5744,9 +6141,672 @@ app.get('/saint-quotes-reels', (_req, res) => {
   <div class="eyebrow">Soul Sanctum Quotation Series • 30-Second Vertical 9:16 HD</div>
   <h1>Wisdom of the Saints</h1>
   <p class="lead">Thirty-second contemplative reels built from a unified sacred template—pairing timeless quotations of the saints with Caravaggio-style artwork, classical sacred music, and each saint’s framed portrait at the close.</p>
+  <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+    <a class="btn" href="/saint-of-the-day-reels">Saint of the Day (Jan 1–Dec 31)</a>
+    <a class="btn" href="/eucharistic-miracles-reels">Eucharistic Miracles</a>
+  </div>
 </header>
 <section class="grid">${cardsHtml}</section>
 </div></body></html>`);
+});
+
+registerStandaloneReelRoutes({
+  slug: '01-01-mary-mother-of-god-reel',
+  mp4Name: '01-01-mary-mother-of-god-reel.mp4',
+  posterName: '01-01-mary-mother-of-god-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Saint-of-the-Day-01-01-Mary-Mother-of-God-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Saint-of-the-Day-01-01-Mary-Mother-of-God-Cover.jpg',
+  pageTitle: 'January 1 — Mary, the Holy Mother of God (2-Minute Reel) | Saint of the Day',
+  eyebrow: 'Saint of the Day Series • January 1 • 2-Minute Vertical 9:16 HD (1080×1920)',
+  heading: 'January 1 — Mary, the Holy Mother of God',
+  summaryHtml: 'Inaugural two-minute reel built with the reusable <strong>Saint of the Day (January 1 – December 31)</strong> template: featuring <strong>Bouguereau’s <em>Song of the Angels</em></strong> on the opening title frame, <strong>(1) Life Story</strong> in Nazareth, <strong>(2) Turning Point</strong> at the Annunciation (<em>Fiat</em>), <strong>(3) Spiritual Highlights</strong> at the Council of Ephesus (<em>Theotokos</em>, 431 AD), <strong>(4) Sacred Devotion</strong> to the Holy Rosary &amp; Immaculate Heart, <strong>(5) Quotation</strong> (Luke 2:19), and <strong>(6) Closing Prayer</strong> framed beneath <strong>Bouguereau’s <em>The Virgin of the Lilies</em> (1899)</strong> underscored by <strong><em>Ave Maria</em></strong>.',
+  mp4Label: 'Download 2-Min Reel MP4 (1080×1920 • 2m 01s • 8.7 MB)',
+  ver: 3,
+  backHref: '/saint-of-the-day-reels',
+  backLabel: 'All 366 Days (Jan 1 – Dec 31)',
+  caption: `January 1 — Mary, the Holy Mother of God (Theotokos)
+
+1. Life Story: Raised in humble obscurity in Nazareth of Galilee, a daughter of Israel steeped in the Psalms and Prophets, prepared by grace to become the dwelling place of the Most High.
+2. Turning Point: At the Annunciation, Mary spoke her fearless Fiat—"Let it be done to me according to your word"—forever changing human history.
+3. Spiritual Highlights: From Bethlehem's manger to Calvary and Pentecost, Mary walked in steadfast faith; in 431 AD the Ecumenical Council of Ephesus solemnly proclaimed her Theotokos, Mother of God.
+4. Sacred Devotion: Contemplating Christ through the Most Holy Rosary, consecration to her Immaculate Heart, and invoking her maternal mantle as Queen of Peace.
+5. Words & Witness: "Mary kept all these things, reflecting on them in her heart." (Luke 2:19)
+
+Closing Prayer:
+Holy Mary, Mother of God, patroness of the Universal Church and world peace, pray for us. Amen.
+
+Music: Ave Maria (Aaron Neville)
+
+#SaintOfTheDay #MaryMotherOfGod #Theotokos #January1 #CatholicSaints #HolyRosary #ImmaculateHeart #AveMaria #SoulSanctum`,
+});
+
+app.get('/mary-mother-of-god-reel', (_req, res) => {
+  res.redirect(302, '/01-01-mary-mother-of-god-reel');
+});
+
+app.get('/january-1-saint-reel', (_req, res) => {
+  res.redirect(302, '/01-01-mary-mother-of-god-reel');
+});
+
+app.get('/saint-of-the-day-01-01', (_req, res) => {
+  res.redirect(302, '/01-01-mary-mother-of-god-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: '01-02-basil-gregory-reel',
+  mp4Name: '01-02-basil-gregory-reel.mp4',
+  posterName: '01-02-basil-gregory-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Saint-of-the-Day-01-02-Sts-Basil-and-Gregory-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Saint-of-the-Day-01-02-Sts-Basil-and-Gregory-Cover.jpg',
+  pageTitle: 'January 2 — Sts. Basil the Great & Gregory Nazianzen (2-Minute Reel) | Saint of the Day',
+  eyebrow: 'Saint of the Day Series • January 2 • 2-Minute Vertical 9:16 HD (1080×1920)',
+  heading: 'January 2 — Sts. Basil the Great & Gregory Nazianzen',
+  summaryHtml: 'Two-minute vertical HD reel following the <strong>Saint of the Day</strong> 6-part template: <strong>(1) Life Story</strong> in Cappadocia and Athens, <strong>(2) Turning Point</strong> defending the Nicene Creed against Arianism, <strong>(3) Spiritual Highlights</strong> of Gregory’s Five Theological Orations and Basil’s <em>Basiliad</em> hospital city, <strong>(4) Sacred Devotion</strong> through Eastern monastic rule and liturgy, <strong>(5) Quotation</strong> on charity, and <strong>(6) Closing Prayer</strong> underscored by <strong>William Byrd’s <em>Ave Verum Corpus</em></strong>.',
+  mp4Label: 'Download 2-Min Reel MP4 (1080×1920 • 2m 03s • 8.5 MB)',
+  ver: 2,
+  backHref: '/saint-of-the-day-reels',
+  backLabel: 'All 366 Days (Jan 1 – Dec 31)',
+  caption: `January 2 — Sts. Basil the Great and Gregory Nazianzen (Doctors of the Church)
+
+1. Life Story: Born around 329 in Cappadocia, united by sacred friendship as students in Athens.
+2. Turning Point: Leaving secular renown for monastic solitude, then standing fearless before Emperor Valens against Arian heresy.
+3. Spiritual Highlights: Gregory earned the title "The Theologian" for his Five Orations on the Holy Trinity; Basil founded the Basiliad, a vast hospital city for lepers and the poor.
+4. Sacred Devotion: Unceasing liturgical praise and the Eastern monastic rule uniting contemplation with mercy.
+5. Quotation: "The bread which you do not use is the bread of the hungry." — St. Basil the Great
+
+Closing Prayer:
+Sts. Basil and Gregory, patrons of theologians and monasticism, pray for us. Amen.
+
+Music: William Byrd — Ave Verum Corpus
+
+#SaintOfTheDay #StBasilTheGreat #StGregoryNazianzen #January2 #DoctorsOfTheChurch #CatholicSaints #SoulSanctum`,
+});
+app.get('/saint-of-the-day-01-02', (_req, res) => res.redirect(302, '/01-02-basil-gregory-reel'));
+
+registerStandaloneReelRoutes({
+  slug: '01-03-genevieve-paris-reel',
+  mp4Name: '01-03-genevieve-paris-reel.mp4',
+  posterName: '01-03-genevieve-paris-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Saint-of-the-Day-01-03-St-Genevieve-of-Paris-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Saint-of-the-Day-01-03-St-Genevieve-of-Paris-Cover.jpg',
+  pageTitle: 'January 3 — St. Genevieve of Paris (2-Minute Reel) | Saint of the Day',
+  eyebrow: 'Saint of the Day Series • January 3 • 2-Minute Vertical 9:16 HD (1080×1920)',
+  heading: 'January 3 — St. Genevieve of Paris',
+  summaryHtml: 'Two-minute vertical HD reel honoring <strong>St. Genevieve of Paris</strong> alongside the <strong>Most Holy Name of Jesus</strong>: <strong>(1) Life Story</strong> from shepherd girl of Nanterre consecrated by St. Germanus, <strong>(2) Turning Point</strong> rallying Paris in prayer against Attila the Hun (451 AD), <strong>(3) Spiritual Highlights</strong> sailing grain barges down the Seine during siege, <strong>(4) Sacred Devotion</strong> of candlelit vigils and fasting, <strong>(5) Scripture Witness</strong> (Philippians 2:10), and <strong>(6) Closing Prayer</strong> set to <strong>Gabriel Fauré’s <em>Cantique de Jean Racine</em></strong>.',
+  mp4Label: 'Download 2-Min Reel MP4 (1080×1920 • 1m 50s • 7.3 MB)',
+  ver: 1,
+  backHref: '/saint-of-the-day-reels',
+  backLabel: 'All 366 Days (Jan 1 – Dec 31)',
+  caption: `January 3 — St. Genevieve of Paris (Most Holy Name of Jesus)
+
+1. Life Story: Born around 422 in Nanterre, consecrated to God in childhood by St. Germanus of Auxerre.
+2. Turning Point: In 451 AD, as Attila the Hun marched toward Paris, Genevieve rallied the citizens in fasting and prayer until the city was spared.
+3. Spiritual Highlights: Sailed grain barges past enemy blockades along the Seine to feed starving families and counseled Frankish kings.
+4. Sacred Devotion: Candlelit night vigils, fasting on bread and water, and unshakable trust in the Most Holy Name of Jesus.
+5. Scripture Witness: "At the name of Jesus every knee should bend, in heaven and on earth." (Philippians 2:10)
+
+Closing Prayer:
+St. Genevieve of Paris, patroness of Paris and peace in calamity, pray for us. Amen.
+
+Music: Gabriel Fauré — Cantique de Jean Racine
+
+#SaintOfTheDay #StGenevieve #HolyNameOfJesus #January3 #CatholicSaints #SoulSanctum`,
+});
+registerStandaloneReelRoutes({
+  slug: '01-03-holy-name-of-jesus-reel',
+  mp4Name: '01-03-holy-name-of-jesus-reel.mp4',
+  posterName: '01-03-holy-name-of-jesus-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Saint-of-the-Day-01-03-Most-Holy-Name-of-Jesus-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Saint-of-the-Day-01-03-Most-Holy-Name-of-Jesus-Cover.jpg',
+  pageTitle: 'January 3 — The Most Holy Name of Jesus (2-Minute Reel) | Saint of the Day',
+  eyebrow: 'Saint of the Day Series • January 3 • 2-Minute Vertical 9:16 HD (1080×1920)',
+  heading: 'January 3 — The Most Holy Name of Jesus',
+  summaryHtml: 'Two-minute vertical HD reel with six bespoke story-driven paintings celebrating the <strong>Memorial of the Most Holy Name of Jesus</strong>: <strong>(1) Origin</strong> of <em>Yeshua</em> (“God saves”) revealed by Archangel Gabriel, <strong>(2) Turning Point</strong> on the Eighth Day of Christ’s Naming &amp; Circumcision, <strong>(3) Spiritual Highlights</strong> of St. Bernardine of Siena reconciling warring cities with the golden <em>IHS</em> tablet, <strong>(4) Sacred Devotion</strong> through the Jesus Prayer and Litany of the Holy Name, <strong>(5) Sacred Scripture</strong> (Philippians 2:9–10), and <strong>(6) Closing Prayer</strong> underscored by <strong>Gabriel Fauré’s <em>Cantique de Jean Racine</em></strong>.',
+  mp4Label: 'Download 2-Min Reel MP4 (1080×1920 • 2m 11s • 8.9 MB)',
+  ver: 1,
+  backHref: '/saint-of-the-day-reels',
+  backLabel: 'All 366 Days (Jan 1 – Dec 31)',
+  caption: `January 3 — The Most Holy Name of Jesus
+
+1. Origin: Before His birth in Bethlehem, Archangel Gabriel revealed the sacred name Yeshua—"God saves"—to Mary and to Joseph in a dream (Matthew 1:21).
+2. Turning Point: Eight days after the Nativity, Mary and Joseph bestowed the Name of Jesus upon the newborn Child as He shed the first drops of His Precious Blood.
+3. Spiritual Highlights: In fifteenth-century Italy, St. Bernardine of Siena held aloft the golden IHS sunburst tablet, leading warring factions to lay down their swords and kneel in peace.
+4. Sacred Devotion: Bowing the head at His Name and breathing the ancient Jesus Prayer—"Lord Jesus Christ, Son of God, have mercy on me, a sinner."
+5. Sacred Scripture: "At the name of Jesus every knee should bend, in heaven and on earth and under the earth." (Philippians 2:9–10)
+
+Closing Prayer:
+Most Holy Name of Jesus, light of the world and refuge of all who call upon You, have mercy on us. Amen.
+
+Music: Gabriel Fauré — Cantique de Jean Racine
+
+#HolyNameOfJesus #MostHolyNameOfJesus #January3 #Yeshua #IHS #JesusPrayer #StBernardineOfSiena #CatholicFaith #SoulSanctum`,
+});
+app.get('/saint-of-the-day-01-03', (_req, res) => res.redirect(302, '/01-03-holy-name-of-jesus-reel'));
+app.get('/holy-name-of-jesus-reel', (_req, res) => res.redirect(302, '/01-03-holy-name-of-jesus-reel'));
+app.get('/name-of-jesus-reel', (_req, res) => res.redirect(302, '/01-03-holy-name-of-jesus-reel'));
+
+registerStandaloneReelRoutes({
+  slug: '01-04-elizabeth-ann-seton-reel',
+  mp4Name: '01-04-elizabeth-ann-seton-reel.mp4',
+  posterName: '01-04-elizabeth-ann-seton-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Saint-of-the-Day-01-04-St-Elizabeth-Ann-Seton-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Saint-of-the-Day-01-04-St-Elizabeth-Ann-Seton-Cover.jpg',
+  pageTitle: 'January 4 — St. Elizabeth Ann Seton (2-Minute Reel) | Saint of the Day',
+  eyebrow: 'Saint of the Day Series • January 4 • 2-Minute Vertical 9:16 HD (1080×1920)',
+  heading: 'January 4 — St. Elizabeth Ann Seton',
+  summaryHtml: 'Two-minute vertical HD reel honoring <strong>St. Elizabeth Ann Seton</strong>, first native-born American saint: <strong>(1) Life Story</strong> as New York wife and mother of five, <strong>(2) Turning Point</strong> encountering the Real Presence in Italy after widowhood, <strong>(3) Spiritual Highlights</strong> founding the Sisters of Charity and American Catholic parochial schools in Emmitsburg, <strong>(4) Sacred Devotion</strong> to the Eucharist and Divine Providence, <strong>(5) Quotation</strong>, and <strong>(6) Closing Prayer</strong> underscored by <strong>J.S. Bach’s <em>Jesu, Joy of Man’s Desiring</em></strong>.',
+  mp4Label: 'Download 2-Min Reel MP4 (1080×1920 • 1m 55s • 7.2 MB)',
+  ver: 2,
+  backHref: '/saint-of-the-day-reels',
+  backLabel: 'All 366 Days (Jan 1 – Dec 31)',
+  caption: `January 4 — St. Elizabeth Ann Seton (First U.S.-Born Saint)
+
+1. Life Story: Born in New York in 1774, devoted wife and mother of five children.
+2. Turning Point: Widowed in Italy at twenty-nine, she encountered Christ truly present in the Blessed Sacrament and entered the Catholic Church in 1805.
+3. Spiritual Highlights: Founded the Sisters of Charity of St. Joseph in Emmitsburg, Maryland (1809), pioneering the American Catholic parochial school system.
+4. Sacred Devotion: Daily Holy Communion and joyful surrender to God's Providence amid grief and loss.
+5. Quotation: "Live simply, so that all may simply live; hazard yet forward in God's providence."
+
+Closing Prayer:
+St. Elizabeth Ann Seton, patroness of Catholic schools and widows, pray for us. Amen.
+
+Music: J.S. Bach — Jesu, Joy of Man's Desiring (Instrumental)
+
+#SaintOfTheDay #StElizabethAnnSeton #MotherSeton #January4 #AmericanSaints #CatholicSchools #SoulSanctum`,
+});
+app.get('/saint-of-the-day-01-04', (_req, res) => res.redirect(302, '/01-04-elizabeth-ann-seton-reel'));
+
+registerStandaloneReelRoutes({
+  slug: '01-05-john-neumann-reel',
+  mp4Name: '01-05-john-neumann-reel.mp4',
+  posterName: '01-05-john-neumann-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Saint-of-the-Day-01-05-St-John-Neumann-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Saint-of-the-Day-01-05-St-John-Neumann-Cover.jpg',
+  pageTitle: 'January 5 — St. John Neumann (2-Minute Reel) | Saint of the Day',
+  eyebrow: 'Saint of the Day Series • January 5 • 2-Minute Vertical 9:16 HD (1080×1920)',
+  heading: 'January 5 — St. John Neumann',
+  summaryHtml: 'Two-minute vertical HD reel honoring <strong>St. John Neumann</strong>, Redemptorist missionary and fourth Bishop of Philadelphia: <strong>(1) Life Story</strong> from Bohemia to New York with one dollar, <strong>(2) Turning Point</strong> ministering near Niagara Falls and professing Redemptorist vows, <strong>(3) Spiritual Highlights</strong> building 80+ churches and nearly 100 schools, <strong>(4) Sacred Devotion</strong> introducing the Forty Hours Eucharistic Devotion, <strong>(5) Quotation</strong>, and <strong>(6) Closing Prayer</strong> underscored by <strong>César Franck’s <em>Panis Angelicus</em></strong>.',
+  mp4Label: 'Download 2-Min Reel MP4 (1080×1920 • 1m 57s • 7.8 MB)',
+  ver: 1,
+  backHref: '/saint-of-the-day-reels',
+  backLabel: 'All 366 Days (Jan 1 – Dec 31)',
+  caption: `January 5 — St. John Neumann (Redemptorist Bishop of Philadelphia)
+
+1. Life Story: Born in Bohemia in 1811, arriving alone in New York with one dollar to serve overlooked immigrants.
+2. Turning Point: After four exhausting years trekking frontier trails near Niagara Falls, he became the first Redemptorist to profess vows in the United States (1840).
+3. Spiritual Highlights: As Bishop of Philadelphia, he established the first diocesan Catholic school system in America, expanding schools from two to nearly one hundred and building over eighty churches.
+4. Sacred Devotion: Introducing the Forty Hours Eucharistic Adoration across his diocese, praying late into the night before the Monstrance.
+5. Quotation: "Everyone who breathes has a mission, has a work entrusted by God."
+
+Closing Prayer:
+St. John Neumann, patron of immigrants and Catholic education, pray for us. Amen.
+
+Music: César Franck — Panis Angelicus
+
+#SaintOfTheDay #StJohnNeumann #January5 #FortyHours #CatholicEducation #CatholicSaints #SoulSanctum`,
+});
+app.get('/saint-of-the-day-01-05', (_req, res) => res.redirect(302, '/01-05-john-neumann-reel'));
+
+registerStandaloneReelRoutes({
+  slug: '01-06-andre-bessette-reel',
+  mp4Name: '01-06-andre-bessette-reel.mp4',
+  posterName: '01-06-andre-bessette-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Saint-of-the-Day-01-06-St-Andre-Bessette-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Saint-of-the-Day-01-06-St-Andre-Bessette-Cover.jpg',
+  pageTitle: 'January 6 — St. André Bessette (2-Minute Reel) | Saint of the Day',
+  eyebrow: 'Saint of the Day Series • January 6 • 2-Minute Vertical 9:16 HD (1080×1920)',
+  heading: 'January 6 — St. André Bessette',
+  summaryHtml: 'Two-minute vertical HD reel honoring <strong>St. André Bessette</strong> alongside the <strong>Epiphany of the Lord</strong>: <strong>(1) Life Story</strong> as a frail Quebec orphan entering Holy Cross, <strong>(2) Turning Point</strong> serving forty years as college doorkeeper in Montreal, <strong>(3) Spiritual Highlights</strong> of miraculous healings and Saint Joseph’s Oratory atop Mount Royal, <strong>(4) Sacred Devotion</strong> to St. Joseph, <strong>(5) Quotation</strong> on “the smallest brushes,” and <strong>(6) Closing Prayer</strong> underscored by <strong>W.A. Mozart’s <em>Ave Verum Corpus</em></strong>.',
+  mp4Label: 'Download 2-Min Reel MP4 (1080×1920 • 1m 55s • 8.4 MB)',
+  ver: 1,
+  backHref: '/saint-of-the-day-reels',
+  backLabel: 'All 366 Days (Jan 1 – Dec 31)',
+  caption: `January 6 — St. André Bessette (Wonderworker of Montreal • Epiphany)
+
+1. Life Story: Born in Quebec in 1845, orphaned at twelve and frail in health, yet mighty in faith.
+2. Turning Point: Sent to Holy Cross with his pastor's prophetic note—"I am sending you a saint"—he spent forty years as humble college doorkeeper in Montreal.
+3. Spiritual Highlights: Thousands climbed Mount Royal seeking healing through St. Joseph's intercession; hundreds of crutches still line Saint Joseph's Oratory.
+4. Sacred Devotion: Childlike devotion to St. Joseph and quiet nighttime prayer facing Mount Royal.
+5. Quotation: "It is with the smallest brushes that the artist paints the most exquisitely beautiful pictures."
+
+Closing Prayer:
+St. André Bessette, patron of caregivers, orphans, and the sick, pray for us. Amen.
+
+Music: W.A. Mozart — Ave Verum Corpus (K. 618)
+
+#SaintOfTheDay #StAndreBessette #StJosephsOratory #Epiphany #January6 #CatholicSaints #SoulSanctum`,
+});
+app.get('/saint-of-the-day-01-06', (_req, res) => res.redirect(302, '/01-06-andre-bessette-reel'));
+
+registerStandaloneReelRoutes({
+  slug: '01-07-raymond-penafort-reel',
+  mp4Name: '01-07-raymond-penafort-reel.mp4',
+  posterName: '01-07-raymond-penafort-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Saint-of-the-Day-01-07-St-Raymond-of-Penafort-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Saint-of-the-Day-01-07-St-Raymond-of-Penafort-Cover.jpg',
+  pageTitle: 'January 7 — St. Raymond of Peñafort (2-Minute Reel) | Saint of the Day',
+  eyebrow: 'Saint of the Day Series • January 7 • 2-Minute Vertical 9:16 HD (1080×1920)',
+  heading: 'January 7 — St. Raymond of Peñafort',
+  summaryHtml: 'Two-minute vertical HD reel honoring <strong>St. Raymond of Peñafort</strong>, Dominican jurist and patron of canon lawyers: <strong>(1) Life Story</strong> in Barcelona and Bologna, <strong>(2) Turning Point</strong> taking the Dominican habit at age forty-seven, <strong>(3) Spiritual Highlights</strong> codifying Canon Law, co-founding the Mercedarians, and inspiring St. Thomas Aquinas’s <em>Summa Contra Gentiles</em>, <strong>(4) Sacred Devotion</strong> to the Sacrament of Reconciliation, <strong>(5) Quotation</strong>, and <strong>(6) Closing Prayer</strong> underscored by <strong>J.S. Bach’s <em>Air on the G String</em></strong>.',
+  mp4Label: 'Download 2-Min Reel MP4 (1080×1920 • 1m 52s • 8.2 MB)',
+  ver: 1,
+  backHref: '/saint-of-the-day-reels',
+  backLabel: 'All 366 Days (Jan 1 – Dec 31)',
+  caption: `January 7 — St. Raymond of Peñafort (Dominican Master & Patron of Canon Lawyers)
+
+1. Life Story: Born near Barcelona around 1175, brilliant jurist teaching in Barcelona and Bologna without charging fees to the poor.
+2. Turning Point: At forty-seven, he surrendered wealth and prestige to receive the Dominican habit and obey in humble silence.
+3. Spiritual Highlights: Compiled five authoritative books of Canon Law for Pope Gregory IX, co-founded the Mercedarians to ransom captives, and urged St. Thomas Aquinas to write the Summa Contra Gentiles.
+4. Sacred Devotion: Pastoral mercy in the Sacrament of Reconciliation, teaching that Church law exists solely to heal souls.
+5. Quotation: "Look upon Jesus, the author and preserver of faith, who in sinlessness suffered for us."
+
+Closing Prayer:
+St. Raymond of Peñafort, patron of canon lawyers and mariners, pray for us. Amen.
+
+Music: J.S. Bach — Air on the G String (BWV 1068)
+
+#SaintOfTheDay #StRaymondOfPenafort #Dominicans #January7 #CatholicSaints #SoulSanctum`,
+});
+app.get('/saint-of-the-day-01-07', (_req, res) => res.redirect(302, '/01-07-raymond-penafort-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'blessed-christmas-reel',
+  mp4Name: 'blessed-christmas-bouguereau-reel.mp4',
+  posterName: 'blessed-christmas-bouguereau-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Blessed-Christmas-Greeting-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Blessed-Christmas-Greeting-Cover.jpg',
+  pageTitle: 'A Blessed Christmas — 30-Second Nativity Greeting Reel | Soul Sanctum',
+  eyebrow: 'The Nativity of the Lord • 30-Second Vertical 9:16 HD (1080×1920)',
+  heading: 'A Blessed Christmas',
+  summaryHtml: 'A contemplative 30-second Christmas greeting reel featuring <strong>William-Adolphe Bouguereau’s <em>Song of the Angels</em> (1881)</strong>, the Nativity reflection on the greatest gift wrapped in swaddling clothes, <strong>Isaiah 9:6 (ESV-CE)</strong>, and <strong>J.S. Bach’s <em>Jesu, Joy of Man’s Desiring</em></strong>.',
+  mp4Label: 'Download 30-Sec Christmas Reel MP4 (1080×1920 • 30s • 3.5 MB)',
+  ver: 2,
+  backHref: '/saint-of-the-day-reels',
+  backLabel: 'Saint of the Day Reels',
+  caption: `The greatest gift will not be wrapped in fancy paper but in swaddling clothes, lying not under a tree lit by mesmerizing lights but in a manger illumined by a guiding star. A blessed Christmas.
+
+“For to us a child is born,
+to us a son is given;”
+— English Standard Version Catholic Edition (Augustine Institute, 2019), Is 9:5–6.
+
+Artwork: William-Adolphe Bouguereau — Song of the Angels (1881)
+Music: J.S. Bach — Jesu, Joy of Man's Desiring (Instrumental)
+
+#BlessedChristmas #MerryChristmas #NativityOfTheLord #Isaiah9 #Bouguereau #SongOfTheAngels #CatholicChristmas #SoulSanctum`,
+});
+app.get('/christmas-greeting-reel', (_req, res) => res.redirect(302, '/blessed-christmas-reel'));
+app.get('/blessed-christmas-bouguereau-reel', (_req, res) => res.redirect(302, '/blessed-christmas-reel'));
+
+app.get('/saint-of-the-day-reels', (req, res) => {
+  const esc = (s: string) =>
+    String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  const MONTHS = [
+    { num: 1, name: 'January', short: 'Jan', days: 31 },
+    { num: 2, name: 'February', short: 'Feb', days: 29 },
+    { num: 3, name: 'March', short: 'Mar', days: 31 },
+    { num: 4, name: 'April', short: 'Apr', days: 30 },
+    { num: 5, name: 'May', short: 'May', days: 31 },
+    { num: 6, name: 'June', short: 'Jun', days: 30 },
+    { num: 7, name: 'July', short: 'Jul', days: 31 },
+    { num: 8, name: 'August', short: 'Aug', days: 31 },
+    { num: 9, name: 'September', short: 'Sep', days: 30 },
+    { num: 10, name: 'October', short: 'Oct', days: 31 },
+    { num: 11, name: 'November', short: 'Nov', days: 30 },
+    { num: 12, name: 'December', short: 'Dec', days: 31 },
+  ];
+
+  const RENDERED_REELS: Record<string, {
+    slug: string;
+    mp4File: string;
+    poster: string;
+    meta: string;
+    music: string;
+    beats?: {
+      lifeStory: string;
+      turningPoint: string;
+      highlights: string;
+      devotion: string;
+      quote: string;
+      closingPrayer: string;
+    };
+  }> = {
+    '01-01': {
+      slug: '01-01-mary-mother-of-god-reel',
+      mp4File: '01-01-mary-mother-of-god-reel.mp4',
+      poster: '/downloads/01-01-mary-mother-of-god-poster.jpg?v=3',
+      meta: '2m 01s • 8.7 MB',
+      music: 'Ave Maria (Aaron Neville)',
+      beats: {
+        lifeStory: 'Raised in humble obscurity in Nazareth of Galilee, a daughter of Israel steeped in the Psalms and Prophets, Mary awaited the Messiah in purity of heart.',
+        turningPoint: 'At the Annunciation, she answered the Archangel Gabriel with her fearless Fiat: “Let it be done to me according to your word.”',
+        highlights: 'From Bethlehem to Calvary and Pentecost she walked in faith; in 431 AD the Council of Ephesus solemnly proclaimed her Theotokos, Mother of God.',
+        devotion: 'Meditating on the Gospel mysteries in the Most Holy Rosary, consecrating families to her Immaculate Heart, and invoking her as Queen of Peace.',
+        quote: '“Mary kept all these things, reflecting on them in her heart.” (Luke 2:19)',
+        closingPrayer: 'Holy Mary, Mother of God, patroness of the Universal Church and world peace, pray for us. Amen.',
+      },
+    },
+    '01-02': {
+      slug: '01-02-basil-gregory-reel',
+      mp4File: '01-02-basil-gregory-reel.mp4',
+      poster: '/downloads/01-02-basil-gregory-poster.jpg?v=2',
+      meta: '2m 03s • 8.5 MB',
+      music: 'William Byrd — Ave Verum Corpus',
+      beats: {
+        lifeStory: 'Born around 329 in Cappadocia, Basil and Gregory met as students in Athens and forged a spiritual brotherhood rooted solely in love for Christ.',
+        turningPoint: 'Leaving secular careers for monastic solitude, they were called as bishops to defend the Nicene Creed fearlessly before Emperor Valens.',
+        highlights: 'Gregory earned the title “The Theologian” for his Five Orations on the Trinity; Basil founded the Basiliad hospital city for lepers and the poor.',
+        devotion: 'Eastern monastic rule and unceasing liturgical praise uniting contemplation with generous mercy.',
+        quote: '“The bread which you do not use is the bread of the hungry.” — St. Basil the Great',
+        closingPrayer: 'Sts. Basil and Gregory, patrons of theologians and monasticism, pray for us. Amen.',
+      },
+    },
+    '01-03': {
+      slug: '01-03-holy-name-of-jesus-reel',
+      mp4File: '01-03-holy-name-of-jesus-reel.mp4',
+      poster: '/downloads/01-03-holy-name-of-jesus-poster.jpg?v=1',
+      meta: '2m 11s • 8.9 MB',
+      music: 'Gabriel Fauré — Cantique de Jean Racine',
+      beats: {
+        lifeStory: 'Before His birth in Bethlehem, Archangel Gabriel revealed the sacred name Yeshua—“God saves”—to Mary and to Joseph in a dream.',
+        turningPoint: 'Eight days after Christmas, Mary and Joseph bestowed the Name of Jesus upon the newborn Child as He shed the first drops of His Precious Blood.',
+        highlights: 'In 15th-century Italy, St. Bernardine of Siena held aloft the golden IHS sunburst tablet, leading warring factions to lay down their swords in peace.',
+        devotion: 'Bowing the head at His Name and breathing the ancient Jesus Prayer: “Lord Jesus Christ, Son of God, have mercy on me, a sinner.”',
+        quote: '“At the name of Jesus every knee should bend, in heaven and on earth and under the earth.” (Philippians 2:9–10)',
+        closingPrayer: 'Most Holy Name of Jesus, light of the world and refuge of all who call upon You, have mercy on us. Amen.',
+      },
+    },
+    '01-04': {
+      slug: '01-04-elizabeth-ann-seton-reel',
+      mp4File: '01-04-elizabeth-ann-seton-reel.mp4',
+      poster: '/downloads/01-04-elizabeth-ann-seton-poster.jpg?v=2',
+      meta: '1m 55s • 7.2 MB',
+      music: 'J.S. Bach — Jesu, Joy of Man’s Desiring',
+      beats: {
+        lifeStory: 'Born in New York in 1774, Elizabeth married William Seton and joyfully raised five young children before sorrow struck.',
+        turningPoint: 'Widowed in Italy at twenty-nine, she encountered Christ truly present in the Blessed Sacrament and entered the Catholic Church in 1805.',
+        highlights: 'In 1809 she founded the Sisters of Charity of St. Joseph in Emmitsburg, Maryland, pioneering American Catholic parochial schools.',
+        devotion: 'Daily Holy Communion and joyful abandonment to God’s Providence through poverty and grief.',
+        quote: '“Live simply, so that all may simply live; hazard yet forward in God’s providence.”',
+        closingPrayer: 'St. Elizabeth Ann Seton, patroness of Catholic schools and widows, pray for us. Amen.',
+      },
+    },
+    '01-05': {
+      slug: '01-05-john-neumann-reel',
+      mp4File: '01-05-john-neumann-reel.mp4',
+      poster: '/downloads/01-05-john-neumann-poster.jpg?v=1',
+      meta: '1m 57s • 7.8 MB',
+      music: 'César Franck — Panis Angelicus',
+      beats: {
+        lifeStory: 'Born in Bohemia in 1811, young John sailed alone to New York with one dollar in his pocket to serve overlooked immigrants.',
+        turningPoint: 'After four exhausting years trekking frontier trails near Niagara Falls, he became the first Redemptorist to profess vows in the United States.',
+        highlights: 'As Bishop of Philadelphia, he established the first diocesan Catholic school system, growing schools from two to nearly one hundred and building over eighty churches.',
+        devotion: 'Introducing the Forty Hours Eucharistic Adoration across his diocese, praying late into the night before the Monstrance.',
+        quote: '“Everyone who breathes has a mission, has a work entrusted by God.”',
+        closingPrayer: 'St. John Neumann, patron of immigrants and Catholic education, pray for us. Amen.',
+      },
+    },
+    '01-06': {
+      slug: '01-06-andre-bessette-reel',
+      mp4File: '01-06-andre-bessette-reel.mp4',
+      poster: '/downloads/01-06-andre-bessette-poster.jpg?v=1',
+      meta: '1m 55s • 8.4 MB',
+      music: 'W.A. Mozart — Ave Verum Corpus',
+      beats: {
+        lifeStory: 'Born in Quebec in 1845, orphaned at twelve and frail in health, Alfred Bessette sought admission to the Congregation of Holy Cross.',
+        turningPoint: 'Sent with his pastor’s prophetic note—“I am sending you a saint”—Brother André spent forty years as college doorkeeper in Montreal.',
+        highlights: 'Thousands climbed Mount Royal seeking healing through St. Joseph’s intercession; hundreds of crutches still line Saint Joseph’s Oratory.',
+        devotion: 'Childlike devotion to St. Joseph, praying through nights of silence until the great basilica rose in stone.',
+        quote: '“It is with the smallest brushes that the artist paints the most exquisitely beautiful pictures.”',
+        closingPrayer: 'St. André Bessette, patron of caregivers, orphans, and the sick, pray for us. Amen.',
+      },
+    },
+    '01-07': {
+      slug: '01-07-raymond-penafort-reel',
+      mp4File: '01-07-raymond-penafort-reel.mp4',
+      poster: '/downloads/01-07-raymond-penafort-poster.jpg?v=1',
+      meta: '1m 52s • 8.2 MB',
+      music: 'J.S. Bach — Air on the G String',
+      beats: {
+        lifeStory: 'Born near Barcelona around 1175, Raymond shone as a brilliant jurist teaching in Barcelona and Bologna without charging fees to the poor.',
+        turningPoint: 'At forty-seven, he surrendered wealth and prestige to receive the Dominican habit and obey his prior in humble silence.',
+        highlights: 'Compiled five authoritative books of Canon Law for Pope Gregory IX, co-founded the Mercedarians, and urged St. Thomas Aquinas to compose the Summa Contra Gentiles.',
+        devotion: 'Pastoral mercy in the Sacrament of Reconciliation, teaching that every Church law exists solely to heal souls.',
+        quote: '“Look upon Jesus, the author and preserver of faith, who in sinlessness suffered for us.”',
+        closingPrayer: 'St. Raymond of Peñafort, patron of canon lawyers and mariners, pray for us. Amen.',
+      },
+    },
+  };
+
+  function buildTemplateBeats(month: number, day: number) {
+    const key = `${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const saint = getSaintForDate(month, day);
+    const rendered = RENDERED_REELS[key];
+    const hasMp4 = rendered && (
+      fs.existsSync(path.resolve(__dirname, 'public', 'downloads', rendered.mp4File)) ||
+      fs.existsSync(path.resolve(__dirname, 'dist', 'downloads', rendered.mp4File))
+    );
+
+    const cleanBio = saint.biography
+      .replace(/^From Butler's Lives of the Saints[^:]*:\s*/i, '')
+      .trim();
+    const sentences = cleanBio.match(/[^.!?]+[.!?]+/g)?.map((s) => s.trim()).filter(Boolean) || [cleanBio];
+    const firstPart = sentences[0] || cleanBio;
+    const secondPart = sentences[1] || sentences[0] || cleanBio;
+    const thirdPart = sentences.slice(2).join(' ') || sentences[sentences.length - 1] || cleanBio;
+
+    const patronageList = (saint.patronage && saint.patronage.length ? saint.patronage : ['the Faithful', 'Peace'])
+      .slice(0, 2)
+      .join(' and ');
+    const symbolsList = (saint.symbols && saint.symbols.length ? saint.symbols : ['Daily Prayer', 'Sacred Scripture'])
+      .slice(0, 2)
+      .join(' and ');
+
+    const isFemale = /virgin|abbess|widow|mother|queen|martyr.*sister|nun|foundress|mystic|female/i.test(saint.title)
+      || /^(?:St\.\s+(?:Mary|Agnes|Agatha|Brigid|Catherine|Clare|Colette|Eulalia|Genevieve|Josephine|Juliana|Katharine|Margaret|Marguerite|Marianne|Monica|Scholastica|Teresa|Walburga|Angela|Hyacintha|Apollonia|Lucy|Cecilia|Rose|Elizabeth|Joan|Faustina|Bernadette|Hildegard|Edith|Gianna|Kateri))/i.test(saint.name);
+
+    const shortPrayerName = saint.name
+      .replace(/\s*\([^)]*\)/g, '')
+      .replace(/^The\s+/i, '')
+      .trim();
+    const prayerPrefix = /^(?:St\.|Sts\.|Pope St\.|Blessed|Mary)/i.test(shortPrayerName) ? shortPrayerName : `St. ${shortPrayerName}`;
+    const defaultClosing = `${prayerPrefix}, ${isFemale ? 'patroness' : 'patron'} of ${patronageList}, pray for us. Amen.`;
+
+    const beats = (rendered && rendered.beats) || {
+      lifeStory: `${firstPart} (${saint.birthYear}–${saint.deathYear})`,
+      turningPoint: secondPart,
+      highlights: `${thirdPart}${saint.canonization ? ` ${saint.canonization}.` : ''}`,
+      devotion: `Embracing a life of prayer marked by ${symbolsList}, lifting every daily cross to Christ in fidelity to ${saint.title}.`,
+      quote: `“${saint.quote.text}” — ${saint.quote.source}`,
+      closingPrayer: defaultClosing,
+    };
+
+    const portraitPath = `/images/saints/calendar/${key}.jpg`;
+    const fallbackPortrait = saint.imageUrl || '/images/saints/calendar/01-01.jpg';
+
+    return {
+      key,
+      month,
+      day,
+      feastDate: saint.feastDate,
+      name: saint.name,
+      title: saint.title,
+      patronage: saint.patronage,
+      liturgicalColor: saint.liturgicalColor,
+      portrait: hasMp4 && rendered ? rendered.poster : portraitPath,
+      fallbackPortrait,
+      hasMp4: Boolean(hasMp4),
+      rendered: hasMp4 ? rendered : null,
+      beats,
+    };
+  }
+
+  const requestedMonth = parseInt(String(req.query.month || '1'), 10);
+  const activeMonth = Number.isFinite(requestedMonth) && requestedMonth >= 1 && requestedMonth <= 12 ? requestedMonth : 1;
+  const onlyRendered = String(req.query.rendered || '') === '1';
+
+  const allEntries: ReturnType<typeof buildTemplateBeats>[] = [];
+  for (const m of MONTHS) {
+    for (let d = 1; d <= m.days; d++) {
+      allEntries.push(buildTemplateBeats(m.num, d));
+    }
+  }
+
+  const renderedCount = allEntries.filter((e) => e.hasMp4).length;
+  const visibleEntries = onlyRendered
+    ? allEntries.filter((e) => e.hasMp4)
+    : allEntries.filter((e) => e.month === activeMonth);
+
+  const monthTabsHtml = MONTHS.map((m) => {
+    const isActive = !onlyRendered && m.num === activeMonth;
+    return `<a class="tab ${isActive ? 'active' : ''}" href="/saint-of-the-day-reels?month=${m.num}">${m.short} <span class="cnt">${m.days}</span></a>`;
+  }).join('');
+
+  const cardsHtml = visibleEntries.map((item) => {
+    const statusBadge = item.hasMp4
+      ? `<span class="badge ready">2-Min HD Reel Ready • ${esc(item.rendered!.meta)}</span>`
+      : `<span class="badge template">6-Part Template Ready</span>`;
+    const actionButtons = item.hasMp4
+      ? `<a class="btn primary" href="/${item.rendered!.slug}">Watch 2-Min Reel &amp; Caption</a>
+         <a class="btn" href="/downloads/${item.rendered!.mp4File}?download=1">Download MP4 (${esc(item.rendered!.meta)})</a>`
+      : `<button type="button" class="btn script-btn" onclick="toggleScript(this)">View 2-Min 6-Part Script</button>`;
+
+    return `
+    <article class="card ${item.hasMp4 ? 'is-ready' : ''}" data-key="${item.key}">
+      <div class="media-wrap ${item.hasMp4 ? 'ratio-9-16' : 'ratio-3-4'}">
+        ${item.hasMp4 ? `<a href="/${item.rendered!.slug}" class="media-link">` : ''}
+        <img src="${esc(item.portrait)}" onerror="this.onerror=null;this.src='${esc(item.fallbackPortrait)}'" alt="${esc(item.name)}" loading="lazy" />
+        ${item.hasMp4 ? `</a>` : ''}
+        <div class="date-pill">${esc(item.feastDate)}</div>
+      </div>
+      <div class="meta">
+        <div class="badge-row">${statusBadge}</div>
+        <h2>${esc(item.name)}</h2>
+        <p class="title-line">${esc(item.title)}</p>
+        <p class="patron-line"><strong>Patronage:</strong> ${esc(item.patronage.join(', '))}</p>
+        <p class="quote">${esc(item.beats.quote)}</p>
+        <div class="script-drawer" ${item.hasMp4 ? '' : 'hidden'}>
+          <div class="beat"><span>01 • Life Story</span><p>${esc(item.beats.lifeStory)}</p></div>
+          <div class="beat"><span>02 • Turning Point</span><p>${esc(item.beats.turningPoint)}</p></div>
+          <div class="beat"><span>03 • Spiritual Highlights</span><p>${esc(item.beats.highlights)}</p></div>
+          <div class="beat"><span>04 • Sacred Devotion</span><p>${esc(item.beats.devotion)}</p></div>
+          <div class="beat"><span>05 • Quotation</span><p><em>${esc(item.beats.quote)}</em></p></div>
+          <div class="beat prayer-beat"><span>06 • Closing Prayer</span><p>“${esc(item.beats.closingPrayer)}”</p></div>
+        </div>
+        <div class="actions">
+          ${actionButtons}
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saint of the Day Reels (January 1 – December 31) | Soul Sanctum</title>
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#0b0a08;color:#f3ede0;font-family:Georgia,serif;padding:34px 20px 72px;}
+  .wrap{max-width:1240px;margin:0 auto;}
+  header{text-align:center;margin-bottom:28px;border-bottom:1px solid #4e3f23;padding-bottom:24px;}
+  .eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:12px;color:#d4b270;margin-bottom:10px;}
+  h1{margin:0 0 10px;font-size:clamp(26px,4vw,42px);color:#fff;font-weight:700;}
+  .lead{max-width:780px;margin:0 auto 18px;color:#cfc4ae;line-height:1.6;font-size:15.5px;}
+  .template-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:18px auto 20px;max-width:1080px;text-align:left;}
+  .t-step{background:#14110c;border:1px solid #45381f;border-radius:8px;padding:10px 12px;}
+  .t-step strong{display:block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#d8b97a;font-family:system-ui,sans-serif;margin-bottom:3px;}
+  .t-step span{font-size:12.5px;color:#e8dfd0;line-height:1.35;display:block;}
+  .nav-pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;}
+  .pill-link{text-decoration:none;padding:8px 13px;border-radius:6px;font-size:12.5px;font-family:system-ui,sans-serif;border:1px solid #6b562e;color:#f3ede0;background:#14110c;}
+  .pill-link.gold{background:#b49352;color:#0b0a08;font-weight:700;border-color:#b49352;}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:22px 0 28px;}
+  .tab{text-decoration:none;padding:8px 12px;border-radius:6px;font-size:13px;font-family:system-ui,sans-serif;border:1px solid #4e3f23;color:#d9ceb8;background:#13100c;}
+  .tab .cnt{opacity:0.6;font-size:11px;margin-left:3px;}
+  .tab.active{background:#b49352;color:#0b0a08;font-weight:700;border-color:#b49352;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;}
+  .card{background:#12100c;border:1px solid #4e3f23;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;}
+  .card.is-ready{border-color:#b49352;box-shadow:0 0 0 1px rgba(180,147,82,0.3);}
+  .media-wrap{position:relative;background:#090806;overflow:hidden;}
+  .media-wrap.ratio-9-16{aspect-ratio:9/16;}
+  .media-wrap.ratio-3-4{aspect-ratio:4/5;}
+  .media-link{display:block;width:100%;height:100%;}
+  .media-wrap img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;}
+  .date-pill{position:absolute;top:10px;left:10px;background:rgba(11,10,8,0.88);border:1px solid #7c6538;color:#e5c88a;padding:4px 9px;border-radius:5px;font-size:11.5px;font-family:system-ui,sans-serif;letter-spacing:0.6px;text-transform:uppercase;}
+  .meta{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .badge{display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-family:system-ui,sans-serif;letter-spacing:0.5px;text-transform:uppercase;}
+  .badge.ready{background:#b49352;color:#0b0a08;font-weight:700;}
+  .badge.template{background:#1d1912;color:#d4b270;border:1px solid #4e3f23;}
+  .meta h2{margin:0;font-size:19px;color:#fff;line-height:1.25;}
+  .title-line{margin:0;font-size:13.5px;color:#d4b270;line-height:1.35;}
+  .patron-line{margin:0;font-size:12.5px;color:#c9bea8;line-height:1.4;font-family:system-ui,sans-serif;}
+  .quote{margin:4px 0 0;font-size:14px;font-style:italic;color:#f3ede0;line-height:1.45;border-left:2px solid #7c6538;padding-left:10px;}
+  .script-drawer{margin-top:8px;border-top:1px solid #352b18;padding-top:10px;display:flex;flex-direction:column;gap:8px;}
+  .script-drawer[hidden]{display:none;}
+  .beat span{display:block;font-size:10.5px;letter-spacing:1.1px;text-transform:uppercase;color:#d4b270;font-family:system-ui,sans-serif;margin-bottom:2px;}
+  .beat p{margin:0;font-size:12.5px;color:#ded4c2;line-height:1.45;}
+  .prayer-beat p{color:#f6ebd4;font-style:italic;}
+  .actions{margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:8px;}
+  .btn{text-decoration:none;text-align:center;padding:10px 12px;border-radius:6px;font-size:13px;font-family:system-ui,sans-serif;border:1px solid #7c6538;color:#f3ede0;background:transparent;cursor:pointer;}
+  .btn.primary{background:#b49352;color:#0b0a08;font-weight:700;border-color:#b49352;}
+  .script-btn:hover{background:#1b1711;}
+</style></head><body><div class="wrap">
+<header>
+  <div class="eyebrow">Soul Sanctum 365-Day Series • Two-Minute Vertical 9:16 HD Reels (Jan 1 – Dec 31)</div>
+  <h1>Saint of the Day Reels (January 1 – December 31)</h1>
+  <p class="lead">A unified two-minute liturgical reel template covering all 366 feast days of the year—paired with museum portraits, serene classical sacred music, and the closing patron prayer.</p>
+  <div class="template-strip">
+    <div class="t-step"><strong>01 • Life Story</strong><span>Origins, early grace &amp; calling</span></div>
+    <div class="t-step"><strong>02 • Turning Point</strong><span>Conversion, trial, or fiat</span></div>
+    <div class="t-step"><strong>03 • Spiritual Highlights</strong><span>Miracles, witness &amp; legacy</span></div>
+    <div class="t-step"><strong>04 • Sacred Devotion</strong><span>Special devotion of the saint</span></div>
+    <div class="t-step"><strong>05 • Saint’s Quotation</strong><span>Key quote &amp; reflection</span></div>
+    <div class="t-step"><strong>06 • Closing Prayer</strong><span>“St. ___, patron of ___, pray for us.”</span></div>
+  </div>
+  <div class="nav-pills">
+    <a class="pill-link gold" href="/01-01-mary-mother-of-god-reel">Watch Inaugural Jan 1 Reel (2m 01s)</a>
+    <a class="pill-link" href="/saint-of-the-day-reels?rendered=1">Rendered Reels (${renderedCount} / 366)</a>
+    <a class="pill-link" href="javascript:jumpToday()">Jump to Today’s Saint</a>
+    <a class="pill-link" href="/eucharistic-miracles-reels">Eucharistic Miracles</a>
+    <a class="pill-link" href="/saint-quotes-reels">Wisdom of the Saints</a>
+  </div>
+</header>
+<nav class="controls" aria-label="Months of the Liturgical Year">
+  ${monthTabsHtml}
+</nav>
+<section class="grid">${cardsHtml}</section>
+</div>
+<script>
+  function toggleScript(btn) {
+    var card = btn.closest('.card');
+    var drawer = card.querySelector('.script-drawer');
+    if (!drawer) return;
+    var isHidden = drawer.hasAttribute('hidden');
+    if (isHidden) {
+      drawer.removeAttribute('hidden');
+      btn.textContent = 'Hide 6-Part Script';
+    } else {
+      drawer.setAttribute('hidden', '');
+      btn.textContent = 'View 2-Min 6-Part Script';
+    }
+  }
+  function jumpToday() {
+    var now = new Date();
+    var m = now.getMonth() + 1;
+    var d = String(now.getDate()).padStart(2, '0');
+    var mm = String(m).padStart(2, '0');
+    window.location.href = '/saint-of-the-day-reels?month=' + m + '#day-' + mm + '-' + d;
+  }
+  if (window.location.hash && window.location.hash.indexOf('#day-') === 0) {
+    var key = window.location.hash.replace('#day-', '');
+    var el = document.querySelector('[data-key="' + key + '"]');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+</script>
+</body></html>`);
 });
 
 registerStandaloneReelRoutes({

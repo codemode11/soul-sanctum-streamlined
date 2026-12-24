@@ -503,7 +503,7 @@ export default function App() {
   const [activeCatholicArticleId, setActiveCatholicArticleId] = useState<string | null>(null);
   const [activeCatholicArticleConfig, setActiveCatholicArticleConfig] = useState<HeroRightArticleConfig | null>(null);
   const [featuredMastheadArticle] = useState<CatholicArticleItem>(
-    () => CURATED_CATHOLIC_ARTICLES.find(a => a.id === 'spc-one-who-is-coming-advent-3') || CURATED_CATHOLIC_ARTICLES[0]
+    () => CURATED_CATHOLIC_ARTICLES.find(a => a.id === 'ci-pope-leo-christmas-search-lost-humanity') || CURATED_CATHOLIC_ARTICLES[0]
   );
   const [heroViewMode, setHeroViewMode] = useState<HeroViewMode>(() => loadHeroViewMode());
   const handleChangeHeroViewMode = React.useCallback((mode: HeroViewMode) => {
@@ -1747,6 +1747,7 @@ export default function App() {
 
                           <p className="font-serif italic text-xs sm:text-[13.5px] xl:text-[14.5px] text-slate-500 pt-0.5">
                             by {featuredMastheadArticle.author}
+                            {featuredMastheadArticle.publishedDate ? ` · ${featuredMastheadArticle.publishedDate}` : ''}
                           </p>
                         </div>
 
@@ -1768,7 +1769,7 @@ export default function App() {
                       aria-label="Other Articles"
                       className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 lg:grid-rows-3 lg:h-full lg:min-h-0 gap-4 lg:gap-3.5 xl:gap-4 items-stretch"
                     >
-                      {HERO_RIGHT_ARTICLES.map((item, idx) => {
+                      {HERO_RIGHT_ARTICLES.map((item) => {
                         const posClass =
                           item.imagePosition === 'object-bottom'
                             ? 'object-bottom'
@@ -1803,13 +1804,13 @@ export default function App() {
                             {/* Story Headline & Metadata — Uniform Fixed Height on Desktop */}
                             <div className="min-w-0 shrink-0 flex flex-col justify-center gap-0.5 px-3.5 py-2.5 lg:px-3.5 lg:py-2 xl:px-4 xl:py-2.5 lg:h-[78px] xl:h-[86px] bg-white">
                               <span className="font-cinzel text-[9px] xl:text-[9.5px] font-bold tracking-[0.15em] uppercase text-[#8A6522] leading-tight truncate">
-                                {idx === 0 ? `Other Articles · ${item.sourceName}` : item.sourceName}
+                                {item.sourceName}
                               </span>
                               <h3 className="font-serif text-[13px] xl:text-[14.5px] font-bold text-[#1A173B] group-hover:text-[#312E81] leading-[1.2] line-clamp-2 transition-colors">
                                 {item.title}
                               </h3>
                               <span className="font-serif italic text-[11px] xl:text-[11.5px] text-slate-500 group-hover:text-slate-700 leading-tight truncate transition-colors">
-                                {item.byline}
+                                {item.byline}{item.publishedDate ? ` · ${item.publishedDate}` : ''}
                               </span>
                             </div>
                           </button>
@@ -1942,7 +1943,7 @@ export default function App() {
                                         : 'text-[11px] sm:text-[11.5px] mt-0.5 text-amber-200/85'
                                     }`}
                                   >
-                                    {item.byline}
+                                    {item.byline}{item.publishedDate ? ` · ${item.publishedDate}` : ''}
                                   </span>
                                 </div>
                               </button>
@@ -1994,6 +1995,7 @@ export default function App() {
                     <div className="hidden md:block" aria-hidden="true" />
                     <span className="text-[11px] sm:text-xs font-serif text-amber-200/90 text-center">
                       by {featuredMastheadArticle.author}
+                      {featuredMastheadArticle.publishedDate ? ` · ${featuredMastheadArticle.publishedDate}` : ''}
                     </span>
                     <div className="w-full md:w-auto flex justify-center md:justify-self-end">
                       <button

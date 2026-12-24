@@ -65,7 +65,7 @@ async function synthChunk(text, outPath) {
 
 async function synthTTS(text, outPath) {
   const spokenText = text
-    .replace(/\bBlessed(?=\s+(?:Sacrament|Virgin|Mother|Trinity|Host|Altar|Eucharist|Carlo|Fulton|Mary|Body|Blood|Raymond))/gi, 'blessid')
+    .replace(/\bBlessed(?=\s+(?:Sacrament|Virgin|Mother|Trinity|Host|Altar|Eucharist|Carlo|Fulton|Mary|Body|Blood|Raymond|Anne|Alexandrina|Maria))/gi, 'blessid')
     .replace(/\bBruges\b/g, 'Brouge')
     .replace(/\bLiège\b/g, 'Lee-ezh')
     .replace(/\bPanteléon\b/g, 'Pahn-tay-lay-ohn')
@@ -89,7 +89,33 @@ async function synthTTS(text, outPath) {
     .replace(/\bBlutritt\b/g, 'Bloot-rit')
     .replace(/\bIldegarde\b/g, 'Eel-day-gar-day')
     .replace(/\bCabitza\b/g, 'Kah-beet-sah')
-    .replace(/\bGiovanotti\b/g, 'Joh-vah-noh-tee');
+    .replace(/\bGiovanotti\b/g, 'Joh-vah-noh-tee')
+    .replace(/\b(?:Saint|St\.)[-\s]+Gilles[-\s]+du[-\s]+Gard\b/gi, 'San Zheel-doo-Gar')
+    .replace(/\bEgidio\b/g, 'Eh-jeedio')
+    .replace(/\bProvence\b/g, 'Pruh-vahns')
+    .replace(/\bPoitiers\b/g, 'Pwah-tyay')
+    .replace(/\bDülmen\b/g, 'Dool-men')
+    .replace(/\bAgnetenberg\b/g, 'Ahg-net-en-berg')
+    .replace(/\bSette Soli\b/g, 'Set-tay Soh-lee')
+    .replace(/\bCelano\b/g, 'Cheh-lah-noh')
+    .replace(/\bJacopa\b/g, 'Yahcopa')
+    .replace(/\bPortiuncula\b/g, 'Por-tsee-oon-koola')
+    .replace(/\bAndré Frossard\b/g, 'Ahn-dray Froh-sar')
+    .replace(/\bFrossard\b/g, 'Froh-sar')
+    .replace(/\bPłock\b/g, 'Pwotsk')
+    .replace(/\bFaustina\b/g, 'Fow-steena')
+    .replace(/\bKowalska\b/g, 'Ko-vahl-ska')
+    .replace(/\bKraków-Łagiewniki\b/g, 'Krahkov Wahg-yev-neekee')
+    .replace(/\bŁagiewniki\b/g, 'Wahg-yev-neekee')
+    .replace(/\bKraków\b/g, 'Krahkov')
+    .replace(/\bYvonne-Aimée\b/g, 'Ee-vohn Ay-may')
+    .replace(/\bMalestroit\b/g, 'Mah-les-trwah')
+    .replace(/\bLa Bradière\b/g, 'Lah Bra-dee-air')
+    .replace(/\bVannes\b/g, 'Vahn')
+    .replace(/\bBalasar\b/g, 'Bah-lah-zahr')
+    .replace(/\bAlexandrina\b/g, 'Ah-leh-shahn-dree-nah')
+    .replace(/\bMaria da Costa\b/g, 'Mah-ree-ah dah Kaw-stah')
+    .replace(/\bFoce do Douro\b/g, 'Fohs doo Doh-roo');
   const rawSentences = spokenText.match(/[^.!?]+[.!?]+/g)?.map(s => s.trim()).filter(Boolean) || [spokenText];
   const chunks = [];
   for (const s of rawSentences) {

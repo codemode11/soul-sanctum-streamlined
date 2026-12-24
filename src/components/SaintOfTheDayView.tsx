@@ -13,6 +13,7 @@ import {
   Settings,
   Share2,
   Download,
+  Film,
   X
 } from 'lucide-react';
 import { Saint, LiturgicalColor } from '../types';
@@ -79,6 +80,16 @@ interface SaintOfTheDayViewProps {
 }
 
 // Self-contained Butler's Lives of the Saints daily entries so SaintOfTheDayView.tsx works standalone
+const RENDERED_SAINT_REEL_SLUGS: Record<string, string> = {
+  '01-01': '/01-01-mary-mother-of-god-reel',
+  '01-02': '/01-02-basil-gregory-reel',
+  '01-03': '/01-03-holy-name-of-jesus-reel',
+  '01-04': '/01-04-elizabeth-ann-seton-reel',
+  '01-05': '/01-05-john-neumann-reel',
+  '01-06': '/01-06-andre-bessette-reel',
+  '01-07': '/01-07-raymond-penafort-reel',
+};
+
 const BUTLER_LIVES_ENTRIES: Record<string, DailySaintEntry> = {
   '10-24': {
     id: 'anthony-mary-claret',
@@ -1432,6 +1443,23 @@ ${selectedSaint.name}, pray for us!
                           </div>
                         </div>
                       </button>
+
+                      <a
+                        href={`/saint-of-the-day-reels?month=${activeMonth}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        role="menuitem"
+                        onClick={() => setIsSettingsMenuOpen(false)}
+                        className="w-full px-3.5 py-2.5 text-left flex items-center gap-3 text-xs text-stone-900 dark:text-stone-100 hover:bg-stone-100 dark:hover:bg-stone-800/80 transition-colors"
+                      >
+                        <Film className="w-4 h-4 text-amber-800 dark:text-amber-400 shrink-0" />
+                        <div className="min-w-0">
+                          <div className="font-semibold">2-Min Saint Reels</div>
+                          <div className="text-[11px] text-stone-600 dark:text-stone-400">
+                            Jan 1 – Dec 31 video series
+                          </div>
+                        </div>
+                      </a>
                     </div>
                   )}
                 </div>
@@ -1649,6 +1677,34 @@ ${selectedSaint.name}, pray for us!
                   <Share2 className="w-4 h-4" />
                   <span>Facebook Post</span>
                 </button>
+
+                {(() => {
+                  const key = `${String(selectedSaint.month).padStart(2, '0')}-${String(selectedSaint.day).padStart(2, '0')}`;
+                  const reelHref = RENDERED_SAINT_REEL_SLUGS[key];
+                  return reelHref ? (
+                    <a
+                      href={reelHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg bg-amber-800 hover:bg-amber-900 text-white text-xs font-semibold shadow-xs transition-colors whitespace-nowrap shrink-0"
+                      title={`Watch 2-Minute Reel for ${selectedSaint.feastDate}`}
+                    >
+                      <Film className="w-4 h-4" />
+                      <span>2-Min Reel</span>
+                    </a>
+                  ) : (
+                    <a
+                      href={`/saint-of-the-day-reels?month=${selectedSaint.month}#day-${key}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg border border-white/70 dark:border-stone-700 bg-white/55 dark:bg-stone-900/60 hover:bg-white/80 dark:hover:bg-stone-800 text-stone-900 dark:text-stone-200 text-xs font-semibold backdrop-blur-md transition-colors whitespace-nowrap shrink-0"
+                      title="Open Saint of the Day 2-Min Reel Series (Jan 1 – Dec 31)"
+                    >
+                      <Film className="w-4 h-4" />
+                      <span>Reel Series</span>
+                    </a>
+                  );
+                })()}
               </div>
             </div>
 
