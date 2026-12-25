@@ -123,7 +123,7 @@
 /* Refined always-visible vertical scrollbar for scrollable dashboard widget lists */
 .sanctum-visible-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #B4AACB #F4F1FA;
+  scrollbar-color: #B8A390 #F7F2EC;
 }
 
 .sanctum-visible-scrollbar::-webkit-scrollbar {
@@ -131,17 +131,17 @@
 }
 
 .sanctum-visible-scrollbar::-webkit-scrollbar-track {
-  background: #F4F1FA;
+  background: #F7F2EC;
   border-radius: 9999px;
 }
 
 .sanctum-visible-scrollbar::-webkit-scrollbar-thumb {
-  background: #B4AACB;
+  background: #B8A390;
   border-radius: 9999px;
 }
 
 .sanctum-visible-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #25203B;
+  background: #3A2113;
 }
 
 /* Spiritual Checklist Icon: Ballpen makes strictly two movements (1: lower check stroke, 2: upper check stroke) */

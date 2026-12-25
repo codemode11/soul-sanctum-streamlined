@@ -5937,7 +5937,7 @@ app.get('/wordmark-lab', (_req, res) => {
     function renderWordmarkHtml(fx) {
       const src = isDark
         ? '/images/soul-sanctum-masthead-gold-classic.png?v=5'
-        : '/images/soul-sanctum-masthead-brown-gold.png?v=4';
+        : '/images/soul-sanctum-masthead-brown-gold.png?v=5';
       const filter = isDark ? fx.darkFilter : fx.lightFilter;
       const aura = isDark ? (fx.darkAura || '') : (fx.lightAura || '');
       return \`

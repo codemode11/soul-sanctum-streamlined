@@ -128,14 +128,14 @@ export const VaticanNewsWidget: React.FC<VaticanNewsWidgetProps> = ({
           disabled={isRefreshing}
           aria-label="Refresh Vatican News"
           title="Refresh live Vatican News"
-          className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-[#CFC8DF] bg-white hover:border-[#25203B] text-[#1A173B] text-[10.5px] font-cinzel font-bold uppercase tracking-[0.06em] cursor-pointer transition-colors disabled:opacity-50"
+          className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-[#DCCFC2] bg-white hover:border-[#3A2113] text-[#2C190E] text-[10.5px] font-cinzel font-bold uppercase tracking-[0.06em] cursor-pointer transition-colors disabled:opacity-50"
         >
           <RefreshCw className={`w-3 h-3 text-[#8A6522] ${isRefreshing ? 'animate-spin' : ''}`} />
           <span>Refresh</span>
         </button>
       }
     >
-      <div className="divide-y divide-[#EAE7F1] flex-1">
+      <div className="divide-y divide-[#EFE8E0] flex-1">
         {stories.slice(0, 4).map((story, idx) => (
           <button
             key={story.id}
@@ -151,7 +151,7 @@ export const VaticanNewsWidget: React.FC<VaticanNewsWidgetProps> = ({
                 {story.date}
               </span>
             </div>
-            <h4 className="font-serif text-[16px] font-bold text-[#1A173B] group-hover:text-[#312E81] leading-snug mt-0.5 transition-colors">
+            <h4 className="font-serif text-[16px] font-bold text-[#2C190E] group-hover:text-[#8A5A2B] leading-snug mt-0.5 transition-colors">
               {toCurvedQuotes(story.title)}
             </h4>
             {story.summary && (
@@ -339,24 +339,24 @@ export const CatholicArticlesReaderWidget: React.FC<CatholicArticlesReaderWidget
         /* DESIGNATED READER MODE */
         <div className="flex flex-col gap-3 flex-1 min-h-0">
           {/* Reader Toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#EAE7F1]">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#EFE8E0]">
             <button
               type="button"
               onClick={handleCloseReader}
-              className="inline-flex items-center gap-1 text-xs font-cinzel font-bold uppercase tracking-[0.08em] text-[#25203B] hover:text-[#8A6522] cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1 text-xs font-cinzel font-bold uppercase tracking-[0.08em] text-[#3A2113] hover:text-[#8A6522] cursor-pointer transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Articles List</span>
             </button>
 
             <div className="flex items-center gap-2">
-              <div className="inline-flex items-center border border-[#CFC8DF] rounded-md overflow-hidden">
+              <div className="inline-flex items-center border border-[#DCCFC2] rounded-md overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setReaderFontScale((s) => Math.max(-1, s - 1))}
                   disabled={readerFontScale <= -1}
                   aria-label="Decrease reader text size"
-                  className="px-2 py-1 text-[#1A173B] hover:bg-indigo-50 disabled:opacity-35 cursor-pointer"
+                  className="px-2 py-1 text-[#2C190E] hover:bg-amber-50 disabled:opacity-35 cursor-pointer"
                 >
                   <Minus className="w-3 h-3" />
                 </button>
@@ -366,7 +366,7 @@ export const CatholicArticlesReaderWidget: React.FC<CatholicArticlesReaderWidget
                   onClick={() => setReaderFontScale((s) => Math.min(1, s + 1))}
                   disabled={readerFontScale >= 1}
                   aria-label="Increase reader text size"
-                  className="px-2 py-1 text-[#1A173B] hover:bg-indigo-50 disabled:opacity-35 cursor-pointer"
+                  className="px-2 py-1 text-[#2C190E] hover:bg-amber-50 disabled:opacity-35 cursor-pointer"
                 >
                   <Plus className="w-3 h-3" />
                 </button>
@@ -375,7 +375,7 @@ export const CatholicArticlesReaderWidget: React.FC<CatholicArticlesReaderWidget
               <button
                 type="button"
                 onClick={handleToggleReaderAudio}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#25203B] hover:bg-[#161329] text-white text-[11px] font-cinzel font-bold uppercase tracking-[0.08em] cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#3A2113] hover:bg-[#21120A] text-white text-[11px] font-cinzel font-bold uppercase tracking-[0.08em] cursor-pointer transition-colors"
               >
                 {isPlayingHere ? (
                   <>
@@ -408,14 +408,14 @@ export const CatholicArticlesReaderWidget: React.FC<CatholicArticlesReaderWidget
           </div>
 
           {/* Reader Footer */}
-          <div className="pt-2 border-t border-[#EAE7F1] flex items-center justify-between gap-2 text-xs font-serif text-slate-500">
+          <div className="pt-2 border-t border-[#EFE8E0] flex items-center justify-between gap-2 text-xs font-serif text-slate-500">
             <span className="truncate">{activeReaderArticle.publishedDate}</span>
             {activeReaderArticle.link && /^https?:\/\//i.test(activeReaderArticle.link) && (
               <a
                 href={activeReaderArticle.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[#25203B] hover:text-[#8A6522] font-medium shrink-0"
+                className="inline-flex items-center gap-1 text-[#3A2113] hover:text-[#8A6522] font-medium shrink-0"
               >
                 <span>Original Source</span>
                 <ExternalLink className="w-3 h-3" />
@@ -434,7 +434,7 @@ export const CatholicArticlesReaderWidget: React.FC<CatholicArticlesReaderWidget
               aria-label="Filter Catholic articles by source"
               value={selectedSourceFilter}
               onChange={(e) => setSelectedSourceFilter(e.target.value)}
-              className="text-xs font-serif text-[#1A173B] bg-white border border-[#CFC8DF] rounded-md px-2 py-1 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#352A46]"
+              className="text-xs font-serif text-[#2C190E] bg-white border border-[#DCCFC2] rounded-md px-2 py-1 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#593824]"
             >
               <option value="all">Featured & All Sources</option>
               {CATHOLIC_RSS_SOURCES.slice(0, 10).map((src) => (
@@ -445,7 +445,7 @@ export const CatholicArticlesReaderWidget: React.FC<CatholicArticlesReaderWidget
             </select>
           </div>
 
-          <div className="divide-y divide-[#EAE7F1] flex-1">
+          <div className="divide-y divide-[#EFE8E0] flex-1">
             {filteredArticles.slice(0, 4).map((article) => (
               <div
                 key={article.id}
@@ -459,7 +459,7 @@ export const CatholicArticlesReaderWidget: React.FC<CatholicArticlesReaderWidget
                   <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.14em] text-[#8A6522]">
                     {article.sourceName} · {article.readTime}
                   </div>
-                  <h4 className="font-serif text-[16px] font-bold text-[#1A173B] group-hover:text-[#312E81] leading-snug mt-0.5 line-clamp-2 transition-colors">
+                  <h4 className="font-serif text-[16px] font-bold text-[#2C190E] group-hover:text-[#8A5A2B] leading-snug mt-0.5 line-clamp-2 transition-colors">
                     {toCurvedQuotes(article.title)}
                   </h4>
                   <div className="font-serif italic text-xs text-slate-500 mt-0.5 truncate">
@@ -469,7 +469,7 @@ export const CatholicArticlesReaderWidget: React.FC<CatholicArticlesReaderWidget
                 <button
                   type="button"
                   onClick={() => openInDesignatedReader(article)}
-                  className="mt-1 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#CFC8DF] hover:border-[#25203B] hover:bg-[#25203B] hover:text-white text-[#1A173B] text-[11px] font-cinzel font-bold uppercase tracking-[0.06em] cursor-pointer transition-colors shrink-0"
+                  className="mt-1 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#DCCFC2] hover:border-[#3A2113] hover:bg-[#3A2113] hover:text-white text-[#2C190E] text-[11px] font-cinzel font-bold uppercase tracking-[0.06em] cursor-pointer transition-colors shrink-0"
                 >
                   <BookOpen className="w-3 h-3" />
                   <span>Read</span>
@@ -639,13 +639,13 @@ export const MagisteriumAIWidget: React.FC<MagisteriumAIWidgetProps> = ({
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="Ask a Catholic doctrinal question…"
             aria-label="Ask Magisterium AI a question"
-            className="flex-1 min-w-0 px-3 py-2 rounded-lg border border-[#CFC8DF] bg-white font-serif text-[13.5px] text-[#1A173B] placeholder:text-slate-400 focus:outline-none focus:border-[#25203B]"
+            className="flex-1 min-w-0 px-3 py-2 rounded-lg border border-[#DCCFC2] bg-white font-serif text-[13.5px] text-[#2C190E] placeholder:text-slate-400 focus:outline-none focus:border-[#3A2113]"
           />
           <button
             type="submit"
             disabled={isLoading || !question.trim()}
             aria-label="Submit Magisterium AI inquiry"
-            className="h-9 px-3 rounded-lg bg-[#25203B] hover:bg-[#161329] disabled:opacity-45 text-white inline-flex items-center justify-center cursor-pointer transition-colors shrink-0"
+            className="h-9 px-3 rounded-lg bg-[#3A2113] hover:bg-[#21120A] disabled:opacity-45 text-white inline-flex items-center justify-center cursor-pointer transition-colors shrink-0"
           >
             {isLoading ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -671,16 +671,16 @@ export const MagisteriumAIWidget: React.FC<MagisteriumAIWidgetProps> = ({
               {answer.replace(/\*\*/g, '')}
             </div>
             {citations.length > 0 && (
-              <div className="text-[11px] font-serif text-slate-500 truncate pt-1 border-t border-[#EAE7F1]">
+              <div className="text-[11px] font-serif text-slate-500 truncate pt-1 border-t border-[#EFE8E0]">
                 Sources: {citations.slice(0, 2).map((c) => c.documentTitle).join(' · ')}
               </div>
             )}
-            <div className="pt-2 border-t border-[#EAE7F1] flex items-center justify-between gap-2">
+            <div className="pt-2 border-t border-[#EFE8E0] flex items-center justify-between gap-2">
               <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={handleToggleAudio}
-                  className="inline-flex items-center gap-1 text-xs font-cinzel font-bold uppercase tracking-[0.06em] text-[#25203B] hover:text-[#8A6522] cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-cinzel font-bold uppercase tracking-[0.06em] text-[#3A2113] hover:text-[#8A6522] cursor-pointer"
                 >
                   {isPlayingHere ? (
                     <>
@@ -697,7 +697,7 @@ export const MagisteriumAIWidget: React.FC<MagisteriumAIWidgetProps> = ({
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex items-center gap-1 text-xs font-cinzel font-bold uppercase tracking-[0.06em] text-slate-500 hover:text-[#1A173B] cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-cinzel font-bold uppercase tracking-[0.06em] text-slate-500 hover:text-[#2C190E] cursor-pointer"
                 >
                   {copied ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
                   <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -709,7 +709,7 @@ export const MagisteriumAIWidget: React.FC<MagisteriumAIWidgetProps> = ({
                   setAnswer(null);
                   setLastAsked(null);
                 }}
-                className="text-[11px] font-serif text-slate-500 hover:text-[#1A173B] cursor-pointer"
+                className="text-[11px] font-serif text-slate-500 hover:text-[#2C190E] cursor-pointer"
               >
                 New Question
               </button>
@@ -720,13 +720,13 @@ export const MagisteriumAIWidget: React.FC<MagisteriumAIWidgetProps> = ({
             <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">
               Suggested Inquiries
             </div>
-            <div className="divide-y divide-[#EAE7F1]">
+            <div className="divide-y divide-[#EFE8E0]">
               {QUICK_MAGISTERIUM_PROMPTS.map((prompt) => (
                 <button
                   key={prompt}
                   type="button"
                   onClick={() => submitQuery(prompt)}
-                  className="w-full text-left py-2 font-serif text-[14.5px] text-[#1A173B] hover:text-[#8A6522] cursor-pointer transition-colors block"
+                  className="w-full text-left py-2 font-serif text-[14.5px] text-[#2C190E] hover:text-[#8A6522] cursor-pointer transition-colors block"
                 >
                   {prompt}
                 </button>
@@ -974,7 +974,7 @@ export const MedjugorjeMessagesWidget: React.FC<MedjugorjeMessagesWidgetProps> =
               }}
               placeholder="Search 1981–2026 (word, date, seer)…"
               aria-label="Search Medjugorje messages from 1981 to 2026"
-              className="w-full pl-8 pr-2.5 py-1.5 rounded-lg border border-[#CFC8DF] bg-white font-serif text-[12.5px] text-[#1A173B] placeholder:text-slate-400 focus:outline-none focus:border-[#25203B]"
+              className="w-full pl-8 pr-2.5 py-1.5 rounded-lg border border-[#DCCFC2] bg-white font-serif text-[12.5px] text-[#2C190E] placeholder:text-slate-400 focus:outline-none focus:border-[#3A2113]"
             />
           </div>
           <select
@@ -984,7 +984,7 @@ export const MedjugorjeMessagesWidget: React.FC<MedjugorjeMessagesWidgetProps> =
               setSelectedYear(e.target.value);
               setMessageIdx(0);
             }}
-            className="shrink-0 rounded-lg border border-[#CFC8DF] bg-white px-2 py-1.5 font-serif text-[12px] font-semibold text-[#1A173B] focus:outline-none focus:border-[#25203B]"
+            className="shrink-0 rounded-lg border border-[#DCCFC2] bg-white px-2 py-1.5 font-serif text-[12px] font-semibold text-[#2C190E] focus:outline-none focus:border-[#3A2113]"
           >
             <option value="all">1981–2026</option>
             {availableYears.map((yr) => (
@@ -1011,7 +1011,7 @@ export const MedjugorjeMessagesWidget: React.FC<MedjugorjeMessagesWidgetProps> =
                   setSelectedYear('all');
                   setMessageIdx(0);
                 }}
-                className="text-[10.5px] font-cinzel font-bold uppercase tracking-[0.06em] text-slate-500 hover:text-[#1A173B] underline cursor-pointer shrink-0"
+                className="text-[10.5px] font-cinzel font-bold uppercase tracking-[0.06em] text-slate-500 hover:text-[#2C190E] underline cursor-pointer shrink-0"
               >
                 Clear
               </button>
@@ -1023,7 +1023,7 @@ export const MedjugorjeMessagesWidget: React.FC<MedjugorjeMessagesWidgetProps> =
                 type="button"
                 onClick={() => setMessageIdx((i) => (i - 1 + total) % total)}
                 aria-label="Previous Medjugorje message"
-                className="p-1 rounded hover:bg-indigo-50 text-[#1A173B] cursor-pointer"
+                className="p-1 rounded hover:bg-amber-50 text-[#2C190E] cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -1031,7 +1031,7 @@ export const MedjugorjeMessagesWidget: React.FC<MedjugorjeMessagesWidgetProps> =
                 type="button"
                 onClick={() => setMessageIdx((i) => (i + 1) % total)}
                 aria-label="Next Medjugorje message"
-                className="p-1 rounded hover:bg-indigo-50 text-[#1A173B] cursor-pointer"
+                className="p-1 rounded hover:bg-amber-50 text-[#2C190E] cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -1042,12 +1042,12 @@ export const MedjugorjeMessagesWidget: React.FC<MedjugorjeMessagesWidgetProps> =
         {/* Scrollable Message Content */}
         {activeMessage ? (
           <div className="flex-1 min-h-0 overflow-y-scroll pr-2 sanctum-visible-scrollbar space-y-2">
-            <p className="font-serif not-italic font-normal text-[15.5px] text-[#1A173B] leading-relaxed">
+            <p className="font-serif not-italic font-normal text-[15.5px] text-[#2C190E] leading-relaxed">
               “{toCurvedQuotes(activeMessage.messageText)}”
             </p>
 
             {activeMessage.scriptureAnchor && (
-              <p className="font-serif text-[12px] text-slate-600 pt-1.5 border-t border-[#EAE7F1]">
+              <p className="font-serif text-[12px] text-slate-600 pt-1.5 border-t border-[#EFE8E0]">
                 <span className="font-semibold text-[#8A6522]">
                   {activeMessage.scriptureAnchor.citation}:
                 </span>{' '}
@@ -1065,12 +1065,12 @@ export const MedjugorjeMessagesWidget: React.FC<MedjugorjeMessagesWidgetProps> =
         )}
 
         {/* Pinned Footer */}
-        <div className="shrink-0 pt-2 border-t border-[#EAE7F1] flex items-center justify-between gap-2">
+        <div className="shrink-0 pt-2 border-t border-[#EFE8E0] flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={handleToggleAudio}
             disabled={!activeMessage}
-            className="inline-flex items-center gap-1.5 text-xs font-cinzel font-bold uppercase tracking-[0.08em] text-[#25203B] hover:text-[#8A6522] cursor-pointer transition-colors disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 text-xs font-cinzel font-bold uppercase tracking-[0.08em] text-[#3A2113] hover:text-[#8A6522] cursor-pointer transition-colors disabled:opacity-40"
           >
             {isPlayingHere ? (
               <>
@@ -1206,7 +1206,7 @@ export const CatholicGlossaryWidget: React.FC<CatholicGlossaryWidgetProps> = ({
             }}
             placeholder="Search terms (e.g. Epiclesis, Theotokos)…"
             aria-label="Search Catholic glossary terms"
-            className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-[#CFC8DF] bg-white font-serif text-[13px] text-[#1A173B] placeholder:text-slate-400 focus:outline-none focus:border-[#25203B]"
+            className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-[#DCCFC2] bg-white font-serif text-[13px] text-[#2C190E] placeholder:text-slate-400 focus:outline-none focus:border-[#3A2113]"
           />
         </div>
 
@@ -1215,7 +1215,7 @@ export const CatholicGlossaryWidget: React.FC<CatholicGlossaryWidgetProps> = ({
           <div className="flex-1 min-h-0 overflow-y-scroll pr-2 sanctum-visible-scrollbar space-y-2">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <div className="font-serif text-[17px] font-bold text-[#1A173B] leading-snug">
+                <div className="font-serif text-[17px] font-bold text-[#2C190E] leading-snug">
                   {activeTerm.term}
                 </div>
                 <div className="font-serif text-xs text-slate-500">
@@ -1233,7 +1233,7 @@ export const CatholicGlossaryWidget: React.FC<CatholicGlossaryWidgetProps> = ({
                       );
                     }}
                     aria-label="Previous glossary term"
-                    className="p-1 rounded hover:bg-indigo-50 text-[#1A173B] cursor-pointer"
+                    className="p-1 rounded hover:bg-amber-50 text-[#2C190E] cursor-pointer"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -1244,7 +1244,7 @@ export const CatholicGlossaryWidget: React.FC<CatholicGlossaryWidgetProps> = ({
                       setTermIdx((i) => (i + 1) % matchingTerms.length);
                     }}
                     aria-label="Next glossary term"
-                    className="p-1 rounded hover:bg-indigo-50 text-[#1A173B] cursor-pointer"
+                    className="p-1 rounded hover:bg-amber-50 text-[#2C190E] cursor-pointer"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -1257,13 +1257,13 @@ export const CatholicGlossaryWidget: React.FC<CatholicGlossaryWidgetProps> = ({
             </p>
 
             {activeTerm.detailedExplanation && (
-              <p className="font-serif text-[15px] text-slate-700 leading-relaxed whitespace-pre-line pt-2 border-t border-[#EAE7F1]">
+              <p className="font-serif text-[15px] text-slate-700 leading-relaxed whitespace-pre-line pt-2 border-t border-[#EFE8E0]">
                 {activeTerm.detailedExplanation}
               </p>
             )}
 
             {activeTerm.scripturalBasis && (
-              <p className="font-serif text-[13px] text-slate-600 leading-relaxed pt-2 border-t border-[#EAE7F1]">
+              <p className="font-serif text-[13px] text-slate-600 leading-relaxed pt-2 border-t border-[#EFE8E0]">
                 <span className="font-cinzel text-[10px] font-bold uppercase tracking-[0.08em] text-[#8A6522] mr-1">
                   Scripture:
                 </span>
@@ -1294,12 +1294,12 @@ export const CatholicGlossaryWidget: React.FC<CatholicGlossaryWidgetProps> = ({
         )}
 
         {/* Pinned Footer */}
-        <div className="shrink-0 pt-2 border-t border-[#EAE7F1] flex items-center justify-between gap-2">
+        <div className="shrink-0 pt-2 border-t border-[#EFE8E0] flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={handleToggleAudio}
             disabled={!activeTerm}
-            className="inline-flex items-center gap-1.5 text-xs font-cinzel font-bold uppercase tracking-[0.08em] text-[#25203B] hover:text-[#8A6522] disabled:opacity-40 cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-cinzel font-bold uppercase tracking-[0.08em] text-[#3A2113] hover:text-[#8A6522] disabled:opacity-40 cursor-pointer transition-colors"
           >
             {isPlayingHere ? (
               <>
@@ -1527,7 +1527,7 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
         }
       >
         {/* Platform Switcher */}
-        <div className="shrink-0 flex items-center justify-between gap-2 border-b border-[#EAE7F1] pb-2">
+        <div className="shrink-0 flex items-center justify-between gap-2 border-b border-[#EFE8E0] pb-2">
           <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
             {([
               { id: 'facebook', label: 'Facebook' },
@@ -1541,8 +1541,8 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
                   onClick={() => setPlatform(tab.id)}
                   className={`px-2.5 py-1.5 rounded-lg text-xs font-cinzel font-bold uppercase tracking-[0.06em] cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-[#25203B] text-white'
-                      : 'text-[#1A173B] hover:bg-indigo-50'
+                      ? 'bg-[#3A2113] text-white'
+                      : 'text-[#2C190E] hover:bg-amber-50'
                   }`}
                 >
                   {tab.label}
@@ -1556,7 +1556,7 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
             disabled={isRefreshing}
             title="Refresh live feed"
             aria-label="Refresh live feed"
-            className="p-1.5 rounded-lg text-slate-500 hover:text-[#1A173B] hover:bg-indigo-50 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+            className="p-1.5 rounded-lg text-slate-500 hover:text-[#2C190E] hover:bg-amber-50 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
           </button>
@@ -1573,11 +1573,11 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
               return (
                 <article
                   key={post.id}
-                  className="rounded-lg border border-[#EAE7F1] bg-[#FAF9FC] overflow-hidden"
+                  className="rounded-lg border border-[#EFE8E0] bg-[#FAF9FC] overflow-hidden"
                 >
-                  <div className="px-2.5 py-2 flex items-center justify-between gap-2 border-b border-[#EAE7F1]/70 bg-white">
+                  <div className="px-2.5 py-2 flex items-center justify-between gap-2 border-b border-[#EFE8E0]/70 bg-white">
                     <div className="min-w-0">
-                      <div className="font-serif text-[12.5px] font-bold text-[#1A173B] truncate">
+                      <div className="font-serif text-[12.5px] font-bold text-[#2C190E] truncate">
                         {post.sourceName}
                       </div>
                       <div className="font-serif text-[10.5px] text-slate-500 truncate">
@@ -1588,7 +1588,7 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
                       href={post.postUrl || post.pageUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[10.5px] font-cinzel font-bold uppercase tracking-[0.06em] text-[#8A6522] hover:text-[#1A173B] shrink-0"
+                      className="inline-flex items-center gap-1 text-[10.5px] font-cinzel font-bold uppercase tracking-[0.06em] text-[#8A6522] hover:text-[#2C190E] shrink-0"
                     >
                       <span>View</span>
                       <ExternalLink className="w-3 h-3" />
@@ -1657,7 +1657,7 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
                 aria-label="Select Catholic Instagram account"
                 value={selectedIgSource.id}
                 onChange={(e) => setSelectedIgSourceId(e.target.value)}
-                className="min-w-0 flex-1 rounded-lg border border-[#D8D3E6] bg-white px-2.5 py-1.5 font-serif text-xs font-semibold text-[#1A173B] focus:outline-none focus:border-[#312E81]"
+                className="min-w-0 flex-1 rounded-lg border border-[#E4DAD0] bg-white px-2.5 py-1.5 font-serif text-xs font-semibold text-[#2C190E] focus:outline-none focus:border-[#8A5A2B]"
               >
                 {CATHOLIC_INSTAGRAM_SOURCES.map((src) => (
                   <option key={src.id} value={src.id}>
@@ -1669,7 +1669,7 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
                 href={selectedIgSource.profileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-[#D8D3E6] text-[10.5px] font-cinzel font-bold uppercase tracking-[0.06em] text-[#8A6522] hover:text-[#1A173B] hover:bg-indigo-50 shrink-0"
+                className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-[#E4DAD0] text-[10.5px] font-cinzel font-bold uppercase tracking-[0.06em] text-[#8A6522] hover:text-[#2C190E] hover:bg-amber-50 shrink-0"
               >
                 <span>Profile</span>
                 <ExternalLink className="w-3 h-3" />
@@ -1706,11 +1706,11 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
                 return (
                   <article
                     key={`${post.id}-${embedRefreshKey}`}
-                    className="rounded-lg border border-[#EAE7F1] bg-[#FAF9FC] overflow-hidden"
+                    className="rounded-lg border border-[#EFE8E0] bg-[#FAF9FC] overflow-hidden"
                   >
-                    <div className="px-2.5 py-2 flex items-center justify-between gap-2 border-b border-[#EAE7F1]/70 bg-white">
+                    <div className="px-2.5 py-2 flex items-center justify-between gap-2 border-b border-[#EFE8E0]/70 bg-white">
                       <div className="min-w-0">
-                        <div className="font-serif text-[12.5px] font-bold text-[#1A173B] truncate">
+                        <div className="font-serif text-[12.5px] font-bold text-[#2C190E] truncate">
                           {selectedIgSource.name}
                         </div>
                         <div className="font-serif text-[10.5px] text-slate-500 truncate">
@@ -1721,7 +1721,7 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
                         href={post.postUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[10.5px] font-cinzel font-bold uppercase tracking-[0.06em] text-[#8A6522] hover:text-[#1A173B] shrink-0"
+                        className="inline-flex items-center gap-1 text-[10.5px] font-cinzel font-bold uppercase tracking-[0.06em] text-[#8A6522] hover:text-[#2C190E] shrink-0"
                       >
                         <span>View</span>
                         <ExternalLink className="w-3 h-3" />
@@ -1784,7 +1784,7 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
         )}
 
         {/* Pinned Footer */}
-        <div className="shrink-0 pt-1.5 border-t border-[#EAE7F1] flex items-center justify-between text-[11.5px] font-serif text-slate-500 tabular-nums">
+        <div className="shrink-0 pt-1.5 border-t border-[#EFE8E0] flex items-center justify-between text-[11.5px] font-serif text-slate-500 tabular-nums">
           <span>
             {platform === 'facebook'
               ? `${visibleFbPosts.length} Facebook dispatches`
@@ -1922,7 +1922,7 @@ ${commentary.practicalApplication}`;
       >
         <p className="font-serif text-[15px] text-slate-800 leading-relaxed whitespace-pre-line">
           {heading && (
-            <strong className="font-bold text-[#1A173B] mr-1">
+            <strong className="font-bold text-[#2C190E] mr-1">
               {toCurvedQuotes(heading)}:
             </strong>
           )}
@@ -1962,7 +1962,7 @@ ${commentary.practicalApplication}`;
         }
       >
         {/* Pinned Section Tabs + Audio & Copy Controls */}
-        <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#EAE7F1]">
+        <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#EFE8E0]">
           <div className="flex flex-wrap items-center gap-1.5 min-w-0">
             {availableTabs.map((tab) => (
               <button
@@ -1971,8 +1971,8 @@ ${commentary.practicalApplication}`;
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-2.5 py-1 rounded-md text-[10.5px] font-cinzel font-bold uppercase tracking-[0.06em] cursor-pointer transition-colors whitespace-nowrap ${
                   activeTab === tab.id
-                    ? 'bg-[#25203B] text-white'
-                    : 'bg-[#F5F2F8] text-[#1A173B] hover:bg-indigo-100/80'
+                    ? 'bg-[#3A2113] text-white'
+                    : 'bg-[#F5F2F8] text-[#2C190E] hover:bg-indigo-100/80'
                 }`}
               >
                 {tab.label}
@@ -1986,7 +1986,7 @@ ${commentary.practicalApplication}`;
               onClick={handleCopy}
               title="Copy full commentary"
               aria-label="Copy full commentary"
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-[#CFC8DF] hover:border-[#25203B] text-[10.5px] font-cinzel font-bold uppercase tracking-[0.06em] text-[#1A173B] cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-[#DCCFC2] hover:border-[#3A2113] text-[10.5px] font-cinzel font-bold uppercase tracking-[0.06em] text-[#2C190E] cursor-pointer transition-colors"
             >
               {copied ? (
                 <>
@@ -2007,7 +2007,7 @@ ${commentary.practicalApplication}`;
               className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10.5px] font-cinzel font-bold uppercase tracking-[0.08em] cursor-pointer transition-colors whitespace-nowrap ${
                 isPlayingHere
                   ? 'bg-[#8A6522] text-white'
-                  : 'bg-[#25203B] hover:bg-[#161329] text-white'
+                  : 'bg-[#3A2113] hover:bg-[#21120A] text-white'
               }`}
             >
               {isPlayingHere ? (
@@ -2045,7 +2045,7 @@ ${commentary.practicalApplication}`;
               <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.14em] text-[#8A6522]">
                 Holy Gospel · {commentary.scriptureReference}
               </div>
-              <p className="font-serif not-italic text-[15px] text-[#1A173B] leading-relaxed whitespace-pre-line">
+              <p className="font-serif not-italic text-[15px] text-[#2C190E] leading-relaxed whitespace-pre-line">
                 {toCurvedQuotes(commentary.scriptureText)}
               </p>
             </div>
@@ -2054,12 +2054,12 @@ ${commentary.practicalApplication}`;
           {/* Patristic Homily */}
           {showHomily && parsed.homilyParagraphs.length > 0 && (
             <section className="space-y-2.5">
-              <div className="pb-1 border-b border-[#EAE7F1]">
+              <div className="pb-1 border-b border-[#EFE8E0]">
                 <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.14em] text-[#8A6522]">
                   Patristic Homily
                 </div>
                 {parsed.homilyTitle && (
-                  <h4 className="font-serif text-[16px] font-bold text-[#1A173B] leading-snug mt-0.5">
+                  <h4 className="font-serif text-[16px] font-bold text-[#2C190E] leading-snug mt-0.5">
                     {toCurvedQuotes(parsed.homilyTitle)}
                   </h4>
                 )}
@@ -2080,7 +2080,7 @@ ${commentary.practicalApplication}`;
           {/* Catena Aurea */}
           {showCatena && parsed.catenaAureaParagraphs.length > 0 && (
             <section className="space-y-2.5">
-              <div className="font-cinzel text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8A6522] pb-1 border-b border-[#EAE7F1]">
+              <div className="font-cinzel text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8A6522] pb-1 border-b border-[#EFE8E0]">
                 Catena Aurea
               </div>
               <div className="space-y-2.5">
@@ -2094,7 +2094,7 @@ ${commentary.practicalApplication}`;
           {/* Cornelius à Lapide */}
           {showLapide && parsed.lapideParagraphs.length > 0 && (
             <section className="space-y-2.5">
-              <div className="font-cinzel text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8A6522] pb-1 border-b border-[#EAE7F1]">
+              <div className="font-cinzel text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8A6522] pb-1 border-b border-[#EFE8E0]">
                 Cornelius à Lapide, S.J.
               </div>
               <div className="space-y-2.5">
@@ -2123,7 +2123,7 @@ ${commentary.practicalApplication}`;
           {/* Notes from the Magisterium */}
           {showMagisterium && parsed.magisteriumParagraphs.length > 0 && (
             <section className="space-y-2.5">
-              <div className="font-cinzel text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8A6522] pb-1 border-b border-[#EAE7F1]">
+              <div className="font-cinzel text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8A6522] pb-1 border-b border-[#EFE8E0]">
                 Notes from the Magisterium
               </div>
               <div className="space-y-2.5">
@@ -2140,7 +2140,7 @@ ${commentary.practicalApplication}`;
               <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.14em] text-[#8A6522]">
                 Spiritual Fruit & Practical Living
               </div>
-              <p className="font-serif text-[15px] text-[#1A173B] leading-relaxed whitespace-pre-line">
+              <p className="font-serif text-[15px] text-[#2C190E] leading-relaxed whitespace-pre-line">
                 “{toCurvedQuotes(commentary.practicalApplication)}”
               </p>
             </section>

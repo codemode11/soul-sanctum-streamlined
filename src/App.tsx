@@ -1675,7 +1675,7 @@ export default function App() {
                   {/* Clean Editorial Hairline Divider Beneath Soul Sanctum Masthead */}
                   <div
                     className={`shrink-0 border-t mb-3 ${
-                      activeDashboardBg.topIsDark ? 'border-amber-200/35' : 'border-indigo-200/80'
+                      activeDashboardBg.topIsDark ? 'border-amber-200/35' : 'border-stone-300/80'
                     }`}
                     aria-hidden="true"
                   />
@@ -1712,11 +1712,11 @@ export default function App() {
                     /* 1 Expansive Main Story (~74%) + 3 Equal-Height Other Stories (~26%) Fitted Inside Hero Viewport */
                     <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2.75fr)_minmax(270px,1fr)] xl:grid-cols-[minmax(0,2.85fr)_minmax(295px,1fr)] gap-4 lg:gap-5 xl:gap-6 items-stretch lg:flex-1 lg:min-h-0">
                     {/* MAIN STORY — LARGE COMMANDING FEATURE */}
-                    <article className="group rounded-xl overflow-hidden bg-white border border-[#CFC8DF]/90 hover:border-[#5F527E]/80 shadow-[0_14px_40px_rgba(25,22,45,0.20)] transition-colors flex flex-col lg:h-full lg:min-h-0">
+                    <article className="group rounded-xl overflow-hidden bg-white border border-[#DCCFC2]/90 hover:border-[#7A5D47]/80 shadow-[0_14px_40px_rgba(38,22,12,0.20)] transition-colors flex flex-col lg:h-full lg:min-h-0">
                       <button
                         type="button"
                         onClick={openMainStory}
-                        className="relative w-full aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-0 overflow-hidden bg-[#19162D] block text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#352A46]"
+                        className="relative w-full aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-0 overflow-hidden bg-[#24140B] block text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#593824]"
                         title={`Read "${featuredMastheadArticle.title}"`}
                       >
                         <img
@@ -1736,7 +1736,7 @@ export default function App() {
 
                           <h2
                             onClick={openMainStory}
-                            className="font-serif text-xl sm:text-2xl lg:text-[28px] xl:text-[34px] font-bold text-[#1A173B] group-hover:text-[#312E81] leading-[1.12] tracking-tight text-balance cursor-pointer transition-colors"
+                            className="font-serif text-xl sm:text-2xl lg:text-[28px] xl:text-[34px] font-bold text-[#2C190E] group-hover:text-[#8A5A2B] leading-[1.12] tracking-tight text-balance cursor-pointer transition-colors"
                           >
                             {featuredMastheadArticle.title}
                           </h2>
@@ -1751,11 +1751,11 @@ export default function App() {
                           </p>
                         </div>
 
-                        <div className="pt-2.5 border-t border-[#EAE7F1] flex items-center justify-end gap-3">
+                        <div className="pt-2.5 border-t border-[#EFE8E0] flex items-center justify-end gap-3">
                           <button
                             type="button"
                             onClick={openMainStory}
-                            className="inline-flex items-center justify-center min-h-[38px] px-5 py-2 rounded-lg bg-[#25203B] hover:bg-[#161329] text-white font-cinzel text-[11px] font-bold tracking-[0.14em] uppercase transition-colors shadow-xs cursor-pointer"
+                            className="inline-flex items-center justify-center min-h-[38px] px-5 py-2 rounded-lg bg-[#3A2113] hover:bg-[#21120A] text-white font-cinzel text-[11px] font-bold tracking-[0.14em] uppercase transition-colors shadow-xs cursor-pointer"
                             title="Read this full story in Catholic Articles"
                           >
                             Read Full Story
@@ -1788,10 +1788,10 @@ export default function App() {
                               handleSelectTab('catholic-articles');
                             }}
                             title={`Read "${item.title}" in Catholic Articles (${item.sourceName})`}
-                            className="group w-full lg:h-full lg:min-h-0 text-left rounded-xl overflow-hidden bg-white border border-[#CFC8DF]/90 hover:border-[#5F527E]/80 shadow-[0_14px_40px_rgba(25,22,45,0.18)] flex flex-col cursor-pointer transition-colors"
+                            className="group w-full lg:h-full lg:min-h-0 text-left rounded-xl overflow-hidden bg-white border border-[#DCCFC2]/90 hover:border-[#7A5D47]/80 shadow-[0_14px_40px_rgba(38,22,12,0.18)] flex flex-col cursor-pointer transition-colors"
                           >
                             {/* Flush Edge-to-Edge Image — Equal Height Across All Three Cards */}
-                            <div className="relative w-full aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-0 overflow-hidden bg-indigo-950/10">
+                            <div className="relative w-full aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-0 overflow-hidden bg-amber-950/10">
                               <img
                                 src={item.imageUrl || '/images/sunday-stories/advent-watch-for-him.jpg'}
                                 alt={item.title}
@@ -1806,7 +1806,7 @@ export default function App() {
                               <span className="font-cinzel text-[9px] xl:text-[9.5px] font-bold tracking-[0.15em] uppercase text-[#8A6522] leading-tight truncate">
                                 {item.sourceName}
                               </span>
-                              <h3 className="font-serif text-[13px] xl:text-[14.5px] font-bold text-[#1A173B] group-hover:text-[#312E81] leading-[1.2] line-clamp-2 transition-colors">
+                              <h3 className="font-serif text-[13px] xl:text-[14.5px] font-bold text-[#2C190E] group-hover:text-[#8A5A2B] leading-[1.2] line-clamp-2 transition-colors">
                                 {item.title}
                               </h3>
                               <span className="font-serif italic text-[11px] xl:text-[11.5px] text-slate-500 group-hover:text-slate-700 leading-tight truncate transition-colors">

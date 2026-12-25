@@ -510,7 +510,7 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
             className={`font-cinzel text-[11px] font-bold uppercase tracking-[0.18em] ${
               activeBackground.topIsDark
                 ? 'text-amber-100/95 [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.75))]'
-                : 'text-[#1A173B]'
+                : 'text-[#2C190E]'
             }`}
           >
             Daily Dashboard
@@ -540,8 +540,8 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
               title="Dashboard settings"
               className={`inline-flex items-center justify-center p-1.5 rounded-lg border transition-colors cursor-pointer shrink-0 ${
                 isSettingsOpen || isCustomizeOpen
-                  ? 'bg-[#25203B] text-white border-[#25203B]'
-                  : 'bg-white/90 text-[#1A173B] border-[#CFC8DF] hover:border-[#25203B]'
+                  ? 'bg-[#3A2113] text-white border-[#3A2113]'
+                  : 'bg-white/90 text-[#2C190E] border-[#DCCFC2] hover:border-[#3A2113]'
               }`}
             >
               <Settings className="w-4 h-4" />
@@ -551,10 +551,10 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
               <div
                 role="menu"
                 aria-label="Dashboard settings"
-                className="absolute right-0 mt-2 w-[300px] sm:w-[320px] max-h-[75vh] overflow-y-auto rounded-xl bg-white/98 backdrop-blur-md border border-[#CFC8DF] shadow-[0_18px_46px_rgba(20,16,38,0.24)] p-2 z-50"
+                className="absolute right-0 mt-2 w-[300px] sm:w-[320px] max-h-[75vh] overflow-y-auto rounded-xl bg-white/98 backdrop-blur-md border border-[#DCCFC2] shadow-[0_18px_46px_rgba(20,16,38,0.24)] p-2 z-50"
               >
                 {/* Layout Controls */}
-                <div className="flex flex-col gap-1 pb-2 mb-1.5 border-b border-[#EAE7F1]">
+                <div className="flex flex-col gap-1 pb-2 mb-1.5 border-b border-[#EFE8E0]">
                   <button
                     type="button"
                     role="menuitem"
@@ -565,7 +565,7 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
                     className={`w-full flex items-center gap-3 px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer ${
                       isArrangeMode
                         ? 'bg-[#FAF5E9] ring-1 ring-[#8A6522]/60 text-[#6B4E19]'
-                        : 'hover:bg-[#F8F6FB] text-[#1A173B]'
+                        : 'hover:bg-[#FAF6F1] text-[#2C190E]'
                     }`}
                   >
                     <span
@@ -596,15 +596,15 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
                     }}
                     className={`w-full flex items-center gap-3 px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer ${
                       isCustomizeOpen
-                        ? 'bg-[#F4F0F9] ring-1 ring-[#25203B]/35 text-[#1A173B]'
-                        : 'hover:bg-[#F8F6FB] text-[#1A173B]'
+                        ? 'bg-[#F7F2EC] ring-1 ring-[#3A2113]/35 text-[#2C190E]'
+                        : 'hover:bg-[#FAF6F1] text-[#2C190E]'
                     }`}
                   >
                     <span
                       className={`w-7 h-7 rounded-md flex items-center justify-center border shrink-0 ${
                         isCustomizeOpen
-                          ? 'bg-[#25203B] border-[#25203B] text-white'
-                          : 'bg-[#F4F0F9] border-[#CFC8DF] text-[#25203B]'
+                          ? 'bg-[#3A2113] border-[#3A2113] text-white'
+                          : 'bg-[#F7F2EC] border-[#DCCFC2] text-[#3A2113]'
                       }`}
                     >
                       <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -621,7 +621,7 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
                 </div>
 
                 {/* Dashboard Background Gradients */}
-                <div className="px-2.5 pt-1 pb-2 border-b border-[#EAE7F1]">
+                <div className="px-2.5 pt-1 pb-2 border-b border-[#EFE8E0]">
                   <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.16em] text-[#8A6522]">
                     Dashboard Background
                   </div>
@@ -645,8 +645,8 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
                         }}
                         className={`w-full flex items-center gap-3 px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer ${
                           isSelected
-                            ? 'bg-[#F4F0F9] ring-1 ring-[#8A6522]/60'
-                            : 'hover:bg-[#F8F6FB]'
+                            ? 'bg-[#F7F2EC] ring-1 ring-[#8A6522]/60'
+                            : 'hover:bg-[#FAF6F1]'
                         }`}
                       >
                         <span
@@ -654,7 +654,7 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
                           className={`w-7 h-10 rounded-md border border-black/15 shadow-inner shrink-0 ${option.swatchClass}`}
                         />
                         <div className="min-w-0 flex-1">
-                          <div className="font-serif text-[13.5px] font-bold text-[#1A173B] leading-tight">
+                          <div className="font-serif text-[13.5px] font-bold text-[#2C190E] leading-tight">
                             {option.label}
                           </div>
                           <div className="font-serif text-[11.5px] text-slate-500 leading-snug mt-0.5 truncate">
@@ -664,7 +664,7 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
                         <span
                           className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 transition-colors ${
                             isSelected
-                              ? 'bg-[#25203B] text-white'
+                              ? 'bg-[#3A2113] text-white'
                               : 'text-transparent'
                           }`}
                         >
@@ -684,14 +684,14 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
       {isCustomizeOpen && (
         <section
           aria-label="Customize daily dashboard widgets"
-          className="rounded-xl bg-white/98 border border-[#CFC8DF] shadow-[0_14px_38px_rgba(25,22,45,0.14)] p-4 sm:p-5 space-y-4"
+          className="rounded-xl bg-white/98 border border-[#DCCFC2] shadow-[0_14px_38px_rgba(38,22,12,0.14)] p-4 sm:p-5 space-y-4"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#EAE7F1]">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#EFE8E0]">
             <div>
               <div className="font-cinzel text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#8A6522]">
                 Personalize Your Hero Sanctuary
               </div>
-              <h3 className="font-serif text-base font-bold text-[#1A173B]">
+              <h3 className="font-serif text-base font-bold text-[#2C190E]">
                 Choose, drag to reorder, and resize width or vertical height (1/2, 1×, 2× V)
               </h3>
             </div>
@@ -699,7 +699,7 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
               <button
                 type="button"
                 onClick={resetToDefault}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#CFC8DF] hover:border-[#25203B] text-xs font-cinzel font-bold uppercase tracking-[0.06em] text-[#1A173B] cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#DCCFC2] hover:border-[#3A2113] text-xs font-cinzel font-bold uppercase tracking-[0.06em] text-[#2C190E] cursor-pointer transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Reset Default</span>
@@ -708,7 +708,7 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
                 type="button"
                 onClick={() => setIsCustomizeOpen(false)}
                 aria-label="Close customization panel"
-                className="p-1.5 rounded-lg text-slate-500 hover:text-[#1A173B] hover:bg-slate-100 cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-500 hover:text-[#2C190E] hover:bg-slate-100 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -726,7 +726,7 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
                 type="button"
                 onClick={() => applyPreset(preset.widgets)}
                 title={preset.description}
-                className="px-3 py-1.5 rounded-lg border border-[#CFC8DF] hover:border-[#25203B] hover:bg-indigo-50/70 text-xs font-serif font-semibold text-[#1A173B] cursor-pointer transition-colors whitespace-nowrap"
+                className="px-3 py-1.5 rounded-lg border border-[#DCCFC2] hover:border-[#3A2113] hover:bg-amber-50/70 text-xs font-serif font-semibold text-[#2C190E] cursor-pointer transition-colors whitespace-nowrap"
               >
                 {preset.label}
               </button>
@@ -734,7 +734,7 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
           </div>
 
           {/* Per-Widget Visibility, Order, and Width Table */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 divide-y divide-[#EAE7F1] lg:divide-y-0">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 divide-y divide-[#EFE8E0] lg:divide-y-0">
             {widgets.map((w, idx) => {
               const meta = DASHBOARD_WIDGET_META[w.id];
               const isRowDragging = draggedId === w.id;
@@ -746,7 +746,7 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
                   onDragOver={(e) => handleDragOver(w.id, e)}
                   onDragLeave={(e) => handleDragLeave(w.id, e)}
                   onDrop={(e) => handleDrop(w.id, e)}
-                  className={`py-2.5 px-1.5 -mx-1.5 rounded-lg flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3 border-b border-[#EAE7F1] transition-colors ${
+                  className={`py-2.5 px-1.5 -mx-1.5 rounded-lg flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3 border-b border-[#EFE8E0] transition-colors ${
                     isRowDropTarget
                       ? 'bg-[#FAF8F3] ring-2 ring-[#8A6522]/70'
                       : isRowDragging
@@ -768,7 +768,7 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
                       onDragEnd={handleDragEnd}
                       title={`Drag to reorder ${meta.title}`}
                       aria-label={`Drag to reorder ${meta.title}`}
-                      className="p-1 rounded text-slate-400 hover:text-[#8A6522] hover:bg-indigo-50 cursor-grab active:cursor-grabbing shrink-0 select-none transition-colors"
+                      className="p-1 rounded text-slate-400 hover:text-[#8A6522] hover:bg-amber-50 cursor-grab active:cursor-grabbing shrink-0 select-none transition-colors"
                     >
                       <GripVertical className="w-4 h-4" />
                     </span>
@@ -780,14 +780,14 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
                       <span
                         className={`w-5 h-5 rounded flex items-center justify-center border shrink-0 transition-colors ${
                           w.visible
-                            ? 'bg-[#25203B] border-[#25203B] text-white'
-                            : 'bg-white border-[#CFC8DF] text-transparent group-hover:border-[#25203B]'
+                            ? 'bg-[#3A2113] border-[#3A2113] text-white'
+                            : 'bg-white border-[#DCCFC2] text-transparent group-hover:border-[#3A2113]'
                         }`}
                       >
                         <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                       </span>
                       <div className="min-w-0">
-                        <div className="font-serif text-sm font-bold text-[#1A173B] truncate">
+                        <div className="font-serif text-sm font-bold text-[#2C190E] truncate">
                           {meta.title}
                         </div>
                         <div className="font-serif text-[11.5px] text-slate-500 truncate">
@@ -802,7 +802,7 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
                     <div
                       role="group"
                       aria-label={`Width for ${meta.title}`}
-                      className="inline-flex items-center rounded-md border border-[#CFC8DF] overflow-hidden text-[10.5px] font-cinzel font-bold"
+                      className="inline-flex items-center rounded-md border border-[#DCCFC2] overflow-hidden text-[10.5px] font-cinzel font-bold"
                     >
                       <span
                         title="Widget width"
@@ -818,8 +818,8 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
                           aria-pressed={w.size === sz}
                           className={`px-2 py-1 cursor-pointer transition-colors tabular-nums ${
                             w.size === sz
-                              ? 'bg-[#25203B] text-white'
-                              : 'text-slate-600 hover:bg-indigo-50'
+                              ? 'bg-[#3A2113] text-white'
+                              : 'text-slate-600 hover:bg-amber-50'
                           }`}
                         >
                           {sz === 'third' ? '1/3' : sz === 'half' ? '1/2' : 'Full'}
@@ -831,7 +831,7 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
                     <div
                       role="group"
                       aria-label={`Vertical height for ${meta.title}`}
-                      className="inline-flex items-center rounded-md border border-[#CFC8DF] overflow-hidden text-[10.5px] font-cinzel font-bold"
+                      className="inline-flex items-center rounded-md border border-[#DCCFC2] overflow-hidden text-[10.5px] font-cinzel font-bold"
                     >
                       <span
                         title="Widget vertical height"
@@ -856,8 +856,8 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
                             title={ht.title}
                             className={`px-2 py-1 cursor-pointer transition-colors tabular-nums whitespace-nowrap ${
                               isActive
-                                ? 'bg-[#25203B] text-white'
-                                : 'text-slate-600 hover:bg-indigo-50'
+                                ? 'bg-[#3A2113] text-white'
+                                : 'text-slate-600 hover:bg-amber-50'
                             }`}
                           >
                             {ht.label}
@@ -872,7 +872,7 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
                       onClick={() => moveWidget(w.id, -1)}
                       disabled={idx === 0}
                       aria-label={`Move ${meta.title} up`}
-                      className="p-1 rounded text-[#1A173B] hover:bg-indigo-50 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                      className="p-1 rounded text-[#2C190E] hover:bg-amber-50 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
                     >
                       <ChevronUp className="w-4 h-4" />
                     </button>
@@ -881,7 +881,7 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
                       onClick={() => moveWidget(w.id, 1)}
                       disabled={idx === widgets.length - 1}
                       aria-label={`Move ${meta.title} down`}
-                      className="p-1 rounded text-[#1A173B] hover:bg-indigo-50 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                      className="p-1 rounded text-[#2C190E] hover:bg-amber-50 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
                     >
                       <ChevronDown className="w-4 h-4" />
                     </button>
@@ -921,14 +921,14 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
           ))}
         </div>
       ) : (
-        <div className="rounded-xl bg-white/95 border border-[#CFC8DF] p-8 text-center space-y-3">
-          <p className="font-serif text-base text-[#1A173B]">
+        <div className="rounded-xl bg-white/95 border border-[#DCCFC2] p-8 text-center space-y-3">
+          <p className="font-serif text-base text-[#2C190E]">
             All daily dashboard widgets are currently hidden.
           </p>
           <button
             type="button"
             onClick={resetToDefault}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#25203B] hover:bg-[#161329] text-white font-cinzel text-xs font-bold uppercase tracking-[0.12em] cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#3A2113] hover:bg-[#21120A] text-white font-cinzel text-xs font-bold uppercase tracking-[0.12em] cursor-pointer transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Restore All Widgets</span>

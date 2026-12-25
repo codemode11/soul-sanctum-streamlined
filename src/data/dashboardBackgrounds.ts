@@ -21,9 +21,9 @@ export interface DashboardBackgroundOption {
   isFrostedGlass?: boolean;
 }
 
-export const DASHBOARD_BACKGROUND_STORAGE_KEY = 'soul_sanctum_dashboard_bg_v1';
+export const DASHBOARD_BACKGROUND_STORAGE_KEY = 'soul_sanctum_dashboard_bg_v2';
 
-export const DEFAULT_DASHBOARD_BACKGROUND_ID: DashboardBackgroundId = 'white-indigo';
+export const DEFAULT_DASHBOARD_BACKGROUND_ID: DashboardBackgroundId = 'dark-brown-white';
 
 export const DASHBOARD_BACKGROUND_OPTIONS: DashboardBackgroundOption[] = [
   {

@@ -137,14 +137,14 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
 
   return (
     <article
-      className={`h-full w-full min-w-0 overflow-hidden rounded-xl bg-white/95 border transition-all duration-150 flex flex-col shadow-[0_8px_28px_rgba(25,22,45,0.10)] ${
+      className={`h-full w-full min-w-0 overflow-hidden rounded-xl bg-white/95 border transition-all duration-150 flex flex-col shadow-[0_8px_28px_rgba(38,22,12,0.10)] ${
         isDropTarget
-          ? 'border-[#8A6522] ring-2 ring-[#8A6522] ring-offset-2 ring-offset-[#F4F1FA] shadow-[0_14px_34px_rgba(138,101,34,0.22)]'
+          ? 'border-[#8A6522] ring-2 ring-[#8A6522] ring-offset-2 ring-offset-[#F7F2EC] shadow-[0_14px_34px_rgba(138,101,34,0.22)]'
           : isDragging
           ? 'opacity-50 scale-[0.985] border-[#8A6522] ring-2 ring-[#8A6522]/40'
           : isEditing
           ? 'border-[#8A6522]/75 ring-1 ring-[#8A6522]/25'
-          : 'border-[#CFC8DF]/90 hover:border-[#8D81AC]/90'
+          : 'border-[#DCCFC2]/90 hover:border-[#8D81AC]/90'
       }`}
     >
       {/* Edit Layout Bar (only shown while customizing on canvas) */}
@@ -166,7 +166,7 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
               onClick={onMovePrev}
               disabled={!canMovePrev}
               title="Move earlier"
-              className="p-1.5 rounded-md text-[#1A173B] hover:bg-indigo-100/80 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed transition-colors"
+              className="p-1.5 rounded-md text-[#2C190E] hover:bg-indigo-100/80 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
             </button>
@@ -175,7 +175,7 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
               onClick={onMoveNext}
               disabled={!canMoveNext}
               title="Move later"
-              className="p-1.5 rounded-md text-[#1A173B] hover:bg-indigo-100/80 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed transition-colors"
+              className="p-1.5 rounded-md text-[#2C190E] hover:bg-indigo-100/80 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed transition-colors"
             >
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
@@ -183,7 +183,7 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
               type="button"
               onClick={onCycleSize}
               title="Cycle widget width (1/3, 1/2, Full)"
-              className="px-2 py-1 rounded-md text-[11px] font-cinzel font-bold text-[#1A173B] hover:bg-indigo-100/80 flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap"
+              className="px-2 py-1 rounded-md text-[11px] font-cinzel font-bold text-[#2C190E] hover:bg-indigo-100/80 flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap"
             >
               <Maximize2 className="w-3 h-3 text-[#8A6522]" />
               <span className="tabular-nums">{sizeLabel}</span>
@@ -195,8 +195,8 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
                 title="Cycle vertical height (1× V, 2× V, 1/2 V)"
                 className={`px-2 py-1 rounded-md text-[10.5px] font-cinzel font-bold flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap tabular-nums ${
                   height !== 'full'
-                    ? 'bg-[#25203B] text-white'
-                    : 'text-[#1A173B] hover:bg-indigo-100/80'
+                    ? 'bg-[#3A2113] text-white'
+                    : 'text-[#2C190E] hover:bg-indigo-100/80'
                 }`}
               >
                 <ArrowUpDown className="w-3 h-3 shrink-0" />
@@ -230,7 +230,7 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
             : isCrimson
             ? 'bg-gradient-to-r from-[#450A0A] via-[#240B0C] to-[#121619] border-red-900/50 text-white'
             : `${banner.bgClassName || 'bg-[#1C120C]'} ${banner.borderClassName || 'border-amber-500/30'} text-stone-100`
-          : 'border-[#EAE7F1]';
+          : 'border-[#EFE8E0]';
 
         const scrimClass = isLightMarian
           ? 'bg-gradient-to-r from-[#EAF3FC] via-[#DCEBF8]/78 to-transparent'
@@ -259,7 +259,7 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
           : 'text-amber-300/95 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]';
 
         const titleClass = !banner
-          ? 'text-[#1A173B]'
+          ? 'text-[#2C190E]'
           : isLightMarian
           ? 'text-[#172B69]'
           : isSlateMarian
@@ -275,7 +275,7 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
           : 'text-amber-100/80 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]';
 
         const actionBtnClass = !banner
-          ? 'text-[#25203B] hover:text-[#8A6522] px-1 py-0.5'
+          ? 'text-[#3A2113] hover:text-[#8A6522] px-1 py-0.5'
           : isLightMarian
           ? 'bg-white/80 hover:bg-white border border-[#BFD4EA] text-[#172B69] px-2 py-1 rounded-md shadow-xs backdrop-blur-[2px]'
           : isSlateMarian
@@ -409,7 +409,7 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
       {/* Widget Footer — All banner controls & action links live cleanly at the bottom */}
       {(headerRight || (actionLabel && onAction)) && (
         <div
-          className={`shrink-0 border-t border-[#EAE7F1] bg-[#FAF8F3] flex items-center justify-between gap-2 ${
+          className={`shrink-0 border-t border-[#EFE8E0] bg-[#FAF8F3] flex items-center justify-between gap-2 ${
             isHalfVertical ? 'px-3.5 py-1.5' : 'px-4 sm:px-5 py-2'
           }`}
         >
@@ -420,7 +420,7 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
             <button
               type="button"
               onClick={onAction}
-              className="ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[#CFC8DF] bg-white hover:bg-[#25203B] hover:border-[#25203B] text-[#1A173B] hover:text-white text-[10.5px] font-cinzel font-bold tracking-[0.08em] uppercase transition-colors cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6522]/50"
+              className="ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[#DCCFC2] bg-white hover:bg-[#3A2113] hover:border-[#3A2113] text-[#2C190E] hover:text-white text-[10.5px] font-cinzel font-bold tracking-[0.08em] uppercase transition-colors cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6522]/50"
             >
               <span>{actionLabel}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -631,7 +631,7 @@ export const MassReadingsPlayerWidget: React.FC<MassReadingsPlayerWidgetProps> =
         }
       >
         {/* Part Selector Bar — Equal upper (body pt-4 sm:pt-5) and lower (pb-4 sm:pb-5) spacing */}
-        <div className="shrink-0 flex flex-wrap items-center gap-1 pb-3 border-b border-[#EAE7F1]">
+        <div className="shrink-0 flex flex-wrap items-center gap-1 pb-3 border-b border-[#EFE8E0]">
           {partOptions.map((opt) => {
             const active = selectedPart === opt.id;
             return (
@@ -646,8 +646,8 @@ export const MassReadingsPlayerWidget: React.FC<MassReadingsPlayerWidgetProps> =
                 }}
                 className={`px-2.5 py-1.5 rounded-lg text-xs font-cinzel font-bold tracking-[0.06em] uppercase transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   active
-                    ? 'bg-[#25203B] text-white'
-                    : 'text-[#1A173B] hover:bg-indigo-50/90'
+                    ? 'bg-[#3A2113] text-white'
+                    : 'text-[#2C190E] hover:bg-amber-50/90'
                 }`}
               >
                 {opt.label}
@@ -657,12 +657,12 @@ export const MassReadingsPlayerWidget: React.FC<MassReadingsPlayerWidgetProps> =
         </div>
 
         {/* Audio Player Bar */}
-        <div className="shrink-0 flex items-center justify-between gap-3 pb-3 border-b border-[#EAE7F1]">
+        <div className="shrink-0 flex items-center justify-between gap-3 pb-3 border-b border-[#EFE8E0]">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
               onClick={handlePauseToggle}
-              className="w-10 h-10 rounded-full bg-[#25203B] hover:bg-[#161329] text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors shadow-xs"
+              className="w-10 h-10 rounded-full bg-[#3A2113] hover:bg-[#21120A] text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors shadow-xs"
               aria-label={isPlayingHere && !isPaused ? 'Pause Mass readings' : 'Play Mass readings'}
             >
               {isPlayingHere && !isPaused ? (
@@ -675,7 +675,7 @@ export const MassReadingsPlayerWidget: React.FC<MassReadingsPlayerWidgetProps> =
               <button
                 type="button"
                 onClick={handleStop}
-                className="w-9 h-9 rounded-full border border-[#CFC8DF] hover:bg-slate-100 text-[#1A173B] flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+                className="w-9 h-9 rounded-full border border-[#DCCFC2] hover:bg-slate-100 text-[#2C190E] flex items-center justify-center shrink-0 cursor-pointer transition-colors"
                 aria-label="Stop Mass readings"
               >
                 <Square className="w-3.5 h-3.5 fill-current" />
@@ -689,7 +689,7 @@ export const MassReadingsPlayerWidget: React.FC<MassReadingsPlayerWidgetProps> =
                     : 'Now Proclaiming'
                   : 'Audio Proclamation'}
               </div>
-              <div className="font-serif text-sm font-semibold text-[#1A173B] truncate">
+              <div className="font-serif text-sm font-semibold text-[#2C190E] truncate">
                 {activeSpokenLabel || `${previewInfo.label} · ${previewInfo.citation}`}
               </div>
             </div>
@@ -705,7 +705,7 @@ export const MassReadingsPlayerWidget: React.FC<MassReadingsPlayerWidgetProps> =
           }
         >
           <div className="flex items-baseline justify-between gap-2 text-xs">
-            <span className="font-cinzel font-bold uppercase tracking-[0.12em] text-[#25203B]">
+            <span className="font-cinzel font-bold uppercase tracking-[0.12em] text-[#3A2113]">
               {previewInfo.label}
             </span>
             <span className="font-serif italic text-[#8A6522] tabular-nums">
@@ -822,7 +822,7 @@ export const EwtnMediaWidget: React.FC<EwtnMediaWidgetProps> = ({
     >
       <div className="flex flex-col gap-3 flex-1">
         {/* 3-Mode Switcher */}
-        <div className="flex items-center gap-1 border-b border-[#EAE7F1] pb-2 overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-1 border-b border-[#EFE8E0] pb-2 overflow-x-auto no-scrollbar">
           {[
             { id: 'tv' as EwtnMediaTab, label: 'EWTN TV' },
             { id: 'radio' as EwtnMediaTab, label: 'EWTN Radio' },
@@ -836,8 +836,8 @@ export const EwtnMediaWidget: React.FC<EwtnMediaWidgetProps> = ({
                 onClick={() => setMediaTab(tab.id)}
                 className={`inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-cinzel font-bold tracking-[0.06em] uppercase transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   active
-                    ? 'bg-[#25203B] text-white'
-                    : 'text-[#1A173B] hover:bg-indigo-50/90'
+                    ? 'bg-[#3A2113] text-white'
+                    : 'text-[#2C190E] hover:bg-amber-50/90'
                 }`}
               >
                 <span>{tab.label}</span>
@@ -849,7 +849,7 @@ export const EwtnMediaWidget: React.FC<EwtnMediaWidgetProps> = ({
         {/* TAB 1: EWTN TV */}
         {mediaTab === 'tv' && activeTv && (
           <div className="flex flex-col gap-2.5 flex-1">
-            <div className="relative w-full aspect-[16/9] max-h-[210px] rounded-lg overflow-hidden bg-[#141126] border border-[#CFC8DF]/70">
+            <div className="relative w-full aspect-[16/9] max-h-[210px] rounded-lg overflow-hidden bg-[#141126] border border-[#DCCFC2]/70">
               {isTvStreaming ? (
                 <EwtnLiveVideoPlayer
                   key={`${activeTv.id}-${startTvFullscreen ? 'fs' : 'inline'}`}
@@ -879,7 +879,7 @@ export const EwtnMediaWidget: React.FC<EwtnMediaWidgetProps> = ({
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#141126]/90 via-[#141126]/35 to-transparent" />
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="w-12 h-12 rounded-full bg-white/95 text-[#1A173B] group-hover:scale-105 transition-transform flex items-center justify-center shadow-lg">
+                      <span className="w-12 h-12 rounded-full bg-white/95 text-[#2C190E] group-hover:scale-105 transition-transform flex items-center justify-center shadow-lg">
                         <Play className="w-5 h-5 fill-current ml-0.5" />
                       </span>
                     </div>
@@ -921,8 +921,8 @@ export const EwtnMediaWidget: React.FC<EwtnMediaWidgetProps> = ({
                     }}
                     className={`px-2 py-1 rounded text-[11px] font-serif cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
                       tvChannelIndex === idx
-                        ? 'bg-indigo-100/90 text-[#1A173B] font-semibold'
-                        : 'text-slate-600 hover:text-[#1A173B] hover:bg-slate-100'
+                        ? 'bg-indigo-100/90 text-[#2C190E] font-semibold'
+                        : 'text-slate-600 hover:text-[#2C190E] hover:bg-slate-100'
                     }`}
                   >
                     {idx === 0 ? 'EWTN Daily Mass' : idx === 1 ? 'EWTN Papal' : 'Vatican TV'}
@@ -936,7 +936,7 @@ export const EwtnMediaWidget: React.FC<EwtnMediaWidgetProps> = ({
                     setIsTvStreaming(false);
                     setStartTvFullscreen(false);
                   }}
-                  className="text-[11px] font-cinzel font-bold uppercase text-slate-500 hover:text-[#1A173B] cursor-pointer shrink-0"
+                  className="text-[11px] font-cinzel font-bold uppercase text-slate-500 hover:text-[#2C190E] cursor-pointer shrink-0"
                 >
                   Stop
                 </button>
@@ -960,7 +960,7 @@ export const EwtnMediaWidget: React.FC<EwtnMediaWidgetProps> = ({
                 <button
                   type="button"
                   onClick={onToggleRadioMute}
-                  className="p-1.5 rounded-md text-slate-600 hover:text-[#1A173B] hover:bg-slate-100 cursor-pointer"
+                  className="p-1.5 rounded-md text-slate-600 hover:text-[#2C190E] hover:bg-slate-100 cursor-pointer"
                   aria-label={radioMuted ? 'Unmute radio' : 'Mute radio'}
                 >
                   {radioMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
@@ -971,7 +971,7 @@ export const EwtnMediaWidget: React.FC<EwtnMediaWidgetProps> = ({
               </p>
             </div>
 
-            <div className="divide-y divide-[#EAE7F1] border-t border-[#EAE7F1]">
+            <div className="divide-y divide-[#EFE8E0] border-t border-[#EFE8E0]">
               {ewtnRadioStations.slice(0, 3).map((station) => {
                 const isThisActive =
                   currentRadioStation?.id === station.id &&
@@ -982,7 +982,7 @@ export const EwtnMediaWidget: React.FC<EwtnMediaWidgetProps> = ({
                     className="py-2.5 flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
-                      <div className="font-serif text-sm font-bold text-[#1A173B] truncate">
+                      <div className="font-serif text-sm font-bold text-[#2C190E] truncate">
                         {station.name}
                       </div>
                       <div className="font-serif text-xs text-slate-500 truncate">
@@ -995,7 +995,7 @@ export const EwtnMediaWidget: React.FC<EwtnMediaWidgetProps> = ({
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-cinzel font-bold uppercase tracking-[0.08em] cursor-pointer transition-colors shrink-0 ${
                         isThisActive
                           ? 'bg-[#8A6522] text-white'
-                          : 'bg-[#25203B] hover:bg-[#161329] text-white'
+                          : 'bg-[#3A2113] hover:bg-[#21120A] text-white'
                       }`}
                     >
                       {isThisActive && radioStatus === 'connecting' ? (
@@ -1017,7 +1017,7 @@ export const EwtnMediaWidget: React.FC<EwtnMediaWidgetProps> = ({
         {/* TAB 3: PERPETUAL ADORATION */}
         {mediaTab === 'adoration' && activeAdoration && (
           <div className="flex flex-col gap-2.5 flex-1">
-            <div className="relative w-full aspect-[16/9] max-h-[210px] rounded-lg overflow-hidden bg-[#141126] border border-[#CFC8DF]/70">
+            <div className="relative w-full aspect-[16/9] max-h-[210px] rounded-lg overflow-hidden bg-[#141126] border border-[#DCCFC2]/70">
               {isAdorationStreaming ? (
                 <EwtnLiveVideoPlayer
                   key={activeAdoration.id}
@@ -1070,8 +1070,8 @@ export const EwtnMediaWidget: React.FC<EwtnMediaWidgetProps> = ({
                     }}
                     className={`px-2 py-1 rounded text-[11px] font-serif cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
                       adorationIndex === idx
-                        ? 'bg-indigo-100/90 text-[#1A173B] font-semibold'
-                        : 'text-slate-600 hover:text-[#1A173B] hover:bg-slate-100'
+                        ? 'bg-indigo-100/90 text-[#2C190E] font-semibold'
+                        : 'text-slate-600 hover:text-[#2C190E] hover:bg-slate-100'
                     }`}
                   >
                     {chapel.label}
@@ -1081,7 +1081,7 @@ export const EwtnMediaWidget: React.FC<EwtnMediaWidgetProps> = ({
               <button
                 type="button"
                 onClick={onOpenAdoration}
-                className="text-[11px] font-cinzel font-bold uppercase text-[#8A6522] hover:text-[#1A173B] cursor-pointer whitespace-nowrap shrink-0"
+                className="text-[11px] font-cinzel font-bold uppercase text-[#8A6522] hover:text-[#2C190E] cursor-pointer whitespace-nowrap shrink-0"
               >
                 Full Chapel
               </button>
@@ -1184,10 +1184,10 @@ export const SaintOfTheDayWidget: React.FC<SaintOfTheDayWidgetProps> = ({
                 src={saint.imageUrl}
                 alt={saint.name}
                 onError={() => setImgError(true)}
-                className="w-20 h-24 rounded-lg object-cover object-top border border-[#CFC8DF] shrink-0 bg-indigo-950/5"
+                className="w-20 h-24 rounded-lg object-cover object-top border border-[#DCCFC2] shrink-0 bg-indigo-950/5"
               />
             ) : (
-              <div className="w-20 h-24 rounded-lg border border-[#CFC8DF] bg-[#F4F1FA] text-[#8A6522] flex items-center justify-center shrink-0">
+              <div className="w-20 h-24 rounded-lg border border-[#DCCFC2] bg-[#F7F2EC] text-[#8A6522] flex items-center justify-center shrink-0">
                 <Sparkles className="w-6 h-6" />
               </div>
             )}
@@ -1207,13 +1207,13 @@ export const SaintOfTheDayWidget: React.FC<SaintOfTheDayWidgetProps> = ({
           </div>
 
           {saint.quote?.text && (
-            <p className="font-serif italic text-[14.5px] text-[#25203B] leading-relaxed pt-2.5 border-t border-[#EAE7F1]">
+            <p className="font-serif italic text-[14.5px] text-[#3A2113] leading-relaxed pt-2.5 border-t border-[#EFE8E0]">
               “{saint.quote.text}”
             </p>
           )}
 
           {saint.prayer && (
-            <div className="pt-2.5 border-t border-[#EAE7F1] space-y-1">
+            <div className="pt-2.5 border-t border-[#EFE8E0] space-y-1">
               <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.12em] text-[#8A6522]">
                 Prayer
               </div>
@@ -1224,11 +1224,11 @@ export const SaintOfTheDayWidget: React.FC<SaintOfTheDayWidgetProps> = ({
           )}
         </div>
 
-        <div className="shrink-0 pt-2 border-t border-[#EAE7F1] flex items-center justify-between gap-2">
+        <div className="shrink-0 pt-2 border-t border-[#EFE8E0] flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={handleToggleAudio}
-            className="inline-flex items-center gap-1.5 text-xs font-cinzel font-bold uppercase tracking-[0.08em] text-[#25203B] hover:text-[#8A6522] cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-cinzel font-bold uppercase tracking-[0.08em] text-[#3A2113] hover:text-[#8A6522] cursor-pointer transition-colors"
           >
             {isPlayingHere ? (
               <>
@@ -1628,7 +1628,7 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
         )}
 
         {/* Footer Audio Row */}
-        <div className="pt-2 border-t border-[#EAE7F1] flex items-center justify-between gap-2">
+        <div className="pt-2 border-t border-[#EFE8E0] flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={handleListen}
@@ -1732,7 +1732,7 @@ export const CatholicRadioWidget: React.FC<CatholicRadioWidgetProps> = ({
       >
         {/* Active Stream Banner */}
         {currentRadioStation && (
-          <div className="shrink-0 pb-2.5 border-b border-[#EAE7F1] flex items-center justify-between gap-2">
+          <div className="shrink-0 pb-2.5 border-b border-[#EFE8E0] flex items-center justify-between gap-2">
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 font-cinzel text-[10px] font-bold uppercase tracking-[0.14em] text-[#8A6522]">
                 {radioStatus === 'playing' && (
@@ -1748,7 +1748,7 @@ export const CatholicRadioWidget: React.FC<CatholicRadioWidgetProps> = ({
                         : 'Paused'}
                 </span>
               </div>
-              <div className="font-serif text-sm font-bold text-[#1A173B] truncate">
+              <div className="font-serif text-sm font-bold text-[#2C190E] truncate">
                 {currentRadioStation.name}
               </div>
             </div>
@@ -1756,7 +1756,7 @@ export const CatholicRadioWidget: React.FC<CatholicRadioWidgetProps> = ({
               <button
                 type="button"
                 onClick={onToggleRadioPlay}
-                className="w-8 h-8 rounded-full bg-[#25203B] hover:bg-[#161329] text-white flex items-center justify-center cursor-pointer transition-colors"
+                className="w-8 h-8 rounded-full bg-[#3A2113] hover:bg-[#21120A] text-white flex items-center justify-center cursor-pointer transition-colors"
                 aria-label={isLivePlaying ? 'Pause radio' : 'Resume radio'}
               >
                 {radioStatus === 'connecting' ? (
@@ -1770,7 +1770,7 @@ export const CatholicRadioWidget: React.FC<CatholicRadioWidgetProps> = ({
               <button
                 type="button"
                 onClick={onToggleRadioMute}
-                className="w-8 h-8 rounded-full border border-[#CFC8DF] hover:bg-slate-100 text-[#1A173B] flex items-center justify-center cursor-pointer transition-colors"
+                className="w-8 h-8 rounded-full border border-[#DCCFC2] hover:bg-slate-100 text-[#2C190E] flex items-center justify-center cursor-pointer transition-colors"
                 aria-label={radioMuted ? 'Unmute radio' : 'Mute radio'}
               >
                 {radioMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
@@ -1782,7 +1782,7 @@ export const CatholicRadioWidget: React.FC<CatholicRadioWidgetProps> = ({
         {/* Scrollable Full List of All Verified Catholic Radio Stations */}
         <div
           aria-label="Verified Catholic Radio stations"
-          className="divide-y divide-[#EAE7F1] flex-1 min-h-0 overflow-y-scroll pr-2 sanctum-visible-scrollbar"
+          className="divide-y divide-[#EFE8E0] flex-1 min-h-0 overflow-y-scroll pr-2 sanctum-visible-scrollbar"
         >
           {allStations.map((station) => {
             const isSelected = currentRadioStation?.id === station.id;
@@ -1802,7 +1802,7 @@ export const CatholicRadioWidget: React.FC<CatholicRadioWidgetProps> = ({
                     className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors ${
                       isStationPlaying
                         ? 'bg-[#8A6522] text-white'
-                        : 'bg-indigo-50 text-[#25203B] group-hover:bg-[#25203B] group-hover:text-white'
+                        : 'bg-indigo-50 text-[#3A2113] group-hover:bg-[#3A2113] group-hover:text-white'
                     }`}
                   >
                     {isStationPlaying && radioStatus === 'connecting' ? (
@@ -1814,7 +1814,7 @@ export const CatholicRadioWidget: React.FC<CatholicRadioWidgetProps> = ({
                     )}
                   </span>
                   <div className="min-w-0">
-                    <div className="font-serif text-[15px] font-bold text-[#1A173B] group-hover:text-[#312E81] truncate">
+                    <div className="font-serif text-[15px] font-bold text-[#2C190E] group-hover:text-[#8A5A2B] truncate">
                       {station.name}
                     </div>
                     <div className="font-serif text-[11.5px] text-slate-500 truncate">
@@ -1827,7 +1827,7 @@ export const CatholicRadioWidget: React.FC<CatholicRadioWidgetProps> = ({
           })}
         </div>
 
-        <div className="shrink-0 pt-1.5 border-t border-[#EAE7F1] flex items-center justify-between text-[11.5px] font-serif text-slate-500">
+        <div className="shrink-0 pt-1.5 border-t border-[#EFE8E0] flex items-center justify-between text-[11.5px] font-serif text-slate-500">
           <span className="inline-flex items-center gap-1">
             <BookOpen className="w-3 h-3 text-[#8A6522]" />
             <span>{CURATED_CATHOLIC_RADIO_STATIONS.length} verified stations</span>
@@ -1957,7 +1957,7 @@ export const HolyMassLiveWidget: React.FC<HolyMassLiveWidgetProps> = ({
     >
       <div className="flex flex-col gap-3 flex-1">
         {/* Category Switcher + Refresh */}
-        <div className="flex items-center justify-between gap-2 border-b border-[#EAE7F1] pb-2">
+        <div className="flex items-center justify-between gap-2 border-b border-[#EFE8E0] pb-2">
           <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
             {([
               { id: 'mass', label: 'Holy Mass' },
@@ -1972,8 +1972,8 @@ export const HolyMassLiveWidget: React.FC<HolyMassLiveWidgetProps> = ({
                   onClick={() => handleSelectCategory(tab.id)}
                   className={`px-2.5 py-1.5 rounded-lg text-xs font-cinzel font-bold uppercase tracking-[0.06em] cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-[#25203B] text-white'
-                      : 'text-[#1A173B] hover:bg-indigo-50'
+                      ? 'bg-[#3A2113] text-white'
+                      : 'text-[#2C190E] hover:bg-amber-50'
                   }`}
                 >
                   {tab.label}
@@ -1987,14 +1987,14 @@ export const HolyMassLiveWidget: React.FC<HolyMassLiveWidgetProps> = ({
             disabled={isRefreshing}
             title="Refresh live Mass broadcasts"
             aria-label="Refresh live Mass broadcasts"
-            className="p-1.5 rounded-md text-slate-500 hover:text-[#1A173B] hover:bg-indigo-50 cursor-pointer disabled:opacity-50 shrink-0 transition-colors"
+            className="p-1.5 rounded-md text-slate-500 hover:text-[#2C190E] hover:bg-amber-50 cursor-pointer disabled:opacity-50 shrink-0 transition-colors"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-[#8A6522]' : ''}`} />
           </button>
         </div>
 
         {/* Video Stage (exact same initial width, height, and top-right full screen icon as EWTN TV) */}
-        <div className="relative w-full aspect-[16/9] max-h-[210px] rounded-lg overflow-hidden bg-[#141126] border border-[#CFC8DF]/70">
+        <div className="relative w-full aspect-[16/9] max-h-[210px] rounded-lg overflow-hidden bg-[#141126] border border-[#DCCFC2]/70">
           {isStreaming ? (
             <EwtnLiveVideoPlayer
               key={`${activeStream.id}-${streamKey}-${startFullscreen ? 'fs' : 'inline'}`}
@@ -2026,7 +2026,7 @@ export const HolyMassLiveWidget: React.FC<HolyMassLiveWidgetProps> = ({
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#141126]/92 via-[#141126]/35 to-transparent" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="w-12 h-12 rounded-full bg-white/95 text-[#25203B] group-hover:scale-105 transition-transform flex items-center justify-center shadow-lg">
+                  <span className="w-12 h-12 rounded-full bg-white/95 text-[#3A2113] group-hover:scale-105 transition-transform flex items-center justify-center shadow-lg">
                     <Play className="w-5 h-5 fill-current ml-0.5" />
                   </span>
                 </div>
@@ -2063,7 +2063,7 @@ export const HolyMassLiveWidget: React.FC<HolyMassLiveWidgetProps> = ({
               type="button"
               onClick={() => handleStepStream(-1)}
               aria-label="Previous sanctuary"
-              className="p-1 rounded hover:bg-indigo-50 text-[#1A173B] cursor-pointer shrink-0"
+              className="p-1 rounded hover:bg-amber-50 text-[#2C190E] cursor-pointer shrink-0"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -2073,7 +2073,7 @@ export const HolyMassLiveWidget: React.FC<HolyMassLiveWidgetProps> = ({
               onChange={(e) => {
                 setSelectedStreamId(e.target.value);
               }}
-              className="min-w-0 flex-1 text-xs font-serif text-[#1A173B] bg-white border border-[#CFC8DF] rounded-md px-2 py-1 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#352A46] truncate"
+              className="min-w-0 flex-1 text-xs font-serif text-[#2C190E] bg-white border border-[#DCCFC2] rounded-md px-2 py-1 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#593824] truncate"
             >
               {categoryStreams.map((stream) => (
                 <option key={stream.id} value={stream.id}>
@@ -2085,7 +2085,7 @@ export const HolyMassLiveWidget: React.FC<HolyMassLiveWidgetProps> = ({
               type="button"
               onClick={() => handleStepStream(1)}
               aria-label="Next sanctuary"
-              className="p-1 rounded hover:bg-indigo-50 text-[#1A173B] cursor-pointer shrink-0"
+              className="p-1 rounded hover:bg-amber-50 text-[#2C190E] cursor-pointer shrink-0"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -2097,7 +2097,7 @@ export const HolyMassLiveWidget: React.FC<HolyMassLiveWidgetProps> = ({
                 setIsStreaming(false);
                 setStartFullscreen(false);
               }}
-              className="text-[11px] font-cinzel font-bold uppercase text-slate-500 hover:text-[#1A173B] cursor-pointer shrink-0"
+              className="text-[11px] font-cinzel font-bold uppercase text-slate-500 hover:text-[#2C190E] cursor-pointer shrink-0"
             >
               Stop
             </button>
@@ -2250,7 +2250,7 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
         }
       >
         {/* Canonical Hour Selector */}
-        <div className="shrink-0 flex items-center gap-1 overflow-x-auto no-scrollbar border-b border-[#EAE7F1] pb-2">
+        <div className="shrink-0 flex items-center gap-1 overflow-x-auto no-scrollbar border-b border-[#EFE8E0] pb-2">
           {DIVINE_OFFICE_HOURS.map((h) => {
             const isActive = h.key === selectedHourKey;
             return (
@@ -2331,14 +2331,14 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
             {hourData.psalms.map((psalm, pIdx) => (
               <div
                 key={`${psalm.citation}-${pIdx}`}
-                className={`space-y-1 ${pIdx > 0 ? 'pt-2 border-t border-[#EAE7F1]' : ''}`}
+                className={`space-y-1 ${pIdx > 0 ? 'pt-2 border-t border-[#EFE8E0]' : ''}`}
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-1">
                   <span className="font-cinzel text-[10.5px] font-bold uppercase tracking-[0.09em] text-[#8B5A2B]">
                     {psalm.citation} — {psalm.title}
                   </span>
                 </div>
-                <p className="font-serif text-[15px] text-[#1A173B] leading-relaxed">
+                <p className="font-serif text-[15px] text-[#2C190E] leading-relaxed">
                   <span className="font-cinzel text-[10px] font-bold uppercase tracking-[0.06em] text-[#8B5A2B] mr-1">
                     Ant.
                   </span>
@@ -2352,7 +2352,7 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
 
             {/* Short Reading */}
             {hourData.shortReadingText && (
-              <div className="pt-2 border-t border-[#EAE7F1] space-y-0.5">
+              <div className="pt-2 border-t border-[#EFE8E0] space-y-0.5">
                 <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.09em] text-[#8B5A2B]">
                   {hourData.readingSectionLabel || 'Reading'}
                   {hourData.shortReadingCitation ? ` · ${hourData.shortReadingCitation}` : ''}
@@ -2365,7 +2365,7 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
 
             {/* Gospel Canticle or Marian Antiphon */}
             {hourData.canticle && (
-              <div className="pt-2 border-t border-[#EAE7F1] space-y-0.5">
+              <div className="pt-2 border-t border-[#EFE8E0] space-y-0.5">
                 <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.09em] text-[#8B5A2B]">
                   {hourData.canticle.title} · {hourData.canticle.citation}
                 </div>
@@ -2377,7 +2377,7 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
 
             {/* Concluding Collect */}
             {hourData.collect && (
-              <div className="pt-2 border-t border-[#EAE7F1] space-y-0.5">
+              <div className="pt-2 border-t border-[#EFE8E0] space-y-0.5">
                 <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.09em] text-[#8B5A2B]">
                   Concluding Prayer
                 </div>
@@ -2389,7 +2389,7 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
 
             {/* Marian Antiphon (Night Prayer) */}
             {hourData.marianAntiphon && (
-              <div className="pt-2 border-t border-[#EAE7F1] space-y-0.5">
+              <div className="pt-2 border-t border-[#EFE8E0] space-y-0.5">
                 <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.09em] text-[#8B5A2B]">
                   {hourData.marianAntiphon.title}
                 </div>
@@ -2402,7 +2402,7 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
         </div>
 
         {/* Pinned Footer */}
-        <div className="shrink-0 pt-2 border-t border-[#EAE7F1] flex items-center justify-between gap-2">
+        <div className="shrink-0 pt-2 border-t border-[#EFE8E0] flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={handleToggleAudio}
