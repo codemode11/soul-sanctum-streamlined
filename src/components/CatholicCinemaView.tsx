@@ -461,7 +461,9 @@ export const CatholicCinemaView: React.FC<CatholicCinemaViewProps> = ({ onPlayba
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
             <div className="space-y-1.5 min-w-0">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-cinzel tracking-wider uppercase text-amber-300/90">
-                <span>{selectedFilm.type === 'documentary' ? 'Documentary' : 'Feature Film'}</span>
+                <span>
+                  {selectedFilm.badgeLabel || (selectedFilm.type === 'documentary' ? 'Documentary' : 'Feature Film')}
+                </span>
                 <span className="text-stone-500" aria-hidden="true">·</span>
                 <span className="tabular-nums text-stone-300">{selectedFilm.year}</span>
                 {selectedFilm.durationMinutes && (
@@ -535,7 +537,11 @@ export const CatholicCinemaView: React.FC<CatholicCinemaViewProps> = ({ onPlayba
                   className="h-9 px-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-cinzel font-semibold text-amber-200 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
-                  <span>Archive Record</span>
+                  <span>
+                    {selectedFilm.sourcePageUrl?.includes('facebook.com')
+                      ? 'Watch on Facebook'
+                      : 'Archive Record'}
+                  </span>
                 </a>
               )}
             </div>
@@ -867,7 +873,11 @@ export const CatholicCinemaView: React.FC<CatholicCinemaViewProps> = ({ onPlayba
 
                   {/* Bottom Right Runtime Text */}
                   <div className="absolute bottom-2 right-2.5 text-[11px] font-mono tabular-nums text-stone-100 bg-black/75 px-1.5 py-0.5 rounded">
-                    {isActiveFilm ? 'Now Screening' : formatRuntime(film.durationMinutes)}
+                    {isActiveFilm
+                      ? 'Now Screening'
+                      : selectedFilm.id !== film.id && film.badgeLabel === 'Official Trailer'
+                        ? 'Trailer'
+                        : formatRuntime(film.durationMinutes)}
                   </div>
 
                   {/* Watch Progress Line */}
@@ -882,7 +892,9 @@ export const CatholicCinemaView: React.FC<CatholicCinemaViewProps> = ({ onPlayba
                 <div className="p-4 flex-1 flex flex-col justify-between gap-3">
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-x-1.5 text-[11px] font-cinzel uppercase tracking-wider text-amber-800">
-                      <span>{film.type === 'documentary' ? 'Documentary' : 'Classic Movie'}</span>
+                      <span>
+                        {film.badgeLabel || (film.type === 'documentary' ? 'Documentary' : 'Classic Movie')}
+                      </span>
                       <span className="text-stone-400" aria-hidden="true">·</span>
                       <span className="tabular-nums text-stone-600">{film.year}</span>
                       <span className="text-stone-400" aria-hidden="true">·</span>

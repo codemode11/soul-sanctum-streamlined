@@ -121,7 +121,21 @@ async function synthTTS(text, outPath) {
     .replace(/\bTherese\b/g, 'Teh-ray-zeh')
     .replace(/\bNeumann\b/g, 'Noy-mahn')
     .replace(/\bThérèse of Lisieux\b/g, 'Teh-rez of Lisieux')
-    .replace(/\bRegensburg\b/g, 'Ray-gens-burg');
+    .replace(/\bRegensburg\b/g, 'Ray-gens-burg')
+    .replace(/\bPibrac\b/g, 'Pee-brahk')
+    .replace(/\bGermaine\b/g, 'Zher-men')
+    .replace(/\bChâteauneuf-de-Galaure\b/g, 'Shah-toh-nuhf duh Gah-lor')
+    .replace(/\bMarthe Robin\b/g, 'Mart Roh-ban')
+    .replace(/\bMarthe\b/g, 'Mart')
+    .replace(/\bFinet\b/g, 'Fee-nay')
+    .replace(/\bJean Guitton\b/g, 'Zhahn Gee-tohn')
+    .replace(/\bFoyers\b/g, 'Fwah-yay')
+    .replace(/\bValence\b/g, 'Vah-lahns')
+    .replace(/\bParay-le-Monial\b/g, 'Pah-ray luh Moh-nee-ahl')
+    .replace(/\bAlacoque\b/g, 'Ah-lah-koke')
+    .replace(/\bClaude de la Colombière\b/g, 'Klohd duh lah Koh-lohm-bee-air')
+    .replace(/\bSatyrus\b/g, 'Satirus')
+    .replace(/\bDe excessu fratris Satyri\b/g, 'Day ex-cess-u frah-tris Sah-tee-ree');
   const rawSentences = spokenText.match(/[^.!?]+[.!?]+/g)?.map(s => s.trim()).filter(Boolean) || [spokenText];
   const chunks = [];
   for (const s of rawSentences) {

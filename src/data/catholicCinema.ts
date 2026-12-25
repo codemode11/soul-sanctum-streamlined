@@ -26,6 +26,7 @@ export interface CatholicCinemaTitle {
   sourcePageUrl?: string;
   fallbackPosterCategory: 'saints' | 'vatican' | 'history';
   featured?: boolean;
+  badgeLabel?: string;
   source: 'curated' | 'archive' | 'custom';
 }
 
@@ -214,6 +215,33 @@ export function formatVideoClock(seconds: number): string {
  * and an Internet Archive embedded player fallback.
  */
 export const CURATED_CATHOLIC_CINEMA: CatholicCinemaTitle[] = [
+  // =========================================================================
+  // FEATURED TRAILER — TOP OF CATHOLIC CINEMA
+  // =========================================================================
+  {
+    id: 'los-salvajes-bravos-trailer',
+    title: 'Los Salvajes Bravos — Official Full Trailer',
+    subtitle: '52nd Metro Manila Film Festival · In Cinemas Dec. 25, 2026',
+    type: 'movie',
+    category: 'classic-movies',
+    year: '2026',
+    directorOrProducer: 'Paolo Dy · JesCom Films · Starring Romnick Sarmenta & Ruru Madrid',
+    language: 'Filipino & Spanish',
+    country: 'Philippines',
+    synopsis:
+      'Set during the 1887 Philippine Exposition in Madrid, Spain, this historical drama from JesCom Films illuminates a painful, often forgotten chapter when Indigenous Filipinos were exhibited as a “human zoo.” Caught between loyalty to Spain and the survival of his people, ex-soldier Ismael Alzate (Romnick Sarmenta) fights for their dignity and way home. Official entry to the 52nd Metro Manila Film Festival (MMFF 2026).',
+    reflectionNote:
+      '“Sa panahong muling sinusubok ang pagkatao ng sambayanan, balikan natin ang nakaraan at itanong: May natutuhan na nga ba tayo sa kasaysayan? Ikaw, anong klaseng tao ka?”',
+    themes: ['Human Dignity', 'Philippine History', '1887 Madrid Exposition', 'JesCom Films'],
+    embedUrl:
+      'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1822953362153658%2F&show_text=false&t=0',
+    posterUrl: '/images/los-salvajes-bravos-trailer.jpg',
+    sourcePageUrl: 'https://www.facebook.com/reel/1822953362153658',
+    fallbackPosterCategory: 'history',
+    featured: true,
+    badgeLabel: 'Official Trailer',
+    source: 'curated',
+  },
   // =========================================================================
   // VATICAN & SACRED ARCHITECTURE DOCUMENTARIES
   // =========================================================================

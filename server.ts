@@ -5096,8 +5096,148 @@ app.get('/therese-neumann-reel', (_req, res) => {
   res.redirect(302, '/konnersreuth-therese-neumann-eucharistic-miracle-reel');
 });
 
+registerStandaloneReelRoutes({
+  slug: 'pibrac-st-germaine-cousin-eucharistic-miracle-reel',
+  mp4Name: 'pibrac-st-germaine-cousin-eucharistic-miracle-reel.mp4',
+  posterName: 'pibrac-st-germaine-cousin-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Pibrac-St-Germaine-Cousin-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Pibrac-St-Germaine-Cousin-Cover.jpg',
+  pageTitle: 'Pibrac, France (1595 AD) — St. Germaine Cousin | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Pibrac, France — St. Germaine Cousin (1595 AD)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>J.S. Bach’s <em>Air on the G String</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting the miracle of Saint Germaine Cousin of Pibrac, the humble shepherdess whose love for daily Holy Mass parted a swollen stream after she made the Sign of the Cross, while her unattended flock remained miraculously untouched by wolves.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 48s • 7.5 MB)',
+  ver: 1,
+  caption: `Pibrac, France (1595 AD) — St. Germaine Cousin
+
+In 1595 in the village of Pibrac, France, a humble shepherdess named St. Germaine Cousin endured extreme poverty, physical affliction, and cruel neglect—yet cherished daily Holy Mass above all else. Each morning she left her sheep in the fields to attend the Eucharist, and not a single lamb was ever harmed by wolves.
+
+When heavy rains swelled a local stream into a roaring torrent blocking her path to church, Germaine made the Sign of the Cross and prayed with fearless trust. Miraculously, the floodwaters parted in two, letting her cross safely to receive Holy Communion. Following exhaustive canonical inquiries after her death in 1601, Pope Pius IX canonized her in 1867.
+
+Closing Prayer:
+Lord Jesus Christ, Eucharistic King who parted the rushing waters for Saint Germaine of Pibrac, strengthen our hearts with her fearless devotion. When trials or burdens stand in our way, draw us faithfully to Your altar, protect those entrusted to our care, and nourish our souls with the Bread of Life, now and forever. Amen.
+
+Music: J.S. Bach — Air on the G String
+
+#EucharisticMiraclesOfTheWorld #Pibrac #StGermaineCousin #DailyMass #RealPresence #France #AirOnTheGString #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/pibrac-reel', (_req, res) => {
+  res.redirect(302, '/pibrac-st-germaine-cousin-eucharistic-miracle-reel');
+});
+
+app.get('/st-germaine-reel', (_req, res) => {
+  res.redirect(302, '/pibrac-st-germaine-cousin-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'chateauneuf-marthe-robin-eucharistic-miracle-reel',
+  mp4Name: 'chateauneuf-marthe-robin-eucharistic-miracle-reel.mp4',
+  posterName: 'chateauneuf-marthe-robin-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Chateauneuf-Marthe-Robin-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Chateauneuf-Marthe-Robin-Cover.jpg',
+  pageTitle: 'Châteauneuf-de-Galaure, France (1930 AD) — Venerable Marthe Robin | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Châteauneuf-de-Galaure — Venerable Marthe Robin (1930 AD)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>W.A. Mozart’s <em>Ave Verum Corpus</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting the extraordinary witness of Venerable Marthe Robin, who bore the weekly stigmata and lived for over fifty years sustained solely by the Holy Eucharist, inspiring the worldwide Foyers of Charity.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 47s • 6.4 MB)',
+  ver: 1,
+  caption: `Châteauneuf-de-Galaure, France (1930 AD) — Venerable Marthe Robin
+
+In a quiet stone farmhouse in Châteauneuf-de-Galaure, France, Venerable Marthe Robin suffered severe progressive paralysis that left her bedridden, eventually blind, and unable to swallow food or water. From October 1930 onward, she bore the stigmata of Christ’s Passion each week and lived for more than fifty years nourished solely by the Holy Eucharist.
+
+Examining physicians and clergy closely documented her prolonged abstinence from earthly nourishment. From her darkened upstairs room, she counseled tens of thousands of pilgrims, priests, and scholars—including Jean Guitton—and alongside Father Finet inspired the worldwide Foyers of Charity. Pope Francis declared her Venerable.
+
+Closing Prayer:
+Lord Jesus Christ, living Bread come down from heaven who sustained Venerable Marthe Robin through more than half a century of quiet surrender, kindle in our hearts a deep hunger for Your Real Presence. Help us offer every hidden cross in union with Your sacrifice, and lead countless souls into the light of Your mercy, now and forever. Amen.
+
+Music: W.A. Mozart — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #MartheRobin #ChateauneufDeGalaure #FoyersOfCharity #EucharisticFast #AveVerumCorpus #RealPresence #France #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/marthe-robin-reel', (_req, res) => {
+  res.redirect(302, '/chateauneuf-marthe-robin-eucharistic-miracle-reel');
+});
+
+app.get('/chateauneuf-reel', (_req, res) => {
+  res.redirect(302, '/chateauneuf-marthe-robin-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'paray-le-monial-sacred-heart-eucharistic-miracle-reel',
+  mp4Name: 'paray-le-monial-sacred-heart-eucharistic-miracle-reel.mp4',
+  posterName: 'paray-le-monial-sacred-heart-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Paray-le-Monial-Sacred-Heart-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Paray-le-Monial-Sacred-Heart-Cover.jpg',
+  pageTitle: 'Paray-le-Monial, France (1673 AD) — St. Margaret Mary Alacoque | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Paray-le-Monial — St. Margaret Mary Alacoque (1673 AD)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>César Franck’s <em>Panis Angelicus</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting the 1673 revelations of the Sacred Heart to Saint Margaret Mary Alacoque before the Blessed Sacrament in Paray-le-Monial, the Twelve Promises and First Friday Communion devotion supported by Saint Claude de la Colombière, and Pope Leo XIII’s 1899 consecration of humanity to the Sacred Heart.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 48s • 7.2 MB)',
+  ver: 1,
+  caption: `Paray-le-Monial, France (1673 AD) — St. Margaret Mary Alacoque
+
+In 1673, while praying before the Blessed Sacrament in the Visitation convent at Paray-le-Monial, France, St. Margaret Mary Alacoque beheld a radiant vision of Jesus Christ revealing His burning Sacred Heart and lamenting the coldness of humanity toward the Eucharist.
+
+Entrusting the Twelve Promises of the Sacred Heart, Christ invited frequent Holy Communion—especially on nine consecutive First Fridays—supported by her spiritual director St. Claude de la Colombière. After ecclesiastical tribunals affirmed her revelations, Pope Leo XIII consecrated the entire human race to the Sacred Heart of Jesus in 1899.
+
+Closing Prayer:
+Sacred Heart of Jesus, truly present in the Most Holy Eucharist, who revealed the fire of Your mercy to Saint Margaret Mary Alacoque, warm the coldness of our hearts. Draw us in reparation and gratitude to Your altar, keep us faithful in receiving Your Sacred Body, and make our hearts meek and humble like Yours, now and forever. Amen.
+
+Music: César Franck — Panis Angelicus
+
+#EucharisticMiraclesOfTheWorld #ParayLeMonial #SacredHeart #StMargaretMaryAlacoque #FirstFriday #PanisAngelicus #RealPresence #France #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/paray-le-monial-reel', (_req, res) => {
+  res.redirect(302, '/paray-le-monial-sacred-heart-eucharistic-miracle-reel');
+});
+
+app.get('/sacred-heart-reel', (_req, res) => {
+  res.redirect(302, '/paray-le-monial-sacred-heart-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'milan-st-satyrus-shipwreck-eucharistic-miracle-reel',
+  mp4Name: 'milan-st-satyrus-shipwreck-eucharistic-miracle-reel.mp4',
+  posterName: 'milan-st-satyrus-shipwreck-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Milan-St-Satyrus-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Milan-St-Satyrus-Cover.jpg',
+  pageTitle: 'Milan, Italy (375 AD) — St. Satyrus Saved from Shipwreck | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Milan, Italy — St. Satyrus (375 AD)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Anton Bruckner’s <em>Locus Iste</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting the fourth-century deliverance of Saint Satyrus, brother of Bishop Saint Ambrose of Milan, who tied the consecrated Host in linen around his neck during a violent Mediterranean shipwreck and was safely borne ashore—recorded directly by St. Ambrose in <em>De excessu fratris Satyri</em>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 47s • 7.3 MB)',
+  ver: 1,
+  caption: `Milan, Italy (375 AD) — St. Satyrus Saved from Shipwreck
+
+In the fourth century, before receiving full initiation into the Christian mysteries, St. Satyrus—brother of St. Ambrose, Bishop of Milan—was caught in a violent storm that drove his ship onto hidden reefs. Anxious not to perish without the Sacred Mysteries, he obtained the consecrated Host from fellow believers, folded it inside a linen handkerchief, and tied it around his neck.
+
+Trusting wholly in the power of the Sacrament rather than his own strength, he clung to a piece of floating wreckage and was carried safely ashore without harm. St. Ambrose documented his brother’s deliverance around 375 AD in De excessu fratris Satyri, one of the earliest patristic witnesses to the protective power of the Real Presence.
+
+Closing Prayer:
+Lord Jesus Christ, anchor of our souls and refuge in every tempest, who bore Saint Satyrus safely through the storm as he clung to Your consecrated Body, shelter us amid the trials of this life. Deepen our trust in the Real Presence, unite our hearts to Your grace, and bring us peacefully to the shore of eternal life, now and forever. Amen.
+
+Music: Anton Bruckner — Locus Iste
+
+#EucharisticMiraclesOfTheWorld #Milan #StSatyrus #StAmbrose #RealPresence #LocusIste #EarlyChurch #Italy #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/satyrus-reel', (_req, res) => {
+  res.redirect(302, '/milan-st-satyrus-shipwreck-eucharistic-miracle-reel');
+});
+
+app.get('/milan-satyrus-reel', (_req, res) => {
+  res.redirect(302, '/milan-st-satyrus-shipwreck-eucharistic-miracle-reel');
+});
+
 app.get('/eucharistic-miracles-reels', (_req, res) => {
   const allItems = [
+    { slug: 'milan-st-satyrus-shipwreck-eucharistic-miracle-reel', title: 'Milan, Italy (375 AD)', sub: 'St. Satyrus Shipwreck • Bruckner Locus Iste', poster: '/downloads/milan-st-satyrus-shipwreck-eucharistic-miracle-poster.jpg?v=1', mp4File: 'milan-st-satyrus-shipwreck-eucharistic-miracle-reel.mp4', meta: '1m 47s • 7.3 MB' },
+    { slug: 'paray-le-monial-sacred-heart-eucharistic-miracle-reel', title: 'Paray-le-Monial, France (1673 AD)', sub: 'St. Margaret Mary Alacoque • Franck Panis Angelicus', poster: '/downloads/paray-le-monial-sacred-heart-eucharistic-miracle-poster.jpg?v=1', mp4File: 'paray-le-monial-sacred-heart-eucharistic-miracle-reel.mp4', meta: '1m 48s • 7.2 MB' },
+    { slug: 'chateauneuf-marthe-robin-eucharistic-miracle-reel', title: 'Châteauneuf-de-Galaure, France (1930 AD)', sub: 'Venerable Marthe Robin • Mozart Ave Verum Corpus', poster: '/downloads/chateauneuf-marthe-robin-eucharistic-miracle-poster.jpg?v=1', mp4File: 'chateauneuf-marthe-robin-eucharistic-miracle-reel.mp4', meta: '1m 47s • 6.4 MB' },
+    { slug: 'pibrac-st-germaine-cousin-eucharistic-miracle-reel', title: 'Pibrac, France (1595 AD)', sub: 'St. Germaine Cousin • Bach Air on the G String', poster: '/downloads/pibrac-st-germaine-cousin-eucharistic-miracle-poster.jpg?v=1', mp4File: 'pibrac-st-germaine-cousin-eucharistic-miracle-reel.mp4', meta: '1m 48s • 7.5 MB' },
     { slug: 'konnersreuth-therese-neumann-eucharistic-miracle-reel', title: 'Konnersreuth, Germany (1926–1962 AD)', sub: 'Therese Neumann • Fauré Cantique de Jean Racine', poster: '/downloads/konnersreuth-therese-neumann-eucharistic-miracle-poster.jpg?v=1', mp4File: 'konnersreuth-therese-neumann-eucharistic-miracle-reel.mp4', meta: '1m 43s • 6.4 MB' },
     { slug: 'naples-maria-of-the-passion-eucharistic-miracle-reel', title: 'Naples, Italy (1873–1912 AD)', sub: 'Bl. Maria of the Passion • Byrd Ave Verum Corpus', poster: '/downloads/naples-maria-of-the-passion-eucharistic-miracle-poster.jpg?v=1', mp4File: 'naples-maria-of-the-passion-eucharistic-miracle-reel.mp4', meta: '1m 36s • 6.3 MB' },
     { slug: 'balasar-eucharistic-miracle-reel', title: 'Balasar, Portugal (1942 AD)', sub: 'Bl. Alexandrina Maria da Costa • Franck Panis Angelicus', poster: '/downloads/balasar-eucharistic-miracle-poster.jpg?v=1', mp4File: 'balasar-eucharistic-miracle-reel.mp4', meta: '1m 24s • 5.5 MB' },

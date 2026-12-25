@@ -222,21 +222,6 @@ export interface HeroRightArticleConfig {
 
 export const HERO_RIGHT_ARTICLES: HeroRightArticleConfig[] = [
   {
-    id: 'ci-relic-christs-manger-rome-incarnation',
-    sourceId: 'catholic-insight',
-    sourceName: 'Catholic Insight',
-    title: 'Relic of Christ’s manger, preserved in Rome, makes tangible the Incarnation',
-    author: 'Hannah Brockhaus',
-    byline: 'by Hannah Brockhaus',
-    link: 'https://www.catholicworldreport.com/2026/12/23/relic-of-christs-manger-preserved-in-rome-makes-tangible-the-incarnation/',
-    publishedDate: 'December 23, 2026',
-    readTime: '6 min read',
-    summary: 'The relic of the Holy Crib (Sacra Culla) has been venerated in the Papal Basilica of St. Mary Major in Rome since the seventh century, making the historical humility of Bethlehem tangible for pilgrims.',
-    imageUrl: 'https://cdn.ewtn.com/v1/ecf768a0-f8bf-4e35-b0f2-125e5f047b58?w=1400&h=900&fit=cover&g=face&f=auto&q=82',
-    imagePosition: 'object-center',
-    isLead: true
-  },
-  {
     id: 'aleteia-meditate-joy-christmas-st-ephrem',
     sourceId: 'aleteia',
     sourceName: 'Aleteia',
@@ -248,7 +233,8 @@ export const HERO_RIGHT_ARTICLES: HeroRightArticleConfig[] = [
     readTime: '4 min read',
     summary: 'Known across Christian antiquity as the “Harp of the Holy Spirit,” St. Ephrem the Syrian poured forth his overflowing wonder at the Nativity in radiant, melodious hymns of Christmas joy.',
     imageUrl: 'https://img.aleteia.org/tr:w-1200,h-675,q-80/uploads/2021/06/WEB3-SAINT-EPHREM-THE-SYRIAN-XSAINT-PD.jpg',
-    imagePosition: 'object-top'
+    imagePosition: 'object-top',
+    isLead: true
   },
   {
     id: 'ci-why-christmas-matters-george-weigel',
@@ -262,6 +248,20 @@ export const HERO_RIGHT_ARTICLES: HeroRightArticleConfig[] = [
     readTime: '5 min read',
     summary: 'Culturally overshadowed by Christmas, Easter remains the critical climax of salvation history—yet Christmas anchors the Christian faith in real world history through the mystery of the Incarnation.',
     imageUrl: 'https://www.catholicworldreport.com/wp-content/uploads/2019/12/Botticelli_Nativity.jpg',
+    imagePosition: 'object-center'
+  },
+  {
+    id: 'ci-relic-christs-manger-rome-incarnation',
+    sourceId: 'catholic-insight',
+    sourceName: 'Catholic Insight',
+    title: 'Relic of Christ’s manger, preserved in Rome, makes tangible the Incarnation',
+    author: 'Hannah Brockhaus',
+    byline: 'by Hannah Brockhaus',
+    link: 'https://www.catholicworldreport.com/2026/12/23/relic-of-christs-manger-preserved-in-rome-makes-tangible-the-incarnation/',
+    publishedDate: 'December 23, 2026',
+    readTime: '6 min read',
+    summary: 'The relic of the Holy Crib (Sacra Culla) has been venerated in the Papal Basilica of St. Mary Major in Rome since the seventh century, making the historical humility of Bethlehem tangible for pilgrims.',
+    imageUrl: 'https://cdn.ewtn.com/v1/ecf768a0-f8bf-4e35-b0f2-125e5f047b58?w=1400&h=900&fit=cover&g=face&f=auto&q=82',
     imagePosition: 'object-center'
   }
 ];
@@ -993,27 +993,7 @@ Drawing upon the timeless Christmas sermons of Saint Leo the Great, Pope Leo XIV
     categories: ['Pope Leo XIV', 'Christmas', 'Incarnation', 'Catholic Insight'],
     isFullContentLoaded: true
   },
-  // Christmas Hero Right Story 1 — Catholic Insight (Hannah Brockhaus)
-  {
-    id: 'ci-relic-christs-manger-rome-incarnation',
-    sourceId: 'catholic-insight',
-    sourceName: 'Catholic Insight',
-    title: 'Relic of Christ’s manger, preserved in Rome, makes tangible the Incarnation',
-    author: 'Hannah Brockhaus',
-    publishedDate: 'December 23, 2026',
-    readTime: '6 min read',
-    summary: 'The relic of the Holy Crib (Sacra Culla) has been venerated in the Papal Basilica of St. Mary Major in Rome since the seventh century, making the historical humility of Bethlehem tangible for pilgrims.',
-    content: `Beneath the high altar of the Papal Basilica of Saint Mary Major in Rome rests one of Christendom’s most moving treasures: the Sacra Culla, or Holy Crib—five slender pieces of ancient sycamore wood traditionally venerated as fragments of the manger in which the Blessed Virgin Mary laid the newborn Jesus in Bethlehem.
-
-Brought to Rome from the Holy Land in the mid-seventh century during the pontificate of Pope Theodore I, the sacred wood has been preserved and honored for more than thirteen centuries inside the oldest Marian basilica of the West, which itself came to be known as “Saint Mary at the Crib” (Sancta Maria ad Praesepium). Today, the fragments are enshrined within a gleaming nineteenth-century crystal and silver cradle-shaped reliquary crowned by a golden statue of the Christ Child.
-
-For pilgrims kneeling in the quiet Confession Chapel below the basilica’s nave—especially during the days of Christmas—the relic transforms the Nativity from an abstract story into concrete history. Church leaders at the basilica note that gazing upon the worn wood brings the reality of the Incarnation close enough to touch: the Eternal Son of God truly entered time, geography, and material poverty for our salvation.`,
-    link: 'https://www.catholicworldreport.com/2026/12/23/relic-of-christs-manger-preserved-in-rome-makes-tangible-the-incarnation/',
-    imageUrl: 'https://cdn.ewtn.com/v1/ecf768a0-f8bf-4e35-b0f2-125e5f047b58?w=1400&h=900&fit=cover&g=face&f=auto&q=82',
-    categories: ['Holy Crib', 'St. Mary Major', 'Christmas', 'Catholic Insight'],
-    isFullContentLoaded: true
-  },
-  // Christmas Hero Right Story 2 — Aleteia (Philip Kosloski)
+  // Christmas Hero Article 2 (Right Story 1) — Aleteia (Philip Kosloski)
   {
     id: 'aleteia-meditate-joy-christmas-st-ephrem',
     sourceId: 'aleteia',
@@ -1033,7 +1013,7 @@ Saint Ephrem invites every Christian preparing for Christmas to set aside anxiet
     categories: ['Christmas', 'St. Ephrem', 'Spirituality', 'Aleteia'],
     isFullContentLoaded: true
   },
-  // Christmas Hero Right Story 3 — Catholic Insight (George Weigel)
+  // Christmas Hero Article 3 (Right Story 2) — Catholic Insight (George Weigel)
   {
     id: 'ci-why-christmas-matters-george-weigel',
     sourceId: 'catholic-insight',
@@ -1051,6 +1031,26 @@ Furthermore, Christmas overcomes the crushing sense of “divine distance.” Je
     link: 'https://www.catholicworldreport.com/2026/12/23/why-christmas-matters/',
     imageUrl: 'https://www.catholicworldreport.com/wp-content/uploads/2019/12/Botticelli_Nativity.jpg',
     categories: ['Christmas', 'Theology', 'George Weigel', 'Catholic Insight'],
+    isFullContentLoaded: true
+  },
+  // Christmas Hero Article 4 (Right Story 3) — Catholic Insight (Hannah Brockhaus)
+  {
+    id: 'ci-relic-christs-manger-rome-incarnation',
+    sourceId: 'catholic-insight',
+    sourceName: 'Catholic Insight',
+    title: 'Relic of Christ’s manger, preserved in Rome, makes tangible the Incarnation',
+    author: 'Hannah Brockhaus',
+    publishedDate: 'December 23, 2026',
+    readTime: '6 min read',
+    summary: 'The relic of the Holy Crib (Sacra Culla) has been venerated in the Papal Basilica of St. Mary Major in Rome since the seventh century, making the historical humility of Bethlehem tangible for pilgrims.',
+    content: `Beneath the high altar of the Papal Basilica of Saint Mary Major in Rome rests one of Christendom’s most moving treasures: the Sacra Culla, or Holy Crib—five slender pieces of ancient sycamore wood traditionally venerated as fragments of the manger in which the Blessed Virgin Mary laid the newborn Jesus in Bethlehem.
+
+Brought to Rome from the Holy Land in the mid-seventh century during the pontificate of Pope Theodore I, the sacred wood has been preserved and honored for more than thirteen centuries inside the oldest Marian basilica of the West, which itself came to be known as “Saint Mary at the Crib” (Sancta Maria ad Praesepium). Today, the fragments are enshrined within a gleaming nineteenth-century crystal and silver cradle-shaped reliquary crowned by a golden statue of the Christ Child.
+
+For pilgrims kneeling in the quiet Confession Chapel below the basilica’s nave—especially during the days of Christmas—the relic transforms the Nativity from an abstract story into concrete history. Church leaders at the basilica note that gazing upon the worn wood brings the reality of the Incarnation close enough to touch: the Eternal Son of God truly entered time, geography, and material poverty for our salvation.`,
+    link: 'https://www.catholicworldreport.com/2026/12/23/relic-of-christs-manger-preserved-in-rome-makes-tangible-the-incarnation/',
+    imageUrl: 'https://cdn.ewtn.com/v1/ecf768a0-f8bf-4e35-b0f2-125e5f047b58?w=1400&h=900&fit=cover&g=face&f=auto&q=82',
+    categories: ['Holy Crib', 'St. Mary Major', 'Christmas', 'Catholic Insight'],
     isFullContentLoaded: true
   },
   // Third Sunday of Advent (Gaudete Sunday) — Archive Story (St. Paul Center / Dr. Scott Hahn)
