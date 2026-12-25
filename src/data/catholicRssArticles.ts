@@ -237,20 +237,6 @@ export const HERO_RIGHT_ARTICLES: HeroRightArticleConfig[] = [
     isLead: true
   },
   {
-    id: 'ci-why-christmas-matters-george-weigel',
-    sourceId: 'catholic-insight',
-    sourceName: 'Catholic Insight',
-    title: 'Why Christmas matters',
-    author: 'George Weigel',
-    byline: 'by George Weigel',
-    link: 'https://www.catholicworldreport.com/2026/12/23/why-christmas-matters/',
-    publishedDate: 'December 23, 2026',
-    readTime: '5 min read',
-    summary: 'Culturally overshadowed by Christmas, Easter remains the critical climax of salvation history—yet Christmas anchors the Christian faith in real world history through the mystery of the Incarnation.',
-    imageUrl: 'https://www.catholicworldreport.com/wp-content/uploads/2019/12/Botticelli_Nativity.jpg',
-    imagePosition: 'object-center'
-  },
-  {
     id: 'aleteia-meditate-joy-christmas-st-ephrem',
     sourceId: 'aleteia',
     sourceName: 'Aleteia',
@@ -263,6 +249,20 @@ export const HERO_RIGHT_ARTICLES: HeroRightArticleConfig[] = [
     summary: 'Known across Christian antiquity as the “Harp of the Holy Spirit,” St. Ephrem the Syrian poured forth his overflowing wonder at the Nativity in radiant, melodious hymns of Christmas joy.',
     imageUrl: 'https://img.aleteia.org/tr:w-1200,h-675,q-80/uploads/2021/06/WEB3-SAINT-EPHREM-THE-SYRIAN-XSAINT-PD.jpg',
     imagePosition: 'object-top'
+  },
+  {
+    id: 'ci-why-christmas-matters-george-weigel',
+    sourceId: 'catholic-insight',
+    sourceName: 'Catholic Insight',
+    title: 'Why Christmas matters',
+    author: 'George Weigel',
+    byline: 'by George Weigel',
+    link: 'https://www.catholicworldreport.com/2026/12/23/why-christmas-matters/',
+    publishedDate: 'December 23, 2026',
+    readTime: '5 min read',
+    summary: 'Culturally overshadowed by Christmas, Easter remains the critical climax of salvation history—yet Christmas anchors the Christian faith in real world history through the mystery of the Incarnation.',
+    imageUrl: 'https://www.catholicworldreport.com/wp-content/uploads/2019/12/Botticelli_Nativity.jpg',
+    imagePosition: 'object-center'
   }
 ];
 
@@ -1013,27 +1013,7 @@ For pilgrims kneeling in the quiet Confession Chapel below the basilica’s nave
     categories: ['Holy Crib', 'St. Mary Major', 'Christmas', 'Catholic Insight'],
     isFullContentLoaded: true
   },
-  // Christmas Hero Right Story 2 — Catholic Insight (George Weigel)
-  {
-    id: 'ci-why-christmas-matters-george-weigel',
-    sourceId: 'catholic-insight',
-    sourceName: 'Catholic Insight',
-    title: 'Why Christmas matters',
-    author: 'George Weigel',
-    publishedDate: 'December 23, 2026',
-    readTime: '5 min read',
-    summary: 'Culturally overshadowed by Christmas, Easter remains the critical climax of salvation history—yet Christmas anchors the Christian faith in real world history through the mystery of the Incarnation.',
-    content: `Culturally overshadowed by Christmas, Easter is nevertheless the critical moment of the Church’s year of grace. Everything before Easter leads toward it, and everything after Easter flows from it—for as Saint Paul declares, the truth of Christianity rests upon the bodily Resurrection of Jesus Christ. Yet Christmas matters profoundly because without the Incarnation celebrated at Bethlehem, there would be no Cross, no empty tomb, and no definitive bridge between heaven and earth.
-
-Drawing upon the Gospel of Saint Luke and the theological reflections of Pope Benedict XVI, George Weigel underscores that the Nativity anchors Christian faith firmly in real world history. Luke does not begin with “once upon a time”; he names Caesar Augustus and Quirinius, governor of Syria, situating the birth of Israel’s Messiah squarely within the concrete currents of human affairs.
-
-Furthermore, Christmas overcomes the crushing sense of “divine distance.” Jesus is not merely a wise moral teacher or distant prophet—He is Emmanuel, God-with-us. Born in a humble stable and announced first to lowly shepherds, the Christ Child turns worldly notions of power and prestige upside down, revealing that divine love has entered our world in flesh and blood to redeem human history from within.`,
-    link: 'https://www.catholicworldreport.com/2026/12/23/why-christmas-matters/',
-    imageUrl: 'https://www.catholicworldreport.com/wp-content/uploads/2019/12/Botticelli_Nativity.jpg',
-    categories: ['Christmas', 'Theology', 'George Weigel', 'Catholic Insight'],
-    isFullContentLoaded: true
-  },
-  // Christmas Hero Right Story 3 — Aleteia (Philip Kosloski)
+  // Christmas Hero Right Story 2 — Aleteia (Philip Kosloski)
   {
     id: 'aleteia-meditate-joy-christmas-st-ephrem',
     sourceId: 'aleteia',
@@ -1051,6 +1031,26 @@ Saint Ephrem invites every Christian preparing for Christmas to set aside anxiet
     link: 'https://aleteia.org/2026/12/21/meditate-on-the-joy-of-christmas-with-st-ephrem/',
     imageUrl: 'https://img.aleteia.org/tr:w-1200,h-675,q-80/uploads/2021/06/WEB3-SAINT-EPHREM-THE-SYRIAN-XSAINT-PD.jpg',
     categories: ['Christmas', 'St. Ephrem', 'Spirituality', 'Aleteia'],
+    isFullContentLoaded: true
+  },
+  // Christmas Hero Right Story 3 — Catholic Insight (George Weigel)
+  {
+    id: 'ci-why-christmas-matters-george-weigel',
+    sourceId: 'catholic-insight',
+    sourceName: 'Catholic Insight',
+    title: 'Why Christmas matters',
+    author: 'George Weigel',
+    publishedDate: 'December 23, 2026',
+    readTime: '5 min read',
+    summary: 'Culturally overshadowed by Christmas, Easter remains the critical climax of salvation history—yet Christmas anchors the Christian faith in real world history through the mystery of the Incarnation.',
+    content: `Culturally overshadowed by Christmas, Easter is nevertheless the critical moment of the Church’s year of grace. Everything before Easter leads toward it, and everything after Easter flows from it—for as Saint Paul declares, the truth of Christianity rests upon the bodily Resurrection of Jesus Christ. Yet Christmas matters profoundly because without the Incarnation celebrated at Bethlehem, there would be no Cross, no empty tomb, and no definitive bridge between heaven and earth.
+
+Drawing upon the Gospel of Saint Luke and the theological reflections of Pope Benedict XVI, George Weigel underscores that the Nativity anchors Christian faith firmly in real world history. Luke does not begin with “once upon a time”; he names Caesar Augustus and Quirinius, governor of Syria, situating the birth of Israel’s Messiah squarely within the concrete currents of human affairs.
+
+Furthermore, Christmas overcomes the crushing sense of “divine distance.” Jesus is not merely a wise moral teacher or distant prophet—He is Emmanuel, God-with-us. Born in a humble stable and announced first to lowly shepherds, the Christ Child turns worldly notions of power and prestige upside down, revealing that divine love has entered our world in flesh and blood to redeem human history from within.`,
+    link: 'https://www.catholicworldreport.com/2026/12/23/why-christmas-matters/',
+    imageUrl: 'https://www.catholicworldreport.com/wp-content/uploads/2019/12/Botticelli_Nativity.jpg',
+    categories: ['Christmas', 'Theology', 'George Weigel', 'Catholic Insight'],
     isFullContentLoaded: true
   },
   // Third Sunday of Advent (Gaudete Sunday) — Archive Story (St. Paul Center / Dr. Scott Hahn)
