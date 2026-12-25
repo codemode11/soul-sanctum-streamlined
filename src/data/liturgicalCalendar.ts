@@ -1071,7 +1071,7 @@ export const KNOWN_DECEMBER_DAYS: Record<number, Partial<LiturgicalDayInfo>> = {
     }
   },
   25: {
-    title: 'SOLEMNITY OF THE NATIVITY OF THE LORD',
+    title: 'Solemnity of the Nativity of the Lord',
     rank: 'Solemnity',
     color: 'white',
     isHolyDay: true,
@@ -2940,7 +2940,7 @@ export function getLiturgicalDayInfo(year: number, monthIndex0: number, day: num
     season = 'Christmas';
     color = 'white';
     if (day === 25) {
-      title = 'SOLEMNITY OF THE NATIVITY OF THE LORD';
+      title = 'Solemnity of the Nativity of the Lord';
       rank = 'Solemnity';
       isHolyDay = true;
       isFasting = false;

@@ -339,8 +339,8 @@ ${reading.gospel.text}`;
                 </span>
               </div>
               
-              {/* Line 2: Complete Liturgical Day Title in thin all-caps font */}
-              <div className="font-sans font-light uppercase tracking-[0.07em] text-amber-100/95 drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)] space-y-0.5">
+              {/* Line 2: Complete Liturgical Day Title */}
+              <div className={`font-sans font-light ${reading.liturgicalDay.trim().toLowerCase() === 'solemnity of the nativity of the lord' ? 'tracking-[0.04em]' : 'uppercase tracking-[0.07em]'} text-amber-100/95 drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)] space-y-0.5`}>
               {/^solemnity of our lord jesus christ,\s*king of the universe$/i.test(reading.liturgicalDay.trim()) ? (
                 <>
                   <div className="text-[10px] sm:text-[11px] font-light leading-snug">Solemnity of Our Lord Jesus Christ</div>

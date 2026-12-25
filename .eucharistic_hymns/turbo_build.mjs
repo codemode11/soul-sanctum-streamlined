@@ -135,7 +135,15 @@ async function synthTTS(text, outPath) {
     .replace(/\bAlacoque\b/g, 'Ah-lah-koke')
     .replace(/\bClaude de la Colombière\b/g, 'Klohd duh lah Koh-lohm-bee-air')
     .replace(/\bSatyrus\b/g, 'Satirus')
-    .replace(/\bDe excessu fratris Satyri\b/g, 'Day ex-cess-u frah-tris Sah-tee-ree');
+    .replace(/\bDe excessu fratris Satyri\b/g, 'Day ex-cess-u frah-tris Sah-tee-ree')
+    .replace(/\bReginaldo\b/g, 'Reh-jee-nahl-doh')
+    .replace(/\bSorbonne\b/g, 'Sor-bon')
+    .replace(/\bMontefiascone\b/g, 'Mohn-tay-fee-ahs-koh-nay')
+    .replace(/\bLucia Filippini\b/g, 'Loo-chee-ah Fee-lee-pee-nee')
+    .replace(/\bFilippini\b/g, 'Fee-lee-pee-nee')
+    .replace(/\bImelda Lambertini\b/g, 'Ee-mel-dah Lahm-ber-tee-nee')
+    .replace(/\bGerard Majella\b/g, 'Jeh-rard Mah-jel-lah')
+    .replace(/\bMontefalco\b/g, 'Mohn-tay-fahl-koh');
   const rawSentences = spokenText.match(/[^.!?]+[.!?]+/g)?.map(s => s.trim()).filter(Boolean) || [spokenText];
   const chunks = [];
   for (const s of rawSentences) {
