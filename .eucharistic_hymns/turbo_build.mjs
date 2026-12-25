@@ -115,7 +115,13 @@ async function synthTTS(text, outPath) {
     .replace(/\bBalasar\b/g, 'Bah-lah-zahr')
     .replace(/\bAlexandrina\b/g, 'Ah-leh-shahn-dree-nah')
     .replace(/\bMaria da Costa\b/g, 'Mah-ree-ah dah Kaw-stah')
-    .replace(/\bFoce do Douro\b/g, 'Fohs doo Doh-roo');
+    .replace(/\bFoce do Douro\b/g, 'Fohs doo Doh-roo')
+    .replace(/\bKonnersreuth\b/g, 'Konners-royt')
+    .replace(/\bTherese Neumann\b/g, 'Teh-ray-zeh Noy-mahn')
+    .replace(/\bTherese\b/g, 'Teh-ray-zeh')
+    .replace(/\bNeumann\b/g, 'Noy-mahn')
+    .replace(/\bThérèse of Lisieux\b/g, 'Teh-rez of Lisieux')
+    .replace(/\bRegensburg\b/g, 'Ray-gens-burg');
   const rawSentences = spokenText.match(/[^.!?]+[.!?]+/g)?.map(s => s.trim()).filter(Boolean) || [spokenText];
   const chunks = [];
   for (const s of rawSentences) {

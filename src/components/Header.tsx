@@ -181,7 +181,7 @@ export const Header: React.FC<HeaderProps> = ({
               : 'text-white hover:text-amber-200 [filter:drop-shadow(0_1px_3px_rgba(0,0,0,0.85))]'
           }`}
         >
-          <span className="font-serif font-semibold lining-nums text-[12.6px] sm:text-[14.7px] whitespace-nowrap leading-none">
+          <span className="font-serif font-semibold oldstyle-nums text-[12.6px] sm:text-[14.7px] whitespace-nowrap leading-none">
             <span className="sm:hidden">{formattedCompactDate}</span>
             <span className="hidden sm:inline">{formattedDate}</span>
           </span>
@@ -253,7 +253,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <span className="text-[12.6px] sm:text-[14.7px] font-serif text-white font-semibold tracking-[-0.02em] [word-spacing:-0.04em] drop-shadow-md">
                   {mottoText}
                 </span>
-                <span className="text-[12.6px] sm:text-[14.7px] font-serif font-semibold lining-nums text-[#D4AF37] tracking-normal drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)] mt-0.5">
+                <span className="text-[12.6px] sm:text-[14.7px] font-serif font-semibold oldstyle-nums text-[#D4AF37] tracking-normal drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)] mt-0.5">
                   {mottoCitation}
                 </span>
               </div>
@@ -289,7 +289,7 @@ export const Header: React.FC<HeaderProps> = ({
                   />
                 </h1>
                 <p className="text-[12.6px] sm:text-[14.7px] font-serif text-amber-100/95 tracking-[-0.02em] [word-spacing:-0.04em]">
-                  {mottoText} <span className="text-[#D4AF37] font-semibold tracking-normal [word-spacing:normal] lining-nums">• {mottoCitation}</span>
+                  {mottoText} <span className="text-[#D4AF37] font-semibold tracking-normal [word-spacing:normal] oldstyle-nums">• {mottoCitation}</span>
                 </p>
                 <p className="text-[12.6px] sm:text-[14.7px] font-serif text-white font-semibold not-italic mt-0.5">
                   {liturgicalTitle}
@@ -368,7 +368,7 @@ export const Header: React.FC<HeaderProps> = ({
                     ? 'bg-[radial-gradient(ellipse_at_center,rgba(251,191,36,0.45)_0%,rgba(245,158,11,0.22)_50%,transparent_78%)]'
                     : '';
                 const imgSrc = isLightEditorialMasthead
-                  ? '/images/soul-sanctum-masthead-brown-gold.png?v=2'
+                  ? '/images/soul-sanctum-masthead-brown-gold.png?v=4'
                   : '/images/soul-sanctum-masthead-gold-classic.png?v=5';
                 const sizeClass = isLightEditorialMasthead
                   ? 'h-[23.75px] sm:h-[28.5px] lg:h-[33.25px] xl:h-[37px] max-w-[78vw] sm:max-w-[323px] xl:max-w-[370px]'
@@ -446,7 +446,7 @@ export const Header: React.FC<HeaderProps> = ({
                       <div className="w-[92%] flex flex-col gap-[2px] mt-1.5" aria-hidden="true">
                         <span
                           className={`block w-full h-[1.5px] opacity-65 ${
-                            isLightEditorialMasthead ? 'bg-[#1E1B4B]' : 'bg-[#F5F2EB]'
+                            isLightEditorialMasthead ? 'bg-[#633D22]' : 'bg-[#F5F2EB]'
                           }`}
                         />
                         <span
@@ -473,7 +473,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }`}>
                   {mottoText}
                 </span>
-                <span className={`font-serif not-italic font-semibold lining-nums tracking-normal leading-tight ${
+                <span className={`font-serif not-italic font-semibold oldstyle-nums tracking-normal leading-tight ${
                   isLightEditorialMasthead
                     ? 'text-[12.6px] sm:text-[14.7px] text-[#8A6522]'
                     : isEditorialMasthead

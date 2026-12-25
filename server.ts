@@ -5028,8 +5028,78 @@ app.get('/blessed-alexandrina-reel', (_req, res) => {
   res.redirect(302, '/balasar-eucharistic-miracle-reel');
 });
 
+registerStandaloneReelRoutes({
+  slug: 'naples-maria-of-the-passion-eucharistic-miracle-reel',
+  mp4Name: 'naples-maria-of-the-passion-eucharistic-miracle-reel.mp4',
+  posterName: 'naples-maria-of-the-passion-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Naples-Bl-Maria-of-the-Passion-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Naples-Bl-Maria-of-the-Passion-Cover.jpg',
+  pageTitle: 'Naples, Italy (1873–1912 AD) — Bl. Maria of the Passion | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Naples, Italy — Bl. Maria of the Passion (1873 AD)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>William Byrd’s <em>Ave Verum Corpus</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting the Eucharistic mysticism of Blessed Maria of the Passion of Naples, who beheld the Child Jesus with wounded hands at her First Communion at age seven, devoted her nights to silent adoration among the Crucified Adorers of the Eucharist, received the stigmata, and lived her final days nourished solely by the Holy Eucharist.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 36s • 6.3 MB)',
+  ver: 1,
+  caption: `Naples, Italy (1873–1912 AD) — Blessed Maria of the Passion
+
+In nineteenth-century Naples, Blessed Maria of the Passion (Maria Grazia Tarallo) lived a life consumed entirely by love for the Most Holy Eucharist. On the day of her First Communion at age seven, she beheld a radiant vision of the Child Jesus above the altar holding out His wounded hands—awakening an unshakable desire to console Him through reparation and prayer.
+
+Consecrating herself to God among the Crucified Adorers of the Eucharist in Naples, she spent countless midnight hours before the exposed Host, received the visible stigmata after a mystical piercing of her heart, and during her final days on earth abstained completely from ordinary food, sustained solely by daily Holy Communion. She was beatified in Naples in 2006.
+
+Closing Prayer:
+Lord Jesus Christ, Eucharistic King who captivated the heart of Blessed Maria of the Passion, grant us her tender sorrow for sin, her fidelity in quiet adoration, and an undying hunger for Your Sacred Body, now and forever. Amen.
+
+Music: William Byrd — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #Naples #BlMariaOfThePassion #MariaGraziaTarallo #CrucifiedAdorersOfTheEucharist #EucharisticAdoration #AveVerumCorpus #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/naples-maria-of-the-passion-reel', (_req, res) => {
+  res.redirect(302, '/naples-maria-of-the-passion-eucharistic-miracle-reel');
+});
+
+app.get('/maria-of-the-passion-reel', (_req, res) => {
+  res.redirect(302, '/naples-maria-of-the-passion-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'konnersreuth-therese-neumann-eucharistic-miracle-reel',
+  mp4Name: 'konnersreuth-therese-neumann-eucharistic-miracle-reel.mp4',
+  posterName: 'konnersreuth-therese-neumann-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Konnersreuth-Therese-Neumann-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Konnersreuth-Therese-Neumann-Cover.jpg',
+  pageTitle: 'Konnersreuth, Germany (1926–1962 AD) — Therese Neumann | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Konnersreuth, Germany — Therese Neumann (1926 AD)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gabriel Fauré’s <em>Cantique de Jean Racine</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting the extraordinary life of Therese Neumann of Konnersreuth, Bavaria, who was miraculously healed of blindness and paralysis through Saint Thérèse of Lisieux, received the stigmata, and lived thirty-six years nourished solely by the daily Holy Eucharist—verified in July 1927 under fourteen days of continuous vigil by four Franciscan nursing sisters for the Bishop of Regensburg.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 43s • 6.4 MB)',
+  ver: 1,
+  caption: `Konnersreuth, Germany (1926–1962 AD) — Therese Neumann
+
+In the Bavarian village of Konnersreuth, Germany, Therese Neumann suffered severe spinal injuries fighting a barn fire in 1918, leaving her paralyzed and completely blind. On the beatification day of Saint Thérèse of Lisieux in 1923, her sight was instantaneously restored—and two years later, on the day of the Little Flower's canonization, she rose completely healed from her paralysis.
+
+Beginning in 1926, she bore the sacred stigmata and lived for thirty-six years until her death in 1962 without a single morsel of earthly food or drop of water, sustained solely by daily Holy Communion. In July 1927, under the Bishop of Regensburg, four Franciscan nursing sisters observed her continuously day and night for fourteen days, confirming zero food or liquid intake and stable weight.
+
+Closing Prayer:
+Lord Jesus Christ, living Bread come down from heaven who sustained Therese Neumann through decades of wonder and sacrifice, awaken our faith before every altar, and nourish our souls unto eternal life. Amen.
+
+Music: Gabriel Fauré — Cantique de Jean Racine
+
+#EucharisticMiraclesOfTheWorld #Konnersreuth #ThereseNeumann #EucharisticFast #StThereseOfLisieux #CantiqueDeJeanRacine #RealPresence #Germany #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/konnersreuth-reel', (_req, res) => {
+  res.redirect(302, '/konnersreuth-therese-neumann-eucharistic-miracle-reel');
+});
+
+app.get('/therese-neumann-reel', (_req, res) => {
+  res.redirect(302, '/konnersreuth-therese-neumann-eucharistic-miracle-reel');
+});
+
 app.get('/eucharistic-miracles-reels', (_req, res) => {
   const allItems = [
+    { slug: 'konnersreuth-therese-neumann-eucharistic-miracle-reel', title: 'Konnersreuth, Germany (1926–1962 AD)', sub: 'Therese Neumann • Fauré Cantique de Jean Racine', poster: '/downloads/konnersreuth-therese-neumann-eucharistic-miracle-poster.jpg?v=1', mp4File: 'konnersreuth-therese-neumann-eucharistic-miracle-reel.mp4', meta: '1m 43s • 6.4 MB' },
+    { slug: 'naples-maria-of-the-passion-eucharistic-miracle-reel', title: 'Naples, Italy (1873–1912 AD)', sub: 'Bl. Maria of the Passion • Byrd Ave Verum Corpus', poster: '/downloads/naples-maria-of-the-passion-eucharistic-miracle-poster.jpg?v=1', mp4File: 'naples-maria-of-the-passion-eucharistic-miracle-reel.mp4', meta: '1m 36s • 6.3 MB' },
     { slug: 'balasar-eucharistic-miracle-reel', title: 'Balasar, Portugal (1942 AD)', sub: 'Bl. Alexandrina Maria da Costa • Franck Panis Angelicus', poster: '/downloads/balasar-eucharistic-miracle-poster.jpg?v=1', mp4File: 'balasar-eucharistic-miracle-reel.mp4', meta: '1m 24s • 5.5 MB' },
     { slug: 'malestroit-eucharistic-miracle-reel', title: 'Malestroit, France (1927–1941 AD)', sub: 'Mother Yvonne-Aimée • O Salutaris Hostia', poster: '/downloads/malestroit-eucharistic-miracle-poster.jpg?v=1', mp4File: 'malestroit-eucharistic-miracle-reel.mp4', meta: '1m 18s • 5.6 MB' },
     { slug: 'plock-st-faustina-eucharistic-miracle-reel', title: 'Płock, Poland (1931 AD)', sub: 'St. Faustina’s Eucharistic Rays • Mozart Ave Verum Corpus', poster: '/downloads/plock-st-faustina-eucharistic-miracle-poster.jpg?v=1', mp4File: 'plock-st-faustina-eucharistic-miracle-reel.mp4', meta: '1m 24s • 5.8 MB' },
@@ -5395,7 +5465,7 @@ app.get('/wordmark-lab', (_req, res) => {
       font-weight: 600;
       letter-spacing: normal;
       word-spacing: normal;
-      font-variant-numeric: lining-nums;
+      font-variant-numeric: oldstyle-nums;
       margin-left: 6px;
     }
     .stage-rule {
@@ -5867,7 +5937,7 @@ app.get('/wordmark-lab', (_req, res) => {
     function renderWordmarkHtml(fx) {
       const src = isDark
         ? '/images/soul-sanctum-masthead-gold-classic.png?v=5'
-        : '/images/soul-sanctum-masthead-indigo-gold.png?v=5';
+        : '/images/soul-sanctum-masthead-brown-gold.png?v=4';
       const filter = isDark ? fx.darkFilter : fx.lightFilter;
       const aura = isDark ? (fx.darkAura || '') : (fx.lightAura || '');
       return \`
