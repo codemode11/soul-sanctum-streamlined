@@ -147,7 +147,11 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
     return counts;
   }, []);
 
-  const featuredReel = FAITHFLIX_POSTED_REELS[0];
+  const featuredReel = FAITHFLIX_POSTED_REELS[0] ?? null;
+  const visibleCategories = useMemo(
+    () => FAITHFLIX_CATEGORIES.filter((cat) => cat.id === 'all' || categoryCounts[cat.id] > 0),
+    [categoryCounts]
+  );
 
   // Keyboard navigation in theater modal
   useEffect(() => {
@@ -262,7 +266,7 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
               </h1>
 
               <p className="font-serif text-base sm:text-lg text-[#D6CBB8] leading-relaxed max-w-xl">
-                Watch every Catholic documentary, Marian apparition, saint biography, theology, and Scripture reel published by Soul Sanctum on Facebook—curated in crisp vertical HD for prayer, catechesis, and sharing.
+                Watch every playable Soul Sanctum documentary, Eucharistic miracle, Marian apparition, saint biography, and seasonal reel—curated in crisp vertical HD for prayer, catechesis, and sharing.
               </p>
 
               <div className="pt-1 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-cinzel tracking-[0.14em] uppercase text-[#C8B89E] border-t border-[#D4AF37]/20">
@@ -275,14 +279,16 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
             </div>
 
             <div className="pt-6 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => openReel(featuredReel)}
-                className="inline-flex items-center gap-2.5 px-5 py-3 bg-gradient-to-r from-[#E2C26E] to-[#B6882C] hover:brightness-105 text-[#140E08] font-cinzel text-xs sm:text-sm font-bold tracking-[0.12em] uppercase transition-all cursor-pointer shadow-lg"
-              >
-                <Play className="w-4 h-4 fill-current" />
-                <span>Watch Latest Reel</span>
-              </button>
+              {featuredReel && (
+                <button
+                  type="button"
+                  onClick={() => openReel(featuredReel)}
+                  className="inline-flex items-center gap-2.5 px-5 py-3 bg-gradient-to-r from-[#E2C26E] to-[#B6882C] hover:brightness-105 text-[#140E08] font-cinzel text-xs sm:text-sm font-bold tracking-[0.12em] uppercase transition-all cursor-pointer shadow-lg"
+                >
+                  <Play className="w-4 h-4 fill-current" />
+                  <span>Watch Latest Reel</span>
+                </button>
+              )}
 
               <button
                 type="button"
@@ -300,43 +306,45 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
           </div>
 
           {/* Right 40% Featured Reel Showcase Frame */}
-          <div className="lg:col-span-5 relative min-h-[280px] sm:min-h-[340px] bg-[#090705] border-t lg:border-t-0 lg:border-l border-[#D4AF37]/25 overflow-hidden group">
-            <img
-              src={featuredReel.posterUrl}
-              alt={featuredReel.title}
-              className="w-full h-full object-cover object-center opacity-90 group-hover:scale-[1.03] transition-transform duration-500"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#090705] via-[#090705]/35 to-transparent" />
-            <button
-              type="button"
-              onClick={() => openReel(featuredReel)}
-              aria-label={`Play ${featuredReel.title}`}
-              className="absolute inset-0 flex flex-col justify-between p-5 sm:p-6 text-left cursor-pointer"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-cinzel text-[10px] tracking-[0.22em] uppercase text-[#F4D986] bg-black/70 border border-[#D4AF37]/40 px-2.5 py-1">
-                  Latest Release
-                </span>
-                <span className="font-mono text-xs text-[#F5EFE2] bg-black/70 border border-white/15 px-2 py-0.5">
-                  {featuredReel.duration}
-                </span>
-              </div>
-
-              <div className="flex items-end justify-between gap-4">
-                <div className="min-w-0">
-                  <div className="font-cinzel text-[10px] tracking-[0.18em] uppercase text-[#D4AF37] mb-1">
-                    {featuredReel.categoryLabel}
-                  </div>
-                  <div className="font-serif text-xl sm:text-2xl font-bold text-[#FAF3E3] leading-snug line-clamp-2">
-                    {featuredReel.title}
-                  </div>
+          {featuredReel && (
+            <div className="lg:col-span-5 relative min-h-[280px] sm:min-h-[340px] bg-[#090705] border-t lg:border-t-0 lg:border-l border-[#D4AF37]/25 overflow-hidden group">
+              <img
+                src={featuredReel.posterUrl}
+                alt={featuredReel.title}
+                className="w-full h-full object-cover object-center opacity-90 group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#090705] via-[#090705]/35 to-transparent" />
+              <button
+                type="button"
+                onClick={() => openReel(featuredReel)}
+                aria-label={`Play ${featuredReel.title}`}
+                className="absolute inset-0 flex flex-col justify-between p-5 sm:p-6 text-left cursor-pointer"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-cinzel text-[10px] tracking-[0.22em] uppercase text-[#F4D986] bg-black/70 border border-[#D4AF37]/40 px-2.5 py-1">
+                    Latest Release
+                  </span>
+                  <span className="font-mono text-xs text-[#F5EFE2] bg-black/70 border border-white/15 px-2 py-0.5">
+                    {featuredReel.duration}
+                  </span>
                 </div>
-                <span className="w-12 h-12 shrink-0 flex items-center justify-center bg-[#D4AF37] text-[#140E08] shadow-xl group-hover:scale-105 transition-transform">
-                  <Play className="w-5 h-5 fill-current ml-0.5" />
-                </span>
-              </div>
-            </button>
-          </div>
+
+                <div className="flex items-end justify-between gap-4">
+                  <div className="min-w-0">
+                    <div className="font-cinzel text-[10px] tracking-[0.18em] uppercase text-[#D4AF37] mb-1">
+                      {featuredReel.categoryLabel}
+                    </div>
+                    <div className="font-serif text-xl sm:text-2xl font-bold text-[#FAF3E3] leading-snug line-clamp-2">
+                      {featuredReel.title}
+                    </div>
+                  </div>
+                  <span className="w-12 h-12 shrink-0 flex items-center justify-center bg-[#D4AF37] text-[#140E08] shadow-xl group-hover:scale-105 transition-transform">
+                    <Play className="w-5 h-5 fill-current ml-0.5" />
+                  </span>
+                </div>
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
@@ -345,7 +353,7 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Category Tabs */}
           <div className="flex flex-wrap items-center gap-1.5">
-            {FAITHFLIX_CATEGORIES.map((cat) => {
+            {visibleCategories.map((cat) => {
               const active = !showSavedOnly && activeCategory === cat.id;
               return (
                 <button
