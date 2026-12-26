@@ -2074,7 +2074,7 @@ export default defineConfig(({ command }) => {
         },
       }),
       {
-        name: 'copy-public-except-downloads',
+        name: 'copy-public-with-faithflix-downloads',
         apply: 'build',
         closeBundle() {
           const publicDir = path.resolve(__dirname, 'public');
@@ -2086,6 +2086,25 @@ export default defineConfig(({ command }) => {
               recursive: true,
               force: true,
             });
+          }
+          // Copy Faithflix playable MP4 reels and poster covers into dist/downloads
+          // (skipping dev-only logos/ and nativity/ branding folders and meta json files)
+          const srcDownloads = path.join(publicDir, 'downloads');
+          const dstDownloads = path.join(distDir, 'downloads');
+          if (fs.existsSync(srcDownloads)) {
+            fs.mkdirSync(dstDownloads, { recursive: true });
+            for (const file of fs.readdirSync(srcDownloads)) {
+              if (!/\.(?:mp4|jpg|jpeg)$/i.test(file)) continue;
+              const srcFile = path.join(srcDownloads, file);
+              const dstFile = path.join(dstDownloads, file);
+              if (!fs.statSync(srcFile).isFile()) continue;
+              try {
+                if (fs.existsSync(dstFile)) fs.unlinkSync(dstFile);
+                fs.linkSync(srcFile, dstFile);
+              } catch {
+                fs.copyFileSync(srcFile, dstFile);
+              }
+            }
           }
         },
       },

@@ -61,6 +61,7 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
   const abortControllerRef = useRef<AbortController | null>(null);
   const stallTimerRef = useRef<number | null>(null);
   const autoplayAttemptedRef = useRef<string | null>(null);
+  const hasMediaActivityRef = useRef<boolean>(false);
 
   const [savedIds, setSavedIds] = useState<string[]>(() => {
     try {
@@ -129,6 +130,7 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
         setPlaybackMode('blob');
         setBlobLoadPercent(null);
         setPlaybackErrorMsg(null);
+        setIsVideoBuffering(false);
         return;
       }
 
@@ -139,8 +141,9 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
       setPlaybackMode('loading-blob');
       setBlobLoadPercent(0);
       setPlaybackErrorMsg(null);
+      setIsVideoBuffering(false);
 
-      try {
+      const fetchRangeChunks = async (): Promise<Blob> => {
         const chunkSize = 2 * 1024 * 1024;
         const firstRes = await fetch(reel.mp4Url, {
           credentials: 'include',
@@ -155,12 +158,13 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
           throw new Error('Video file is unavailable on this host.');
         }
 
-        const chunks: ArrayBuffer[] = [await firstRes.arrayBuffer()];
+        const firstBuf = await firstRes.arrayBuffer();
+        const chunks: ArrayBuffer[] = [firstBuf];
         const contentRange = firstRes.headers.get('Content-Range');
         if (firstRes.status === 206 && contentRange) {
           const match = /bytes\s+(\d+)-(\d+)\/(\d+)/i.exec(contentRange);
           if (match) {
-            let nextStart = parseInt(match[2], 10) + 1;
+            let nextStart = parseInt(match[1], 10) + firstBuf.byteLength;
             const total = parseInt(match[3], 10);
             while (nextStart < total) {
               setBlobLoadPercent(Math.min(99, Math.round((nextStart / total) * 100)));
@@ -171,15 +175,46 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
                 signal: controller.signal,
               });
               if (!res.ok) throw new Error(`Chunk failed with HTTP ${res.status}`);
-              chunks.push(await res.arrayBuffer());
-              nextStart = end + 1;
+              const buf = await res.arrayBuffer();
+              if (buf.byteLength === 0) break;
+              chunks.push(buf);
+              nextStart += buf.byteLength;
             }
           }
         }
+        return new Blob(chunks, { type: 'video/mp4' });
+      };
+
+      const fetchFullDirect = async (): Promise<Blob> => {
+        const res = await fetch(reel.mp4Url, {
+          credentials: 'include',
+          signal: controller.signal,
+        });
+        if (!res.ok) {
+          throw new Error(`Server returned HTTP ${res.status}`);
+        }
+        const ct = (res.headers.get('Content-Type') || '').toLowerCase();
+        if (ct.includes('text/html')) {
+          throw new Error('Video file is unavailable on this host.');
+        }
+        const buf = await res.arrayBuffer();
+        return new Blob([buf], { type: 'video/mp4' });
+      };
+
+      try {
+        let blob: Blob;
+        try {
+          blob = await fetchRangeChunks();
+        } catch (rangeErr: any) {
+          if (controller.signal.aborted || rangeErr?.name === 'AbortError') return;
+          blob = await fetchFullDirect();
+        }
 
         if (controller.signal.aborted) return;
+        if (blob.size < 1024) {
+          throw new Error('Video stream returned an empty file.');
+        }
 
-        const blob = new Blob(chunks, { type: 'video/mp4' });
         const blobUrl = URL.createObjectURL(blob);
 
         // Cap in-memory cache to 6 reels
@@ -196,10 +231,12 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
         setPlaybackSrc(blobUrl);
         setPlaybackMode('blob');
         setBlobLoadPercent(null);
+        setIsVideoBuffering(false);
       } catch (err: any) {
         if (controller.signal.aborted || err?.name === 'AbortError') return;
         setPlaybackMode('error');
         setBlobLoadPercent(null);
+        setIsVideoBuffering(false);
         setPlaybackErrorMsg(
           err instanceof Error && err.message
             ? err.message
@@ -228,6 +265,7 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
     abortControllerRef.current?.abort();
     clearStallTimer();
     autoplayAttemptedRef.current = null;
+    hasMediaActivityRef.current = false;
     setIsAutoplayMuted(false);
 
     if (!activeReel) {
@@ -254,10 +292,26 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
 
     stallTimerRef.current = window.setTimeout(() => {
       const videoEl = videoRef.current;
-      if (!videoEl || videoEl.readyState < 2) {
+      if (!videoEl) {
         loadReelViaBlob(activeReel);
+        return;
       }
-    }, 3500);
+      if (videoEl.readyState >= 2) {
+        setIsVideoBuffering(false);
+        return;
+      }
+      if (!hasMediaActivityRef.current || videoEl.readyState === 0) {
+        loadReelViaBlob(activeReel);
+      } else {
+        // Metadata or bytes already arrived; give direct streaming 2.5s more before blob fallback
+        stallTimerRef.current = window.setTimeout(() => {
+          const el = videoRef.current;
+          if (!el || el.readyState < 2) {
+            loadReelViaBlob(activeReel);
+          }
+        }, 2500);
+      }
+    }, 3200);
 
     return () => {
       clearStallTimer();
@@ -383,12 +437,13 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
       });
       if (!firstRes.ok) throw new Error(`HTTP ${firstRes.status}`);
       const contentRange = firstRes.headers.get('Content-Range');
-      const chunks: ArrayBuffer[] = [await firstRes.arrayBuffer()];
+      const firstBuf = await firstRes.arrayBuffer();
+      const chunks: ArrayBuffer[] = [firstBuf];
 
       if (firstRes.status === 206 && contentRange) {
         const match = /bytes\s+(\d+)-(\d+)\/(\d+)/i.exec(contentRange);
         if (match) {
-          let nextStart = parseInt(match[2], 10) + 1;
+          let nextStart = parseInt(match[1], 10) + firstBuf.byteLength;
           const total = parseInt(match[3], 10);
           while (nextStart < total) {
             setDownloadProgress(Math.min(99, Math.round((nextStart / total) * 100)));
@@ -398,8 +453,10 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
               headers: { Range: `bytes=${nextStart}-${end}` },
             });
             if (!res.ok) throw new Error(`Chunk HTTP ${res.status}`);
-            chunks.push(await res.arrayBuffer());
-            nextStart = end + 1;
+            const buf = await res.arrayBuffer();
+            if (buf.byteLength === 0) break;
+            chunks.push(buf);
+            nextStart += buf.byteLength;
           }
         }
       }
@@ -791,15 +848,24 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
                     key={`${activeReel.id}-${playbackMode}`}
                     src={playbackSrc || activeReel.mp4Url}
                     poster={activeReel.posterUrl}
+                    autoPlay
                     controls
                     playsInline
                     preload="auto"
+                    onLoadedMetadata={() => {
+                      hasMediaActivityRef.current = true;
+                    }}
+                    onProgress={() => {
+                      hasMediaActivityRef.current = true;
+                    }}
                     onLoadedData={(e) => {
+                      hasMediaActivityRef.current = true;
                       clearStallTimer();
                       setIsVideoBuffering(false);
                       attemptAutoplay(e.currentTarget, `${activeReel.id}-${playbackMode}`);
                     }}
                     onCanPlay={(e) => {
+                      hasMediaActivityRef.current = true;
                       clearStallTimer();
                       setIsVideoBuffering(false);
                       attemptAutoplay(e.currentTarget, `${activeReel.id}-${playbackMode}`);

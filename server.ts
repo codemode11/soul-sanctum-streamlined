@@ -160,10 +160,9 @@ function registerStandaloneReelRoutes(cfg: {
         end = fileSize - 1;
       } else {
         start = parseInt(match[1], 10);
-        const openEnd =
-          fileSize <= 16 * 1024 * 1024
-            ? fileSize - 1
-            : Math.min(start + 4 * 1024 * 1024 - 1, fileSize - 1);
+        // Cap open-ended range responses to 2 MB so Cloud Run / AI Studio reverse proxies
+        // never buffer-timeout or truncate mid-stream; browsers seamlessly request the next range.
+        const openEnd = Math.min(start + 2 * 1024 * 1024 - 1, fileSize - 1);
         end = match[2] ? Math.min(parseInt(match[2], 10), fileSize - 1) : openEnd;
       }
       if (Number.isNaN(start) || Number.isNaN(end) || start < 0 || start >= fileSize || start > end) {

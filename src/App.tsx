@@ -1716,15 +1716,31 @@ export default function App() {
                       <button
                         type="button"
                         onClick={openMainStory}
-                        className="relative w-full aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-0 overflow-hidden bg-[#24140B] block text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#593824]"
+                        className={`relative w-full aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-0 overflow-hidden block text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#593824] ${
+                          featuredMastheadArticle.imageFit === 'contain' ? 'bg-[#0B0806]' : 'bg-[#24140B]'
+                        }`}
                         title={`Read "${featuredMastheadArticle.title}"`}
                       >
+                        {featuredMastheadArticle.imageFit === 'contain' && (
+                          <img
+                            src={featuredMastheadArticle.imageUrl || '/images/sunday-stories/advent-main-story.jpg?v=3'}
+                            alt=""
+                            aria-hidden="true"
+                            decoding="async"
+                            referrerPolicy="no-referrer"
+                            className="absolute inset-0 w-full h-full object-cover object-center scale-110 blur-2xl opacity-30 pointer-events-none"
+                          />
+                        )}
                         <img
                           src={featuredMastheadArticle.imageUrl || '/images/sunday-stories/advent-main-story.jpg?v=3'}
                           alt={featuredMastheadArticle.title}
                           decoding="async"
                           referrerPolicy="no-referrer"
-                          className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-[1.015] transition-transform duration-500 ease-out"
+                          className={`absolute inset-0 w-full h-full ${
+                            featuredMastheadArticle.imageFit === 'contain'
+                              ? 'object-contain object-center'
+                              : `object-cover ${featuredMastheadArticle.imagePosition || 'object-[50%_20%]'}`
+                          } group-hover:scale-[1.015] transition-transform duration-500 ease-out`}
                         />
                       </button>
 

@@ -21,6 +21,8 @@ export interface CatholicArticleItem {
   link: string;
   imageUrl?: string;
   imageCredit?: string;
+  imageFit?: 'cover' | 'contain';
+  imagePosition?: string;
   categories: string[];
   isFullContentLoaded?: boolean;
 }
@@ -1026,6 +1028,7 @@ Yet immediately after declaring His divine Sonship, Jesus “went down with them
     link: 'https://stpaulcenter.com/posts/our-true-home-scott-hahn-reflects-on-the-feast-of-the-holy-family',
     imageUrl: '/images/sunday-stories/holy-family-our-true-home.jpg',
     imageCredit: 'Bartolomé Esteban Murillo, The Holy Family with a Little Bird (1650), Museo del Prado',
+    imageFit: 'contain',
     categories: ['Feast of the Holy Family', 'Scott Hahn', 'Biblical Theology', 'St. Paul Center'],
     isFullContentLoaded: true
   },
