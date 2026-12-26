@@ -666,7 +666,7 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
       </div>
 
       {/* Days of Week Header */}
-      <div className="shrink-0 grid grid-cols-7 gap-1 text-center text-xs font-medium text-stone-500 pt-1.5 pb-1 font-sans">
+      <div className="shrink-0 w-full max-w-[252px] mx-auto grid grid-cols-7 gap-1 text-center text-[11px] font-medium text-stone-500 pt-1.5 pb-1 font-sans">
         <span>Su</span>
         <span>Mo</span>
         <span>Tu</span>
@@ -676,10 +676,10 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
         <span>Sa</span>
       </div>
 
-      {/* Days Matrix */}
-      <div className="grid grid-cols-7 gap-1 lg:flex-1 lg:min-h-0 lg:auto-rows-fr font-sans tabular-nums text-xs">
+      {/* Days Matrix — compact squarish cells leaving generous room for summary below */}
+      <div className="shrink-0 w-full max-w-[252px] mx-auto grid grid-cols-7 gap-1 font-sans tabular-nums text-[11px]">
         {Array.from({ length: firstDayOfWeek }).map((_, i) => (
-          <div key={`empty-${i}`} className="h-8 lg:h-full lg:min-h-[24px]" />
+          <div key={`empty-${i}`} className="aspect-square w-full" />
         ))}
 
         {Array.from({ length: daysInMonth }).map((_, index) => {
@@ -702,7 +702,7 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
                 e.stopPropagation();
                 onSelectDate(dateStr);
               }}
-              className={`h-8 lg:h-full lg:min-h-[24px] flex flex-col items-center justify-center rounded-lg border transition-colors cursor-pointer ${
+              className={`aspect-square w-full flex flex-col items-center justify-center rounded-md border transition-colors cursor-pointer ${
                 isSelected
                   ? 'bg-[#4A2A17] text-white border-[#4A2A17] font-semibold'
                   : isToday
@@ -717,7 +717,7 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
             >
               <span className="leading-none">{dayNum}</span>
               <span
-                className={`w-3 h-0.5 mt-1 rounded-full ${getColorBarClass(
+                className={`w-2.5 h-0.5 mt-0.5 rounded-full ${getColorBarClass(
                   dayColor
                 )}`}
               />
@@ -728,7 +728,7 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
 
       {/* Selected Day & Holy Rosary Summary */}
       {selectedDayInfo && (
-        <div className="shrink-0 mt-2 pt-2 border-t border-stone-200 text-xs text-stone-600 space-y-0.5 font-sans">
+        <div className="flex-1 min-h-0 flex flex-col justify-center mt-2.5 pt-2.5 border-t border-stone-200 text-[12.5px] leading-snug text-stone-600 space-y-1.5 font-sans">
           <div>
             <strong className="text-stone-900">Date Selected:</strong>{' '}
             {getSelectedCommemoration(

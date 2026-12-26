@@ -181,7 +181,7 @@ export const Header: React.FC<HeaderProps> = ({
               : 'text-white hover:text-amber-200 [filter:drop-shadow(0_1px_3px_rgba(0,0,0,0.85))]'
           }`}
         >
-          <span className="font-serif font-semibold oldstyle-nums text-[12.6px] sm:text-[14.7px] whitespace-nowrap leading-none">
+          <span className="sanctum-masthead-text oldstyle-nums text-[13px] sm:text-[15px] whitespace-nowrap leading-none">
             <span className="sm:hidden">{formattedCompactDate}</span>
             <span className="hidden sm:inline">{formattedDate}</span>
           </span>
@@ -250,20 +250,20 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
 
               <div className="flex flex-col items-center max-w-2xl">
-                <span className="text-[12.6px] sm:text-[14.7px] font-serif text-white font-semibold tracking-[-0.02em] [word-spacing:-0.04em] drop-shadow-md">
+                <span className="sanctum-masthead-text text-[13px] sm:text-[15px] text-white drop-shadow-md">
                   {mottoText}
                 </span>
-                <span className="text-[12.6px] sm:text-[14.7px] font-serif font-semibold oldstyle-nums text-[#D4AF37] tracking-normal drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)] mt-0.5">
+                <span className="sanctum-masthead-text oldstyle-nums text-[13px] sm:text-[15px] text-[#D4AF37] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)] mt-0.5">
                   {mottoCitation}
                 </span>
               </div>
 
               <div className="inline-flex flex-col items-center px-4 py-2 rounded-xl bg-black/20 backdrop-blur-[2px] border border-amber-400/25 space-y-0.5">
-                <span className="font-semibold text-white tracking-normal text-[12.6px] sm:text-[14.7px] drop-shadow-sm font-serif">
+                <span className="sanctum-masthead-text text-white text-[13px] sm:text-[15px] drop-shadow-sm">
                   {mainTitlePart}
                 </span>
                 {memorialPart && (
-                  <span className="text-[12.6px] sm:text-[14.7px] text-white font-semibold not-italic font-serif drop-shadow-sm">
+                  <span className="sanctum-masthead-text text-[13px] sm:text-[15px] text-white drop-shadow-sm">
                     {memorialPart}
                   </span>
                 )}
@@ -288,10 +288,10 @@ export const Header: React.FC<HeaderProps> = ({
                     draggable={false}
                   />
                 </h1>
-                <p className="text-[12.6px] sm:text-[14.7px] font-serif text-amber-100/95 tracking-[-0.02em] [word-spacing:-0.04em]">
-                  {mottoText} <span className="text-[#D4AF37] font-semibold tracking-normal [word-spacing:normal] oldstyle-nums">• {mottoCitation}</span>
+                <p className="sanctum-masthead-text text-[13px] sm:text-[15px] text-amber-100/95">
+                  {mottoText} <span className="sanctum-masthead-text oldstyle-nums text-[#D4AF37]">• {mottoCitation}</span>
                 </p>
-                <p className="text-[12.6px] sm:text-[14.7px] font-serif text-white font-semibold not-italic mt-0.5">
+                <p className="sanctum-masthead-text text-[13px] sm:text-[15px] text-white mt-0.5">
                   {liturgicalTitle}
                 </p>
               </div>
@@ -312,7 +312,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Mobile Top Row (< md): Liturgical Day on Left, Calendar Date on Right */}
             <div className="w-full flex items-center justify-between gap-3 md:hidden">
               <div className="flex flex-col items-start text-left min-w-0">
-                <span className={`font-serif font-semibold text-[12.6px] sm:text-[14.7px] leading-tight ${
+                <span className={`sanctum-masthead-text text-[13px] sm:text-[15px] leading-tight ${
                   isLightEditorialMasthead
                     ? 'text-[#7A5D47]'
                     : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
@@ -320,7 +320,7 @@ export const Header: React.FC<HeaderProps> = ({
                   {mainTitlePart}
                 </span>
                 {memorialPart && (
-                  <span className={`font-serif font-semibold not-italic text-[12.6px] sm:text-[14.7px] leading-tight ${
+                  <span className={`sanctum-masthead-text text-[13px] sm:text-[15px] leading-tight ${
                     isLightEditorialMasthead
                       ? 'text-[#7A5D47]'
                       : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
@@ -336,7 +336,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             {/* Left Zone (Desktop): Daily Liturgical Title (Level with the Bible Verse Row) */}
             <div className="hidden md:flex flex-col items-start gap-0.5 text-left md:row-start-1 md:col-start-1 md:justify-self-start md:self-end min-w-0">
-              <span className={`font-serif font-semibold text-[12.6px] sm:text-[14.7px] leading-tight ${
+              <span className={`sanctum-masthead-text text-[13px] sm:text-[15px] leading-tight ${
                 isLightEditorialMasthead
                   ? 'text-[#7A5D47]'
                   : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
@@ -344,7 +344,7 @@ export const Header: React.FC<HeaderProps> = ({
                 {mainTitlePart}
               </span>
               {memorialPart && (
-                <span className={`font-serif font-semibold not-italic text-[12.6px] sm:text-[14.7px] leading-tight ${
+                <span className={`sanctum-masthead-text text-[13px] sm:text-[15px] leading-tight ${
                   isLightEditorialMasthead
                     ? 'text-[#7A5D47]'
                     : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
@@ -464,21 +464,21 @@ export const Header: React.FC<HeaderProps> = ({
               <div className={`flex items-baseline justify-center flex-wrap gap-x-2 leading-tight ${
                 isEditorialMasthead ? 'mt-1' : 'mt-1.5'
               }`}>
-                <span className={`font-serif not-italic tracking-[-0.02em] [word-spacing:-0.04em] leading-tight ${
+                <span className={`sanctum-masthead-text leading-tight ${
                   isLightEditorialMasthead
-                    ? 'text-[12.6px] sm:text-[14.7px] text-[#7A5D47] font-medium'
+                    ? 'text-[13px] sm:text-[15px] text-[#7A5D47]'
                     : isEditorialMasthead
-                      ? 'text-[12.6px] sm:text-[14.7px] text-white font-medium drop-shadow-md'
-                      : 'text-[14.7px] sm:text-[18.9px] md:text-[21px] text-white font-semibold drop-shadow-md'
+                      ? 'text-[13px] sm:text-[15px] text-white drop-shadow-md'
+                      : 'text-[15px] sm:text-[19px] md:text-[21px] text-white drop-shadow-md'
                 }`}>
                   {mottoText}
                 </span>
-                <span className={`font-serif not-italic font-semibold oldstyle-nums tracking-normal leading-tight ${
+                <span className={`sanctum-masthead-text oldstyle-nums leading-tight ${
                   isLightEditorialMasthead
-                    ? 'text-[12.6px] sm:text-[14.7px] text-[#8A6522]'
+                    ? 'text-[13px] sm:text-[15px] text-[#8A6522]'
                     : isEditorialMasthead
-                      ? 'text-[12.6px] sm:text-[14.7px] text-[#D4AF37] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]'
-                      : 'text-[12.6px] sm:text-[16.8px] md:text-[17.85px] text-[#D4AF37] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]'
+                      ? 'text-[13px] sm:text-[15px] text-[#D4AF37] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]'
+                      : 'text-[13px] sm:text-[17px] md:text-[18px] text-[#D4AF37] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]'
                 }`}>
                   {mottoCitation}
                 </span>

@@ -69,6 +69,20 @@
   line-height: 1.7;
 }
 
+/* Unified masthead typography: identical font, weight, tracking, word-spacing, kerning, and subpixel shaping */
+.sanctum-masthead-text {
+  font-family: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: 0;
+  word-spacing: 0;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 /* Custom drop-cap for sacred readings */
 .sacred-drop-cap::first-letter {
   font-family: 'Cormorant Garamond', 'Cinzel', Georgia, serif;
