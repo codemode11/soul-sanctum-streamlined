@@ -861,16 +861,19 @@ export const MedjugorjeMessagesWidget: React.FC<MedjugorjeMessagesWidgetProps> =
                   messageText: live.messageText,
                 };
               } else {
-                const isAnnual = live.type === 'annual';
+                const dayStr = String(live.date || '').split('-')[2];
+                const isMonthly =
+                  live.type === 'monthly' ||
+                  (dayStr === '25' && /^dear children/i.test(String(live.messageText || '').trim()));
                 combined.push({
                   id: live.id || `medj-live-${live.date}`,
                   date: live.date,
                   displayDate: formatWidgetMedjugorjeDate(live.date),
-                  seerName: isAnnual ? 'Medjugorje Visionary' : 'Marija Pavlović-Lunetti',
-                  seerType: isAnnual ? 'annual' : 'monthly-world',
-                  title: isAnnual ? 'Annual Apparition Message' : 'Monthly Message to the World',
+                  seerName: isMonthly ? 'Marija Pavlović-Lunetti' : 'Medjugorje Visionary',
+                  seerType: isMonthly ? 'monthly-world' : 'annual',
+                  title: isMonthly ? 'Monthly Message to the Parish and the World' : 'Annual Apparition Message',
                   messageText: live.messageText,
-                  themes: ['Prayer', 'Peace'],
+                  themes: isMonthly ? ['Prayer', 'Peace'] : ['Prayer', 'Peace'],
                 });
               }
             }
@@ -886,9 +889,31 @@ export const MedjugorjeMessagesWidget: React.FC<MedjugorjeMessagesWidgetProps> =
       }
     };
 
+    let lastSyncAt = Date.now();
     loadArchiveAndLive();
+
+    const refreshOnReturn = () => {
+      if (document.visibilityState === 'visible' && Date.now() - lastSyncAt > 15 * 60 * 1000) {
+        lastSyncAt = Date.now();
+        loadArchiveAndLive();
+      }
+    };
+
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        lastSyncAt = Date.now();
+        loadArchiveAndLive();
+      }
+    }, 30 * 60 * 1000);
+
+    window.addEventListener('focus', refreshOnReturn);
+    document.addEventListener('visibilitychange', refreshOnReturn);
+
     return () => {
       active = false;
+      window.clearInterval(intervalId);
+      window.removeEventListener('focus', refreshOnReturn);
+      document.removeEventListener('visibilitychange', refreshOnReturn);
     };
   }, []);
 

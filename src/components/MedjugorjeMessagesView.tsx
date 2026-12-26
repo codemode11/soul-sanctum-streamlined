@@ -548,7 +548,7 @@ export const MedjugorjeMessagesView: React.FC = () => {
   const [playingMessageId, setPlayingMessageId] = useState<string | null>(null);
   const [showFiveStones, setShowFiveStones] = useState(false);
   const [showVaticanNote, setShowVaticanNote] = useState(false);
-  const lastSyncDateRef = useRef<string>('');
+  const lastSyncAtRef = useRef<number>(0);
   const archiveTopRef = useRef<HTMLDivElement | null>(null);
 
   // Lazily load the complete 1981-2026 historical archive chunk
@@ -578,7 +578,7 @@ export const MedjugorjeMessagesView: React.FC = () => {
       const data = await response.json();
       if (Array.isArray(data?.messages) && data.messages.length > 0) {
         setLiveItems(data.messages);
-        lastSyncDateRef.current = new Date().toISOString().slice(0, 10);
+        lastSyncAtRef.current = Date.now();
       }
     } catch {
       // Keep local archive silently on network failure
@@ -590,16 +590,25 @@ export const MedjugorjeMessagesView: React.FC = () => {
   useEffect(() => {
     syncLatestMessages();
 
+    const AUTO_REFRESH_MS = 30 * 60 * 1000;
+    const FOCUS_STALE_MS = 15 * 60 * 1000;
+
     const handleVisibilityOrFocus = () => {
-      const todayKey = new Date().toISOString().slice(0, 10);
-      if (document.visibilityState === 'visible' && lastSyncDateRef.current !== todayKey) {
+      if (document.visibilityState === 'visible' && Date.now() - lastSyncAtRef.current > FOCUS_STALE_MS) {
         syncLatestMessages();
       }
     };
 
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        syncLatestMessages();
+      }
+    }, AUTO_REFRESH_MS);
+
     window.addEventListener('focus', handleVisibilityOrFocus);
     document.addEventListener('visibilitychange', handleVisibilityOrFocus);
     return () => {
+      window.clearInterval(intervalId);
       window.removeEventListener('focus', handleVisibilityOrFocus);
       document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
       SacredReader.stop();

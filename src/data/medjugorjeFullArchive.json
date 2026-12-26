@@ -1,5 +1,43 @@
 [
   {
+    "id": "medj-2026-12-25-monthly-world",
+    "date": "2026-12-25",
+    "displayDate": "December 25, 2026",
+    "seerName": "Marija Pavlović-Lunetti",
+    "seerTitle": "Monthly Message to the Parish and the World",
+    "seerType": "monthly-world",
+    "title": "Receive Jesus Your King and Be Carriers of Peace",
+    "messageText": "Dear children! Today I am carrying to you my Son Jesus, your King, to bless you and to give you His peace. Receive Him, little children, and be carriers of peace in this peaceless world so that love and hope may begin to reign among people, because life is short and eternal life awaits you. That is why, pray and offer your prayers and sacrifices for peace. Thank you for having responded to my call.",
+    "themes": [
+      "Christmas",
+      "Peace",
+      "Hope",
+      "Love",
+      "Prayer"
+    ],
+    "originalCroatianExcerpt": "Draga djeco! Danas vam nosim svoga Sina Isusa, vašega Kralja, da vas blagoslovi i da vam dade svoj mir. Primite ga, dječice...",
+    "ecclesiasticalApproval": true
+  },
+  {
+    "id": "medj-2026-11-25-monthly-world",
+    "date": "2026-11-25",
+    "displayDate": "November 25, 2026",
+    "seerName": "Marija Pavlović-Lunetti",
+    "seerTitle": "Monthly Message to the Parish and the World",
+    "seerType": "monthly-world",
+    "title": "Unite in Prayer for Peace and Open Your Hearts to the Holy Spirit",
+    "messageText": "Dear children! In this time of grace, I am calling you to unite with me in prayer for peace. Do not lose hope, little children, and be love for all those who have lost the meaning of living. Open your hearts to the working of the Holy Spirit to prepare and guide you in the expectation of the birth of Jesus. And may your response, little children, be joy and prayer for all who have not come to know the God of love. Thank you for having responded to my call.",
+    "themes": [
+      "Peace",
+      "Hope",
+      "Love",
+      "Holy Spirit",
+      "Joy"
+    ],
+    "originalCroatianExcerpt": "Draga djeco! U ovom milosnom vremenu pozivam vas da se sjedinite sa mnom u molitvi za mir. Ne gubite nadu, dječice, i budi...",
+    "ecclesiasticalApproval": true
+  },
+  {
     "id": "medj-2026-10-25-monthly-world",
     "date": "2026-10-25",
     "displayDate": "October 25, 2026",

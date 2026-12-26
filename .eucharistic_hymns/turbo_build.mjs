@@ -65,7 +65,7 @@ async function synthChunk(text, outPath) {
 
 async function synthTTS(text, outPath) {
   const spokenText = text
-    .replace(/\bBlessed(?=\s+(?:Sacrament|Virgin|Mother|Trinity|Host|Altar|Eucharist|Carlo|Fulton|Mary|Body|Blood|Raymond|Anne|Alexandrina|Maria))/gi, 'blessid')
+    .replace(/\bBlessed(?=\s+(?:Sacrament|Virgin|Mother|Trinity|Host|Altar|Eucharist|Carlo|Fulton|Mary|Body|Blood|Raymond|Anne|Alexandrina|Maria|Imelda))/gi, 'blessid')
     .replace(/\bBruges\b/g, 'Brouge')
     .replace(/\bLiège\b/g, 'Lee-ezh')
     .replace(/\bPanteléon\b/g, 'Pahn-tay-lay-ohn')
@@ -138,12 +138,22 @@ async function synthTTS(text, outPath) {
     .replace(/\bDe excessu fratris Satyri\b/g, 'Day ex-cess-u frah-tris Sah-tee-ree')
     .replace(/\bReginaldo\b/g, 'Reh-jee-nahl-doh')
     .replace(/\bSorbonne\b/g, 'Sor-bon')
-    .replace(/\bMontefiascone\b/g, 'Mohn-tay-fee-ahs-koh-nay')
-    .replace(/\bLucia Filippini\b/g, 'Loo-chee-ah Fee-lee-pee-nee')
-    .replace(/\bFilippini\b/g, 'Fee-lee-pee-nee')
-    .replace(/\bImelda Lambertini\b/g, 'Ee-mel-dah Lahm-ber-tee-nee')
-    .replace(/\bGerard Majella\b/g, 'Jeh-rard Mah-jel-lah')
-    .replace(/\bMontefalco\b/g, 'Mohn-tay-fahl-koh');
+    .replace(/\bMontefiascone\b/g, 'Mon-tay-fyah-skoh-nay')
+    .replace(/\bLucia Filippini\b/g, 'Loo-chee-ah Filippini')
+    .replace(/\bImelda Lambertini\b/g, 'Imelda Lamberteenee')
+    .replace(/\bCabeço\b/g, 'Cabesso')
+    .replace(/\bLeiria\b/g, 'Lay-ree-ah')
+    .replace(/\bSoubirous\b/g, 'Soo-bee-roo')
+    .replace(/\bPilar\b/g, 'Pee-lar')
+    .replace(/\bApaolaza\b/g, 'Ah-pah-oh-lah-sah')
+    .replace(/\bRue du Bac\b/g, 'Roo doo Bahk')
+    .replace(/\bLabouré(?![A-Za-zÀ-ÿ])/g, 'Lah-boo-ray')
+    .replace(/\bde Quélen\b/g, 'duh Kay-lahn')
+    .replace(/\bLegontian\b/g, 'Lay-gon-tee-ahn')
+    .replace(/\bOdoardo Linoli\b/g, 'Odowardo Leenolee')
+    .replace(/\bRuggero Bertelli\b/g, 'Roo-jeh-roh Behr-tel-lee')
+    .replace(/Bois-d['’]Haine/g, 'Bwaah den')
+    .replace(/\bAcutis\b/g, 'Ah-koo-tis');
   const rawSentences = spokenText.match(/[^.!?]+[.!?]+/g)?.map(s => s.trim()).filter(Boolean) || [spokenText];
   const chunks = [];
   for (const s of rawSentences) {

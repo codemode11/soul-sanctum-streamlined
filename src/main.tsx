@@ -3,6 +3,7 @@ import {registerSW} from 'virtual:pwa-register';
 import App from './App.tsx';
 import './index.css';
 import {installGlobalCurvedQuotes} from './utils/smartQuotes';
+import {installAutoHideScrollbar} from './utils/autoHideScrollbar';
 
 if (typeof window !== 'undefined') {
   (window as any).gm_authFailure = () => {
@@ -71,5 +72,6 @@ if (typeof window !== 'undefined') {
 
 const rootEl = document.getElementById('root')!;
 installGlobalCurvedQuotes(rootEl);
+installAutoHideScrollbar();
 createRoot(rootEl).render(<App />);
 

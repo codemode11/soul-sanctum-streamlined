@@ -85,6 +85,42 @@ export const VATICAN_NIHIL_OBSTAT_NOTE = {
 
 export const MEDJUGORJE_MESSAGES: MedjugorjeMessage[] = [
   {
+    id: 'medj-2026-12-25',
+    date: '2026-12-25',
+    displayDate: 'December 25, 2026',
+    seerName: 'Marija Pavlović-Lunetti',
+    seerTitle: 'Monthly Message to the Parish and the World',
+    seerType: 'monthly-world',
+    title: 'Receive Jesus Your King and Be Carriers of Peace',
+    messageText: 'Dear children! Today I am carrying to you my Son Jesus, your King, to bless you and to give you His peace. Receive Him, little children, and be carriers of peace in this peaceless world so that love and hope may begin to reign among people, because life is short and eternal life awaits you. That is why, pray and offer your prayers and sacrifices for peace. Thank you for having responded to my call.',
+    originalCroatianExcerpt: 'Draga djeco! Danas vam nosim svoga Sina Isusa, vašega Kralja, da vas blagoslovi i da vam dade svoj mir...',
+    themes: ['Christmas', 'Peace', 'Hope', 'Love', 'Prayer with the Heart'],
+    spiritualReflection: 'On Christmas Day, Our Lady presents the Newborn King to every home, inviting believers to receive Christ’s peace and offer prayers and sacrifices so love and hope may reign in a restless world.',
+    scriptureAnchor: {
+      citation: 'Luke 2:14',
+      text: '“Glory to God in the highest and on earth peace to those on whom his favor rests.”'
+    },
+    ecclesiasticalApproval: true
+  },
+  {
+    id: 'medj-2026-11-25',
+    date: '2026-11-25',
+    displayDate: 'November 25, 2026',
+    seerName: 'Marija Pavlović-Lunetti',
+    seerTitle: 'Monthly Message to the Parish and the World',
+    seerType: 'monthly-world',
+    title: 'Unite in Prayer for Peace and Open Your Hearts to the Holy Spirit',
+    messageText: 'Dear children! In this time of grace, I am calling you to unite with me in prayer for peace. Do not lose hope, little children, and be love for all those who have lost the meaning of living. Open your hearts to the working of the Holy Spirit to prepare and guide you in the expectation of the birth of Jesus. And may your response, little children, be joy and prayer for all who have not come to know the God of love. Thank you for having responded to my call.',
+    originalCroatianExcerpt: 'Draga djeco! U ovom milosnom vremenu pozivam vas da se sjedinite sa mnom u molitvi za mir...',
+    themes: ['Peace', 'Hope', 'Love', 'Holy Spirit', 'Joy', 'Non-Believers'],
+    spiritualReflection: 'Entering the season of Advent, Our Lady calls the faithful to steadfast hope and joyful witness—opening their hearts to the Holy Spirit while becoming signs of God’s love for those who have lost meaning.',
+    scriptureAnchor: {
+      citation: 'Romans 15:13',
+      text: '“May the God of hope fill you with all joy and peace in believing, so that you may abound in hope by the power of the Holy Spirit.”'
+    },
+    ecclesiasticalApproval: true
+  },
+  {
     id: 'medj-2026-10-25',
     date: '2026-10-25',
     displayDate: 'October 25, 2026',

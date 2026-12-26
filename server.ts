@@ -5232,8 +5232,422 @@ app.get('/milan-satyrus-reel', (_req, res) => {
   res.redirect(302, '/milan-st-satyrus-shipwreck-eucharistic-miracle-reel');
 });
 
+registerStandaloneReelRoutes({
+  slug: 'st-thomas-aquinas-paris-1270-eucharistic-miracle-reel',
+  mp4Name: 'st-thomas-aquinas-paris-1270-eucharistic-miracle-reel.mp4',
+  posterName: 'st-thomas-aquinas-paris-1270-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-St-Thomas-Aquinas-Paris-1270-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-St-Thomas-Aquinas-Paris-1270-Cover.jpg',
+  pageTitle: 'Paris & Naples (1270 AD) — St. Thomas Aquinas: "Bene scripsisti de Me, Thoma" | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Paris & Naples — St. Thomas Aquinas (1270 AD)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong><em>Pange Lingua</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting the miraculous affirmation received by Saint Thomas Aquinas at the foot of the crucifix after settling the Sorbonne debate on the Real Presence in the Eucharistic accidents, witnessed by his secretary Father Reginaldo and fellow Dominican brethren.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 49s • 6.9 MB)',
+  ver: 1,
+  caption: `Paris & Naples (1270 AD) — St. Thomas Aquinas: “Bene scripsisti de Me, Thoma”
+
+During his second teaching term in Paris around 1270, St. Thomas Aquinas was asked to settle a fierce theological debate at the Sorbonne concerning the Real Presence in the Eucharistic accidents. Placing his finished treatise at the foot of the crucifix, he begged Christ to correct any error.
+
+Suddenly, our Lord appeared above the altar, pointed to the pages, and said: “You wrote well about the sacrament of My Body, according to truth.” Witnessed by Father Reginaldo and fellow Dominican brethren, this miracle illuminates why Aquinas’s Eucharistic writings shaped the Council of Trent and papal encyclicals ever since. Canonized by Pope John XXII (1323); proclaimed Doctor of the Church by Pope Pius V (1567).
+
+Closing Prayer:
+Lord Jesus Christ, eternal wisdom present in the Most Holy Eucharist, who spoke to Saint Thomas Aquinas from the altar, enlighten our minds with truth and soften our hearts with humility. Grant that every study, labor, and sorrow we offer may lead us closer to Your Sacred Body, until we behold Your glory face to face, now and forever. Amen.
+
+Music: Gregorian Chant — Pange Lingua
+
+#EucharisticMiraclesOfTheWorld #StThomasAquinas #AngelicDoctor #Paris #Naples #PangeLingua #RealPresence #BeneScripsisti #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/aquinas-reel', (_req, res) => {
+  res.redirect(302, '/st-thomas-aquinas-paris-1270-eucharistic-miracle-reel');
+});
+
+app.get('/thomas-aquinas-reel', (_req, res) => {
+  res.redirect(302, '/st-thomas-aquinas-paris-1270-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'montefiascone-st-lucia-filippini-eucharistic-miracle-reel',
+  mp4Name: 'montefiascone-st-lucia-filippini-eucharistic-miracle-reel.mp4',
+  posterName: 'montefiascone-st-lucia-filippini-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Montefiascone-St-Lucia-Filippini-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Montefiascone-St-Lucia-Filippini-Cover.jpg',
+  pageTitle: 'Montefiascone, Italy (1700 AD) — St. Lucia Filippini: The Flying Radiant Host | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Montefiascone, Italy — St. Lucia Filippini (1700 AD)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>William Byrd’s <em>Ave Verum Corpus</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting the 1700 miraculous Communion of Saint Lucia Filippini inside the church of the Franciscan Fathers, when a luminous Host particle detached from the priest’s hands during the fraction rite and glided through golden light directly onto her tongue.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 45s • 6.3 MB)',
+  ver: 2,
+  caption: `Montefiascone, Italy (1700 AD) — St. Lucia Filippini: The Flying Radiant Host
+
+In 1700, in Montefiascone, Italy, St. Lucia Filippini knelt at Holy Mass inside the church of the Franciscan Fathers with deep longing to receive Jesus in the Eucharist. As the priest broke the large Host at the altar, a radiant particle detached from his hands, crossed the shadowed air in golden light, and came to rest gently upon her tongue.
+
+Standing among saints granted miraculous Communions—including Blessed Imelda Lambertini, St. Gerard Majella, and St. Clare of Montefalco—St. Lucia Filippini’s grace was carefully examined in ecclesiastical canonization inquiries and remains honored at her shrine in Montefiascone.
+
+Closing Prayer:
+Lord Jesus Christ, Bread of angels who satisfied the yearning heart of Saint Lucia Filippini with miraculous light, awaken in our souls a deep hunger for Your altar. Never let routine dull our awe before the Sacred Host; cleanse our hearts, strengthen our love, and dwell within us always, now and forever. Amen.
+
+Music: William Byrd — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #Montefiascone #StLuciaFilippini #MiraculousCommunion #AveVerumCorpus #RealPresence #Italy #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/filippini-reel', (_req, res) => {
+  res.redirect(302, '/montefiascone-st-lucia-filippini-eucharistic-miracle-reel');
+});
+
+app.get('/montefiascone-reel', (_req, res) => {
+  res.redirect(302, '/montefiascone-st-lucia-filippini-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'fatima-angel-of-peace-1916-eucharistic-miracle-reel',
+  mp4Name: 'fatima-angel-of-peace-1916-eucharistic-miracle-reel.mp4',
+  posterName: 'fatima-angel-of-peace-1916-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Fatima-Angel-of-Peace-1916-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Fatima-Angel-of-Peace-1916-Cover.jpg',
+  pageTitle: 'Fátima, Portugal (1916 AD) — The Angel of Peace & Suspended Bleeding Host | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Fátima, Portugal — Angel of Peace (1916 AD)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gabriel Fauré’s <em>Cantique de Jean Racine</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting the third apparition of the Angel of Peace at Loca do Cabeço, when a golden chalice and bleeding Sacred Host hung suspended in mid-air before Lúcia, Francisco, and Jacinta, preparing their hearts for 1917.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 56s • 7.6 MB)',
+  ver: 1,
+  caption: `Fátima, Portugal (1916 AD) — The Angel of Peace & the Suspended Bleeding Host
+
+In the autumn of 1916, at the rocky hollow of Loca do Cabeço in Fátima, Portugal, the Angel of Peace appeared a third time to Lúcia dos Santos and her cousins Francisco and Jacinta Marto. Holding a glowing golden chalice beneath a Sacred Host suspended in mid-air, drops of Precious Blood fell softly into the cup while both remained miraculously suspended before the children’s eyes.
+
+Prostrated upon the stone, the angel taught the prayer of reparation and gave the Host to Lúcia and the chalice to Francisco and Jacinta. Approved as worthy of belief by the Bishop of Leiria in 1930, this Eucharistic miracle laid the foundation for Our Lady’s apparitions in 1917.
+
+Closing Prayer:
+My God, I believe, I adore, I hope, and I love You. I ask pardon for those who do not believe, do not adore, do not hope, and do not love You. Most Holy Trinity, we offer You the most precious Body, Blood, Soul, and Divinity of Jesus Christ, present in all the tabernacles of the world, in reparation for the outrages by which He is offended, now and forever. Amen.
+
+Music: Gabriel Fauré — Cantique de Jean Racine
+
+#EucharisticMiraclesOfTheWorld #Fatima #AngelOfPeace #LocaDoCabeco #CantiqueDeJeanRacine #RealPresence #Portugal #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/fatima-eucharistic-reel', (_req, res) => {
+  res.redirect(302, '/fatima-angel-of-peace-1916-eucharistic-miracle-reel');
+});
+
+app.get('/angel-of-peace-reel', (_req, res) => {
+  res.redirect(302, '/fatima-angel-of-peace-1916-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'lourdes-procession-healings-1888-eucharistic-miracle-reel',
+  mp4Name: 'lourdes-procession-healings-1888-eucharistic-miracle-reel.mp4',
+  posterName: 'lourdes-procession-healings-1888-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Lourdes-Procession-Healings-1888-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Lourdes-Procession-Healings-1888-Cover.jpg',
+  pageTitle: 'Lourdes, France (1888 AD–Present) — Eucharistic Procession Healings | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Lourdes, France — Procession Healings (1888–Present)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Wolfgang Amadeus Mozart’s <em>Ave Verum Corpus</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling the daily Eucharistic Procession and Blessing of the Sick initiated at Lourdes by Father Henri Lasserre in 1888, where over 70 permanent, medically inexplicable recoveries have undergone rigorous scrutiny by independent physicians.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 49s • 7.2 MB)',
+  ver: 1,
+  caption: `Lourdes, France (1888 AD – Present) — Eucharistic Procession Healings
+
+Following the 1858 apparitions of the Immaculate Virgin to St. Bernadette Soubirous, Father Henri Lasserre initiated the daily Eucharistic Procession and Blessing of the Sick at Lourdes in 1888. During the quiet moment when the golden monstrance passes over rows of pilgrims, heaven has repeatedly answered faith with instantaneous, permanent physical healing.
+
+Examined by independent physicians through the Lourdes Bureau of Medical Observations and the International Medical Committee, over 70 medically inexplicable cures stand as enduring witnesses to the living presence of Christ in the Eucharist.
+
+Closing Prayer:
+Lord Jesus Christ, Divine Physician present in the Blessed Sacrament, who passes among the suffering at Lourdes with healing and peace, look tenderly upon all who carry illness, grief, or fear. Strengthen the weak, console the afflicted, deepen our trust in Your living presence, and heal our souls according to Your holy will, now and forever. Amen.
+
+Music: Wolfgang Amadeus Mozart — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #Lourdes #EucharisticProcession #AveVerumCorpus #StBernadette #RealPresence #France #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/lourdes-eucharistic-reel', (_req, res) => {
+  res.redirect(302, '/lourdes-procession-healings-1888-eucharistic-miracle-reel');
+});
+
+app.get('/lourdes-procession-reel', (_req, res) => {
+  res.redirect(302, '/lourdes-procession-healings-1888-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'calanda-zaragoza-1640-eucharistic-miracle-reel',
+  mp4Name: 'calanda-zaragoza-1640-eucharistic-miracle-reel.mp4',
+  posterName: 'calanda-zaragoza-1640-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Calanda-1640-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Calanda-1640-Cover.jpg',
+  pageTitle: 'Calanda & Zaragoza, Spain (1640 AD) — The Miracle of Calanda | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Calanda & Zaragoza, Spain (1640 AD)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>J. S. Bach’s <em>Air on the G String</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting the sworn miracle of Miguel Juan Pellicer, who went to Confession and received Holy Communion before praying at Our Lady of Pilar in Zaragoza, had his crushed right leg amputated and buried, and awoke in Calanda on March 29, 1640 with his leg completely restored whole.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 47s • 7.0 MB)',
+  ver: 1,
+  caption: `Calanda & Zaragoza, Spain (1640 AD) — The Miracle of Calanda (Miguel Juan Pellicer)
+
+After a grain cart crushed his right leg in 1637, twenty-year-old farmer Miguel Juan Pellicer went to Confession and received Holy Communion at the Shrine of Our Lady of Pilar in Zaragoza before his leg was amputated below the knee and buried in the hospital cemetery.
+
+Two and a half years later, on the night of March 29, 1640, in his parents’ home in Calanda, his weeping mother lifted an oil lamp and saw two bare feet beneath the blanket: the amputated leg had been miraculously restored whole. Following a rigorous canonical tribunal of sworn physicians and eyewitnesses, Archbishop Don Pedro Apaolaza de Salas solemnly decreed the miracle authentic on August 6, 1641.
+
+Closing Prayer:
+Lord Jesus Christ, risen Lord of all creation, Who restored the amputated leg of Miguel Juan Pellicer after he humbled himself in Confession and Holy Communion, heal our brokenness and strengthen our trust in Your mercy. Through the intercession of Our Lady of Pilar, deepen our love for the Eucharist and make us steadfast witnesses to Your living power, now and forever. Amen.
+
+Music: Johann Sebastian Bach — Air on the G String
+
+#EucharisticMiraclesOfTheWorld #Calanda #Zaragoza #OurLadyOfPilar #MiguelJuanPellicer #AirOnTheGString #RealPresence #Spain #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/calanda-reel', (_req, res) => {
+  res.redirect(302, '/calanda-zaragoza-1640-eucharistic-miracle-reel');
+});
+
+app.get('/miracle-of-calanda-reel', (_req, res) => {
+  res.redirect(302, '/calanda-zaragoza-1640-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'rue-du-bac-st-catherine-laboure-1830-eucharistic-miracle-reel',
+  mp4Name: 'rue-du-bac-st-catherine-laboure-1830-eucharistic-miracle-reel.mp4',
+  posterName: 'rue-du-bac-st-catherine-laboure-1830-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Rue-du-Bac-St-Catherine-Laboure-1830-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Rue-du-Bac-St-Catherine-Laboure-1830-Cover.jpg',
+  pageTitle: 'Rue du Bac, Paris (1830 AD) — St. Catherine Labouré & the Miraculous Medal | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Rue du Bac, Paris — St. Catherine Labouré (1830 AD)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Anton Bruckner’s <em>Locus Iste</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling young novice Catherine Labouré’s visions of Jesus Christ living above the golden tabernacle and Our Lady giving the Miraculous Medal on July 18 and November 27, 1830.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 52s • 6.9 MB)',
+  ver: 1,
+  caption: `Rue du Bac, Paris (1830 AD) — St. Catherine Labouré: Visions of Our Lord in the Tabernacle & the Miraculous Medal
+
+In 1830, young novice Catherine Labouré entered the Daughters of Charity on Rue du Bac in Paris. Inside the silent convent chapel, God granted her luminous visions of Jesus Christ truly present above the golden tabernacle during Holy Mass and Eucharistic Adoration—anchoring her heart before heaven entrusted a mission for the entire world.
+
+On July 18 and November 27, 1830, the Blessed Virgin appeared holding a golden globe, warm beams of grace streaming from her outstretched hands, asking that a medal be struck inscribed: “O Mary, conceived without sin, pray for us who have recourse to thee.” Verified by Archbishop de Quélen’s 1836 inquiry, St. Catherine kept her identity hidden in humility until death and was canonized by Pope Pius XII in 1947.
+
+Closing Prayer:
+Lord Jesus Christ, living King within the tabernacle, who poured out grace upon St. Catherine Labouré at Rue du Bac, grant us her quiet humility and steadfast adoration. Through the intercession of Our Lady of the Miraculous Medal, shield our families, convert sinners, and keep our hearts burning with love for the Holy Eucharist, now and forever. Amen.
+
+Music: Anton Bruckner — Locus Iste
+
+#EucharisticMiraclesOfTheWorld #RueDuBac #StCatherineLaboure #MiraculousMedal #LocusIste #RealPresence #Paris #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/rue-du-bac-reel', (_req, res) => {
+  res.redirect(302, '/rue-du-bac-st-catherine-laboure-1830-eucharistic-miracle-reel');
+});
+
+app.get('/catherine-laboure-reel', (_req, res) => {
+  res.redirect(302, '/rue-du-bac-st-catherine-laboure-1830-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'lanciano-750-eucharistic-miracle-reel',
+  mp4Name: 'lanciano-750-eucharistic-miracle-reel.mp4',
+  posterName: 'lanciano-750-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Lanciano-750-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Lanciano-750-Cover.jpg',
+  pageTitle: 'Lanciano, Italy (c. 750 AD) — The Miracle of Lanciano | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Lanciano, Italy — Living Flesh & Blood (c. 750 AD)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by the ancient chant <strong><em>Pange Lingua</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling the oldest recorded physical Eucharistic transformation, when a doubting Basilian monk watched the Host become living human heart tissue and the wine become type AB Blood.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 50s • 6.7 MB)',
+  ver: 1,
+  caption: `Lanciano, Italy (c. 750 AD) — The Miracle of Lanciano
+
+Around 750 AD at the Church of St. Legontian in Lanciano, Italy, a Basilian monk wrestling with sudden doubt saw the consecrated Host visibly transform into living human Flesh and the wine turn into Blood that clotted into five dark globules.
+
+Preserved unsealed for over twelve centuries in the Church of San Francesco, the relics were examined in 1970–1971 by Prof. Odoardo Linoli and Prof. Ruggero Bertelli—and later reviewed by WHO experts—confirming striated human myocardial heart tissue (left ventricle) and type AB human blood, the very same blood group found on the Shroud of Turin.
+
+Closing Prayer:
+Lord Jesus Christ, living Bread come down from heaven, Who answered a doubting priest at Lanciano with the unmistakable sign of Your living Flesh and Blood, strengthen our weak faith whenever we kneel before the altar. Grant us deep reverence at every Holy Mass, unite our hearts to Your Sacred Heart, and bring us at last to Your eternal banquet, now and forever. Amen.
+
+Music: Pange Lingua (Gregorian Chant)
+
+#EucharisticMiraclesOfTheWorld #Lanciano #PangeLingua #RealPresence #BloodTypeAB #ShroudOfTurin #Italy #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/lanciano-reel', (_req, res) => {
+  res.redirect(302, '/lanciano-750-eucharistic-miracle-reel');
+});
+
+app.get('/miracle-of-lanciano-reel', (_req, res) => {
+  res.redirect(302, '/lanciano-750-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'flue-steno-lateau-eucharistic-miracle-reel',
+  mp4Name: 'flue-steno-lateau-eucharistic-miracle-reel.mp4',
+  posterName: 'flue-steno-lateau-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Three-Witnesses-Flue-Steno-Lateau-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Three-Witnesses-Flue-Steno-Lateau-Cover.jpg',
+  pageTitle: 'St. Nicholas of Flüe, Bl. Nicolas Steno & Louise Lateau | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Flüe, Florence & Bois-d’Haine — Three Witnesses (1467–1871)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>César Franck’s <em>Panis Angelicus</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—uniting St. Nicholas of Flüe’s twenty-year Eucharistic fast, Bl. Nicolas Steno’s conversion before the Corpus Christi monstrance in Livorno, and Louise Lateau’s twelve years nourished by weekly Communion.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 51s • 6.8 MB)',
+  ver: 1,
+  caption: `Flüe, Florence & Bois-d’Haine (1467–1871) — St. Nicholas of Flüe, Bl. Nicolas Steno & Louise Lateau
+
+Three extraordinary witnesses across four centuries point to the living power of the Eucharist: St. Nicholas of Flüe (Brother Klaus), who lived twenty years in Switzerland’s Ranft gorge sustained solely by Holy Communion; Bl. Nicolas Steno (Niels Stensen), the pioneering Danish anatomist converted in 1666 when he beheld the Corpus Christi procession in Livorno; and Louise Lateau in Bois-d’Haine, Belgium, who lived twelve years without sleep, food, or drink nourished only by weekly Communion.
+
+Closing Prayer:
+Lord Jesus Christ, Bread of Angels and true nourishment of our souls, Who sustained St. Nicholas of Flüe, converted Bl. Nicolas Steno, and strengthened Louise Lateau through the power of Your altar, draw our restless hearts back to You. Teach us to hunger for Holy Communion above every earthly comfort, and keep us faithful to Your living Presence, now and forever. Amen.
+
+Music: César Franck — Panis Angelicus
+
+#EucharisticMiraclesOfTheWorld #NicholasOfFlue #BrotherKlaus #NicolasSteno #LouiseLateau #PanisAngelicus #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/flue-reel', (_req, res) => {
+  res.redirect(302, '/flue-steno-lateau-eucharistic-miracle-reel');
+});
+
+app.get('/steno-reel', (_req, res) => {
+  res.redirect(302, '/flue-steno-lateau-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'tepeyac-guadalupe-1531-eucharistic-miracle-reel',
+  mp4Name: 'tepeyac-guadalupe-1531-eucharistic-miracle-reel.mp4',
+  posterName: 'tepeyac-guadalupe-1531-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Tepeyac-Our-Lady-of-Guadalupe-1531-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Tepeyac-Our-Lady-of-Guadalupe-1531-Cover.jpg',
+  pageTitle: 'Tepeyac, Mexico (1531 AD) — Our Lady of Guadalupe: Living Tabernacle | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Tepeyac, Mexico — Living Tabernacle of the Eucharist (1531)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>William Byrd’s <em>Ave Verum Corpus</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting Our Lady of Guadalupe’s December 1531 apparition to St. Juan Diego, the blooming Castilian roses, and the miraculous tilma honored by St. Carlo Acutis as the living Tabernacle pointing the Americas to Jesus in the Eucharist.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 45s • 7.1 MB)',
+  ver: 1,
+  caption: `Tepeyac, Mexico City (1531 AD) — Our Lady of Guadalupe: Living Tabernacle of the Eucharistic Christ
+
+At dawn in December 1531, on the rocky hill of Tepeyac outside Mexico City, the Blessed Virgin Mary appeared to St. Juan Diego, asking for a sanctuary in her honor. When Bishop Juan de Zumárraga requested a sign, Mary sent Juan Diego to gather fresh Castilian roses blooming impossibly upon the frozen ground.
+
+As the roses cascaded from his coarse agave tilma, the radiant image of Our Lady of Guadalupe shone upon the cactus fibers—with no under-drawing or brushstrokes—and remains intact nearly five centuries later. Honored in St. Carlo Acutis’s exhibition as the Living Tabernacle of Christ, she draws millions straight toward Jesus truly present in the Most Blessed Sacrament.
+
+Closing Prayer:
+Lord Jesus Christ, Who chose the humble womb of Mary as Your first living tabernacle and imprinted her gentle image upon the tilma of St. Juan Diego, look tenderly upon all nations today. Through the intercession of Our Lady of Guadalupe, shelter our families, convert wandering hearts, and deepen our love for Your Real Presence in the Holy Eucharist, now and forever. Amen.
+
+Music: William Byrd — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #OurLadyOfGuadalupe #Tepeyac #StJuanDiego #LivingTabernacle #AveVerumCorpus #RealPresence #Mexico #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/tepeyac-reel', (_req, res) => {
+  res.redirect(302, '/tepeyac-guadalupe-1531-eucharistic-miracle-reel');
+});
+
+app.get('/guadalupe-mexico-reel', (_req, res) => {
+  res.redirect(302, '/tepeyac-guadalupe-1531-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'st-peter-damian-11th-century-eucharistic-miracle-reel',
+  mp4Name: 'st-peter-damian-11th-century-eucharistic-miracle-reel.mp4',
+  posterName: 'st-peter-damian-11th-century-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-St-Peter-Damian-11th-Century-Eucharistic-Miracle-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-St-Peter-Damian-11th-Century-Eucharistic-Miracle-Cover.jpg',
+  pageTitle: 'St. Peter Damian (11th Century Italy) — The Divided Host of Flesh & Bread | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'St. Peter Damian, Italy (11th Century)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Wolfgang Amadeus Mozart’s <em>Ave Verum Corpus</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling the 11th-century miracle recorded by St. Peter Damian, when a stolen consecrated Host recovered in a linen cloth visibly divided into half unleavened bread and half living crimson Flesh.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 40s • 5.9 MB)',
+  ver: 1,
+  caption: `St. Peter Damian, Italy (11th Century) — The Host Divided Into Flesh & Bread
+
+In 11th-century Italy, as recorded by Benedictine reformer and Doctor of the Church St. Peter Damian, a vigilant priest recovered a consecrated Host carried away inside a folded linen cloth. Opening the linen beneath candlelight upon a stone side altar, he beheld the Host visibly divided down its center—one half pure unleavened bread, the other half living human Flesh.
+
+Preserved in St. Peter Damian’s writings to strengthen faith in the Real Presence, this quiet medieval sign calls every generation back from careless habit to humble adoration.
+
+Closing Prayer:
+Lord Jesus Christ, hidden beneath the humble signs of bread and wine, Who answered sacrilege with mercy and revealed Your true Flesh to a watchful priest in the days of St. Peter Damian, guard our hearts from indifference and doubt. Grant us purity of soul, unwavering faith, and deep awe every time we receive You in Holy Communion, now and forever. Amen.
+
+Music: Wolfgang Amadeus Mozart — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #StPeterDamian #RealPresence #AveVerumCorpus #Italy #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/peter-damian-reel', (_req, res) => {
+  res.redirect(302, '/st-peter-damian-11th-century-eucharistic-miracle-reel');
+});
+
+app.get('/damian-reel', (_req, res) => {
+  res.redirect(302, '/st-peter-damian-11th-century-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'fatima-part-1-angel-reparation-1916-eucharistic-miracle-reel',
+  mp4Name: 'fatima-part-1-angel-reparation-1916-eucharistic-miracle-reel.mp4',
+  posterName: 'fatima-part-1-angel-reparation-1916-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Fatima-Part-I-Angel-of-Peace-1916-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Fatima-Part-I-Angel-of-Peace-1916-Cover.jpg',
+  pageTitle: 'Fátima, Portugal (Part I, 1916 AD) — The Angel of Peace Teaches Reparation | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Fátima (Part I, 1916) — The Angel Teaches Reparation',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Anton Bruckner’s <em>Locus Iste</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling the first appearance of the Angel of Peace at Loca do Cabeço in spring 1916, bowing prostrate to teach Lúcia, Francisco, and Jacinta the prayer of Eucharistic reparation.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 43s • 6.9 MB)',
+  ver: 1,
+  caption: `Fátima, Portugal (Part I, 1916 AD) — The Angel of Peace Teaches Eucharistic Reparation
+
+In the spring of 1916, inside the rocky hollow of Loca do Cabeço in Fátima, Portugal, the Angel of Peace appeared to Lúcia dos Santos and her cousins Francisco and Jacinta Marto. Bowing prostrate to the mossy earth, he taught them the prayer of Eucharistic reparation: “My God, I believe, I adore, I hope, and I love You. I ask pardon for those who do not believe, do not adore, do not hope, and do not love You.”
+
+Approved by the Bishop of Leiria in 1930, this quiet preparation readied their hearts for the autumn Eucharistic miracle (Part II) and Our Lady’s apparitions in 1917 (Part III).
+
+Closing Prayer:
+My God, I believe, I adore, I hope, and I love You. I ask pardon for those who do not believe, do not adore, do not hope, and do not love You. Grant us the humility of the shepherd children of Fátima, that our lives may offer continual reparation and love to Jesus truly present in the Blessed Sacrament, now and forever. Amen.
+
+Music: Anton Bruckner — Locus Iste
+
+#EucharisticMiraclesOfTheWorld #Fatima #AngelOfPeace #LocaDoCabeco #LocusIste #RealPresence #Portugal #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/fatima-part-1-reel', (_req, res) => {
+  res.redirect(302, '/fatima-part-1-angel-reparation-1916-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'fatima-part-3-miracle-of-the-sun-1917-eucharistic-miracle-reel',
+  mp4Name: 'fatima-part-3-miracle-of-the-sun-1917-eucharistic-miracle-reel.mp4',
+  posterName: 'fatima-part-3-miracle-of-the-sun-1917-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Fatima-Part-III-Miracle-of-the-Sun-1917-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Fatima-Part-III-Miracle-of-the-Sun-1917-Cover.jpg',
+  pageTitle: 'Fátima, Portugal (Part III, 1917 AD) — Our Lady & the Miracle of the Sun | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Fátima (Part III, 1917) — Our Lady & the Miracle of the Sun',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>J. S. Bach’s <em>Air on the G String</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting Our Lady of the Rosary’s six apparitions at Cova da Iria culminating in October 13, 1917, when over 70,000 witnesses beheld the Miracle of the Sun and drenched clothes dried instantaneously.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 47s • 6.7 MB)',
+  ver: 1,
+  caption: `Fátima, Portugal (Part III, October 13, 1917) — Our Lady of the Rosary & the Miracle of the Sun
+
+Building upon the Eucharistic preparation of the Angel of Peace, Our Lady of the Rosary appeared six times at Cova da Iria in 1917 to Lúcia, Francisco, and Jacinta, calling the world to daily prayer, conversion, and Communions of reparation.
+
+On October 13, 1917, over 70,000 pilgrims, journalists, and skeptics gathered in torrential rain watched the clouds part as the sun spun in dazzling prismatic colors before mud-soaked ground and drenched garments dried in an instant. On October 13, 1930, Bishop José Alves Correia da Silva of Leiria formally declared the apparitions worthy of belief.
+
+Closing Prayer:
+Lord Jesus Christ, true Sun of Justice shining upon a darkened world, Who confirmed the call of Our Lady of Fátima with the unforgettable wonder of the Miracle of the Sun, awaken our faith today. Through the Immaculate Heart of Mary, lead sinners to repentance, bring peace to suffering nations, and draw every soul to adore You in the Holy Eucharist, now and forever. Amen.
+
+Music: Johann Sebastian Bach — Air on the G String
+
+#EucharisticMiraclesOfTheWorld #Fatima #MiracleOfTheSun #CovaDaIria #OurLadyOfFatima #AirOnTheGString #RealPresence #Portugal #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/miracle-of-the-sun-reel', (_req, res) => {
+  res.redirect(302, '/fatima-part-3-miracle-of-the-sun-1917-eucharistic-miracle-reel');
+});
+
+app.get('/fatima-part-3-reel', (_req, res) => {
+  res.redirect(302, '/fatima-part-3-miracle-of-the-sun-1917-eucharistic-miracle-reel');
+});
+
 app.get('/eucharistic-miracles-reels', (_req, res) => {
   const allItems = [
+    { slug: 'fatima-part-3-miracle-of-the-sun-1917-eucharistic-miracle-reel', title: 'Fátima, Portugal (Part III, 1917)', sub: 'Miracle of the Sun • Bach Air on the G String', poster: '/downloads/fatima-part-3-miracle-of-the-sun-1917-eucharistic-miracle-poster.jpg?v=1', mp4File: 'fatima-part-3-miracle-of-the-sun-1917-eucharistic-miracle-reel.mp4', meta: '1m 47s • 6.7 MB' },
+    { slug: 'fatima-part-1-angel-reparation-1916-eucharistic-miracle-reel', title: 'Fátima, Portugal (Part I, 1916)', sub: 'Angel Teaches Reparation • Bruckner Locus Iste', poster: '/downloads/fatima-part-1-angel-reparation-1916-eucharistic-miracle-poster.jpg?v=1', mp4File: 'fatima-part-1-angel-reparation-1916-eucharistic-miracle-reel.mp4', meta: '1m 43s • 6.9 MB' },
+    { slug: 'st-peter-damian-11th-century-eucharistic-miracle-reel', title: 'St. Peter Damian, Italy (11th Century)', sub: 'Divided Host of Flesh & Bread • Mozart Ave Verum Corpus', poster: '/downloads/st-peter-damian-11th-century-eucharistic-miracle-poster.jpg?v=1', mp4File: 'st-peter-damian-11th-century-eucharistic-miracle-reel.mp4', meta: '1m 40s • 5.9 MB' },
+    { slug: 'tepeyac-guadalupe-1531-eucharistic-miracle-reel', title: 'Tepeyac, Mexico City (1531 AD)', sub: 'Our Lady of Guadalupe • Byrd Ave Verum Corpus', poster: '/downloads/tepeyac-guadalupe-1531-eucharistic-miracle-poster.jpg?v=1', mp4File: 'tepeyac-guadalupe-1531-eucharistic-miracle-reel.mp4', meta: '1m 45s • 7.1 MB' },
+    { slug: 'flue-steno-lateau-eucharistic-miracle-reel', title: 'Flüe, Florence & Bois-d’Haine (1467–1871)', sub: 'St. Nicholas of Flüe, Bl. Steno & Louise Lateau • Franck Panis Angelicus', poster: '/downloads/flue-steno-lateau-eucharistic-miracle-poster.jpg?v=1', mp4File: 'flue-steno-lateau-eucharistic-miracle-reel.mp4', meta: '1m 51s • 6.8 MB' },
+    { slug: 'lanciano-750-eucharistic-miracle-reel', title: 'Lanciano, Italy (c. 750 AD)', sub: 'Living Flesh & Blood • Pange Lingua', poster: '/downloads/lanciano-750-eucharistic-miracle-poster.jpg?v=1', mp4File: 'lanciano-750-eucharistic-miracle-reel.mp4', meta: '1m 50s • 6.7 MB' },
+    { slug: 'rue-du-bac-st-catherine-laboure-1830-eucharistic-miracle-reel', title: 'Rue du Bac, Paris (1830 AD)', sub: 'St. Catherine Labouré • Bruckner Locus Iste', poster: '/downloads/rue-du-bac-st-catherine-laboure-1830-eucharistic-miracle-poster.jpg?v=1', mp4File: 'rue-du-bac-st-catherine-laboure-1830-eucharistic-miracle-reel.mp4', meta: '1m 52s • 6.9 MB' },
+    { slug: 'calanda-zaragoza-1640-eucharistic-miracle-reel', title: 'Calanda & Zaragoza, Spain (1640 AD)', sub: 'Miracle of Calanda • Bach Air on the G String', poster: '/downloads/calanda-zaragoza-1640-eucharistic-miracle-poster.jpg?v=1', mp4File: 'calanda-zaragoza-1640-eucharistic-miracle-reel.mp4', meta: '1m 47s • 7.0 MB' },
+    { slug: 'lourdes-procession-healings-1888-eucharistic-miracle-reel', title: 'Lourdes, France (1888–Present)', sub: 'Procession Healings • Mozart Ave Verum Corpus', poster: '/downloads/lourdes-procession-healings-1888-eucharistic-miracle-poster.jpg?v=1', mp4File: 'lourdes-procession-healings-1888-eucharistic-miracle-reel.mp4', meta: '1m 49s • 7.2 MB' },
+    { slug: 'fatima-angel-of-peace-1916-eucharistic-miracle-reel', title: 'Fátima, Portugal (1916 AD)', sub: 'Angel of Peace • Fauré Cantique de Jean Racine', poster: '/downloads/fatima-angel-of-peace-1916-eucharistic-miracle-poster.jpg?v=1', mp4File: 'fatima-angel-of-peace-1916-eucharistic-miracle-reel.mp4', meta: '1m 56s • 7.6 MB' },
+    { slug: 'montefiascone-st-lucia-filippini-eucharistic-miracle-reel', title: 'Montefiascone, Italy (1700 AD)', sub: 'St. Lucia Filippini • Byrd Ave Verum Corpus', poster: '/downloads/montefiascone-st-lucia-filippini-eucharistic-miracle-poster.jpg?v=2', mp4File: 'montefiascone-st-lucia-filippini-eucharistic-miracle-reel.mp4', meta: '1m 45s • 6.3 MB' },
+    { slug: 'st-thomas-aquinas-paris-1270-eucharistic-miracle-reel', title: 'Paris & Naples (1270 AD)', sub: 'St. Thomas Aquinas • Pange Lingua', poster: '/downloads/st-thomas-aquinas-paris-1270-eucharistic-miracle-poster.jpg?v=1', mp4File: 'st-thomas-aquinas-paris-1270-eucharistic-miracle-reel.mp4', meta: '1m 49s • 6.9 MB' },
     { slug: 'milan-st-satyrus-shipwreck-eucharistic-miracle-reel', title: 'Milan, Italy (375 AD)', sub: 'St. Satyrus Shipwreck • Bruckner Locus Iste', poster: '/downloads/milan-st-satyrus-shipwreck-eucharistic-miracle-poster.jpg?v=1', mp4File: 'milan-st-satyrus-shipwreck-eucharistic-miracle-reel.mp4', meta: '1m 47s • 7.3 MB' },
     { slug: 'paray-le-monial-sacred-heart-eucharistic-miracle-reel', title: 'Paray-le-Monial, France (1673 AD)', sub: 'St. Margaret Mary Alacoque • Franck Panis Angelicus', poster: '/downloads/paray-le-monial-sacred-heart-eucharistic-miracle-poster.jpg?v=1', mp4File: 'paray-le-monial-sacred-heart-eucharistic-miracle-reel.mp4', meta: '1m 48s • 7.2 MB' },
     { slug: 'chateauneuf-marthe-robin-eucharistic-miracle-reel', title: 'Châteauneuf-de-Galaure, France (1930 AD)', sub: 'Venerable Marthe Robin • Mozart Ave Verum Corpus', poster: '/downloads/chateauneuf-marthe-robin-eucharistic-miracle-poster.jpg?v=1', mp4File: 'chateauneuf-marthe-robin-eucharistic-miracle-reel.mp4', meta: '1m 47s • 6.4 MB' },
@@ -10430,6 +10844,7 @@ function cleanMedjugorjeContent(raw: string): { text: string; ecclesiasticalAppr
     .replace(/\s+/g, ' ')
     .replace(/([A-Za-z])['‘’]{2,}([A-Za-z])/g, '$1\u2019$2')
     .replace(/\.Thank you/g, '. Thank you')
+    .replace(/!\s+([a-z])/g, (_m, ch: string) => `! ${ch.toUpperCase()}`)
     .trim();
 
   let prev = '';
@@ -10443,6 +10858,8 @@ function cleanMedjugorjeContent(raw: string): { text: string; ecclesiasticalAppr
 
   return { text: cleaned, ecclesiasticalApproval: hasApproval };
 }
+
+let cachedMedjugorjeMessages: { source: string; updatedAt: number; messages: any[] } | null = null;
 
 app.get('/api/medjugorje-messages', async (_req, res) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -10500,12 +10917,23 @@ app.get('/api/medjugorje-messages', async (_req, res) => {
       })
       .filter(Boolean);
 
-    return res.status(200).json({
+    const payload = {
       source: 'medjugorje.hr',
       updatedAt: Date.now(),
       messages,
-    });
+    };
+    if (messages.length > 0) {
+      cachedMedjugorjeMessages = payload;
+    }
+
+    return res.status(200).json(payload);
   } catch (err: any) {
+    if (cachedMedjugorjeMessages && cachedMedjugorjeMessages.messages.length > 0) {
+      return res.status(200).json({
+        ...cachedMedjugorjeMessages,
+        stale: true,
+      });
+    }
     return res.status(502).json({
       error: err?.message || 'Unable to fetch Medjugorje messages',
       messages: [],
