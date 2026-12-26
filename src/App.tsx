@@ -503,7 +503,7 @@ export default function App() {
   const [activeCatholicArticleId, setActiveCatholicArticleId] = useState<string | null>(null);
   const [activeCatholicArticleConfig, setActiveCatholicArticleConfig] = useState<HeroRightArticleConfig | null>(null);
   const [featuredMastheadArticle] = useState<CatholicArticleItem>(
-    () => CURATED_CATHOLIC_ARTICLES.find(a => a.id === 'ci-pope-leo-christmas-search-lost-humanity') || CURATED_CATHOLIC_ARTICLES[0]
+    () => CURATED_CATHOLIC_ARTICLES.find(a => a.id === 'spc-our-true-home-feast-holy-family') || CURATED_CATHOLIC_ARTICLES[0]
   );
   const [heroViewMode, setHeroViewMode] = useState<HeroViewMode>(() => loadHeroViewMode());
   const handleChangeHeroViewMode = React.useCallback((mode: HeroViewMode) => {

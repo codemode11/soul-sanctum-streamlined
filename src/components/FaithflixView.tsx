@@ -14,6 +14,8 @@ import {
   Clock,
   Film,
   ExternalLink,
+  VolumeX,
+  Loader2,
 } from 'lucide-react';
 import {
   FAITHFLIX_POSTED_REELS,
@@ -48,8 +50,17 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
   const [downloadProgress, setDownloadProgress] = useState<number | null>(null);
-  const [videoError, setVideoError] = useState(false);
+  const [playbackMode, setPlaybackMode] = useState<'direct' | 'loading-blob' | 'blob' | 'error'>('direct');
+  const [playbackSrc, setPlaybackSrc] = useState<string | null>(null);
+  const [blobLoadPercent, setBlobLoadPercent] = useState<number | null>(null);
+  const [playbackErrorMsg, setPlaybackErrorMsg] = useState<string | null>(null);
+  const [isAutoplayMuted, setIsAutoplayMuted] = useState(false);
+  const [isVideoBuffering, setIsVideoBuffering] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const blobCacheRef = useRef<Map<string, string>>(new Map());
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const stallTimerRef = useRef<number | null>(null);
+  const autoplayAttemptedRef = useRef<string | null>(null);
 
   const [savedIds, setSavedIds] = useState<string[]>(() => {
     try {
@@ -102,10 +113,176 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
     setWatchedIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
   }, []);
 
+  const clearStallTimer = useCallback(() => {
+    if (stallTimerRef.current !== null) {
+      window.clearTimeout(stallTimerRef.current);
+      stallTimerRef.current = null;
+    }
+  }, []);
+
+  const loadReelViaBlob = useCallback(
+    async (reel: FaithflixReel) => {
+      clearStallTimer();
+      const cached = blobCacheRef.current.get(reel.id);
+      if (cached) {
+        setPlaybackSrc(cached);
+        setPlaybackMode('blob');
+        setBlobLoadPercent(null);
+        setPlaybackErrorMsg(null);
+        return;
+      }
+
+      abortControllerRef.current?.abort();
+      const controller = new AbortController();
+      abortControllerRef.current = controller;
+
+      setPlaybackMode('loading-blob');
+      setBlobLoadPercent(0);
+      setPlaybackErrorMsg(null);
+
+      try {
+        const chunkSize = 2 * 1024 * 1024;
+        const firstRes = await fetch(reel.mp4Url, {
+          credentials: 'include',
+          headers: { Range: `bytes=0-${chunkSize - 1}` },
+          signal: controller.signal,
+        });
+        if (!firstRes.ok) {
+          throw new Error(`Server returned HTTP ${firstRes.status}`);
+        }
+        const ct = (firstRes.headers.get('Content-Type') || '').toLowerCase();
+        if (ct.includes('text/html')) {
+          throw new Error('Video file is unavailable on this host.');
+        }
+
+        const chunks: ArrayBuffer[] = [await firstRes.arrayBuffer()];
+        const contentRange = firstRes.headers.get('Content-Range');
+        if (firstRes.status === 206 && contentRange) {
+          const match = /bytes\s+(\d+)-(\d+)\/(\d+)/i.exec(contentRange);
+          if (match) {
+            let nextStart = parseInt(match[2], 10) + 1;
+            const total = parseInt(match[3], 10);
+            while (nextStart < total) {
+              setBlobLoadPercent(Math.min(99, Math.round((nextStart / total) * 100)));
+              const end = Math.min(nextStart + chunkSize - 1, total - 1);
+              const res = await fetch(reel.mp4Url, {
+                credentials: 'include',
+                headers: { Range: `bytes=${nextStart}-${end}` },
+                signal: controller.signal,
+              });
+              if (!res.ok) throw new Error(`Chunk failed with HTTP ${res.status}`);
+              chunks.push(await res.arrayBuffer());
+              nextStart = end + 1;
+            }
+          }
+        }
+
+        if (controller.signal.aborted) return;
+
+        const blob = new Blob(chunks, { type: 'video/mp4' });
+        const blobUrl = URL.createObjectURL(blob);
+
+        // Cap in-memory cache to 6 reels
+        if (blobCacheRef.current.size >= 6) {
+          const oldestKey = blobCacheRef.current.keys().next().value;
+          if (oldestKey) {
+            const oldUrl = blobCacheRef.current.get(oldestKey);
+            if (oldUrl) URL.revokeObjectURL(oldUrl);
+            blobCacheRef.current.delete(oldestKey);
+          }
+        }
+        blobCacheRef.current.set(reel.id, blobUrl);
+
+        setPlaybackSrc(blobUrl);
+        setPlaybackMode('blob');
+        setBlobLoadPercent(null);
+      } catch (err: any) {
+        if (controller.signal.aborted || err?.name === 'AbortError') return;
+        setPlaybackMode('error');
+        setBlobLoadPercent(null);
+        setPlaybackErrorMsg(
+          err instanceof Error && err.message
+            ? err.message
+            : 'Unable to load this video right now.'
+        );
+      }
+    },
+    [clearStallTimer]
+  );
+
+  // Revoke any cached blob URLs when unmounting
+  useEffect(() => {
+    const cache = blobCacheRef.current;
+    return () => {
+      abortControllerRef.current?.abort();
+      clearStallTimer();
+      for (const url of cache.values()) {
+        URL.revokeObjectURL(url);
+      }
+      cache.clear();
+    };
+  }, [clearStallTimer]);
+
+  // Initialize playback when activeReel changes, with automatic fallback if direct streaming stalls
+  useEffect(() => {
+    abortControllerRef.current?.abort();
+    clearStallTimer();
+    autoplayAttemptedRef.current = null;
+    setIsAutoplayMuted(false);
+
+    if (!activeReel) {
+      setPlaybackSrc(null);
+      setPlaybackMode('direct');
+      setPlaybackErrorMsg(null);
+      setIsVideoBuffering(false);
+      return;
+    }
+
+    const cached = blobCacheRef.current.get(activeReel.id);
+    if (cached) {
+      setPlaybackSrc(cached);
+      setPlaybackMode('blob');
+      setPlaybackErrorMsg(null);
+      setIsVideoBuffering(false);
+      return;
+    }
+
+    setPlaybackSrc(activeReel.mp4Url);
+    setPlaybackMode('direct');
+    setPlaybackErrorMsg(null);
+    setIsVideoBuffering(true);
+
+    stallTimerRef.current = window.setTimeout(() => {
+      const videoEl = videoRef.current;
+      if (!videoEl || videoEl.readyState < 2) {
+        loadReelViaBlob(activeReel);
+      }
+    }, 3500);
+
+    return () => {
+      clearStallTimer();
+    };
+  }, [activeReel, clearStallTimer, loadReelViaBlob]);
+
+  const attemptAutoplay = useCallback((videoEl: HTMLVideoElement, srcKey: string) => {
+    if (autoplayAttemptedRef.current === srcKey) return;
+    autoplayAttemptedRef.current = srcKey;
+    const playPromise = videoEl.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Browser blocked unmuted autoplay; start muted and offer one-click unmute
+        videoEl.muted = true;
+        setIsAutoplayMuted(true);
+        videoEl.play().catch(() => {
+          // User can click native Play button
+        });
+      });
+    }
+  }, []);
+
   const openReel = useCallback(
     (reel: FaithflixReel) => {
       onPlaybackStart?.();
-      setVideoError(false);
       setActiveReel(reel);
       markWatched(reel.id);
     },
@@ -201,13 +378,14 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
     try {
       const chunkSize = 2 * 1024 * 1024;
       const firstRes = await fetch(streamUrl, {
+        credentials: 'include',
         headers: { Range: `bytes=0-${chunkSize - 1}` },
       });
       if (!firstRes.ok) throw new Error(`HTTP ${firstRes.status}`);
       const contentRange = firstRes.headers.get('Content-Range');
       const chunks: ArrayBuffer[] = [await firstRes.arrayBuffer()];
 
-      if (contentRange) {
+      if (firstRes.status === 206 && contentRange) {
         const match = /bytes\s+(\d+)-(\d+)\/(\d+)/i.exec(contentRange);
         if (match) {
           let nextStart = parseInt(match[2], 10) + 1;
@@ -216,6 +394,7 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
             setDownloadProgress(Math.min(99, Math.round((nextStart / total) * 100)));
             const end = Math.min(nextStart + chunkSize - 1, total - 1);
             const res = await fetch(streamUrl, {
+              credentials: 'include',
               headers: { Range: `bytes=${nextStart}-${end}` },
             });
             if (!res.ok) throw new Error(`Chunk HTTP ${res.status}`);
@@ -564,16 +743,16 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
 
             {/* Left Column: 9:16 Video Player */}
             <div className="md:col-span-6 lg:col-span-5 bg-black flex items-center justify-center p-3 sm:p-4 border-b md:border-b-0 md:border-r border-[#D4AF37]/25">
-              {videoError ? (
+              {playbackMode === 'error' ? (
                 <div className="w-full max-h-[68dvh] md:max-h-[82dvh] aspect-[9/16] bg-[#0B0806] border border-[#D4AF37]/30 flex flex-col items-center justify-center p-6 text-center gap-4">
                   <Film className="w-8 h-8 text-[#D4AF37]" />
                   <p className="font-serif text-sm text-[#E5DAC6]">
-                    This video could not load in the inline player. You can retry or open the standalone page.
+                    {playbackErrorMsg || 'This video could not load in the inline player.'}
                   </p>
                   <div className="flex flex-wrap justify-center gap-2">
                     <button
                       type="button"
-                      onClick={() => setVideoError(false)}
+                      onClick={() => loadReelViaBlob(activeReel)}
                       className="px-3.5 py-2 bg-[#D4AF37] text-[#140E08] font-cinzel text-xs font-bold uppercase tracking-[0.1em] cursor-pointer"
                     >
                       Retry
@@ -589,19 +768,91 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
                     </a>
                   </div>
                 </div>
+              ) : playbackMode === 'loading-blob' ? (
+                <div className="relative w-full max-h-[68dvh] md:max-h-[82dvh] aspect-[9/16] bg-[#090705] overflow-hidden flex items-center justify-center">
+                  <img
+                    src={activeReel.posterUrl}
+                    alt={activeReel.title}
+                    className="absolute inset-0 w-full h-full object-contain opacity-35"
+                  />
+                  <div className="relative z-10 flex flex-col items-center gap-3 px-6 py-4 bg-black/80 border border-[#D4AF37]/40">
+                    <Loader2 className="w-7 h-7 text-[#D4AF37] animate-spin" />
+                    <span className="font-cinzel text-xs tracking-[0.14em] uppercase text-[#FAF2E1]">
+                      {blobLoadPercent !== null && blobLoadPercent > 0
+                        ? `Loading Reel… ${blobLoadPercent}%`
+                        : 'Preparing Reel…'}
+                    </span>
+                  </div>
+                </div>
               ) : (
-                <video
-                  ref={videoRef}
-                  key={activeReel.id}
-                  src={activeReel.mp4Url}
-                  poster={activeReel.posterUrl}
-                  controls
-                  playsInline
-                  autoPlay
-                  preload="metadata"
-                  onError={() => setVideoError(true)}
-                  className="w-full max-h-[68dvh] md:max-h-[82dvh] aspect-[9/16] object-contain bg-black"
-                />
+                <div className="relative w-full max-h-[68dvh] md:max-h-[82dvh] aspect-[9/16] bg-black flex items-center justify-center">
+                  <video
+                    ref={videoRef}
+                    key={`${activeReel.id}-${playbackMode}`}
+                    src={playbackSrc || activeReel.mp4Url}
+                    poster={activeReel.posterUrl}
+                    controls
+                    playsInline
+                    preload="auto"
+                    onLoadedData={(e) => {
+                      clearStallTimer();
+                      setIsVideoBuffering(false);
+                      attemptAutoplay(e.currentTarget, `${activeReel.id}-${playbackMode}`);
+                    }}
+                    onCanPlay={(e) => {
+                      clearStallTimer();
+                      setIsVideoBuffering(false);
+                      attemptAutoplay(e.currentTarget, `${activeReel.id}-${playbackMode}`);
+                    }}
+                    onPlaying={() => {
+                      clearStallTimer();
+                      setIsVideoBuffering(false);
+                    }}
+                    onWaiting={() => setIsVideoBuffering(true)}
+                    onVolumeChange={(e) => {
+                      setIsAutoplayMuted(e.currentTarget.muted || e.currentTarget.volume === 0);
+                    }}
+                    onError={() => {
+                      if (playbackMode === 'direct') {
+                        loadReelViaBlob(activeReel);
+                      } else {
+                        setPlaybackMode('error');
+                        setPlaybackErrorMsg('Browser could not decode or play this video stream.');
+                      }
+                    }}
+                    className="w-full h-full object-contain bg-black"
+                  />
+
+                  {isVideoBuffering && (
+                    <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/35">
+                      <div className="flex items-center gap-2 px-3.5 py-2 bg-black/80 border border-[#D4AF37]/40">
+                        <Loader2 className="w-4 h-4 text-[#D4AF37] animate-spin" />
+                        <span className="font-cinzel text-[11px] tracking-[0.12em] uppercase text-[#FAF2E1]">
+                          Loading…
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  {isAutoplayMuted && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const el = videoRef.current;
+                        if (el) {
+                          el.muted = false;
+                          el.volume = 1;
+                          el.play().catch(() => {});
+                        }
+                        setIsAutoplayMuted(false);
+                      }}
+                      className="absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#D4AF37] hover:brightness-105 text-[#140E08] font-cinzel text-[11px] font-bold tracking-[0.1em] uppercase shadow-lg cursor-pointer"
+                    >
+                      <VolumeX className="w-3.5 h-3.5" />
+                      <span>Tap to Unmute</span>
+                    </button>
+                  )}
+                </div>
               )}
             </div>
 

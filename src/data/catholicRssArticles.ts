@@ -222,33 +222,19 @@ export interface HeroRightArticleConfig {
 
 export const HERO_RIGHT_ARTICLES: HeroRightArticleConfig[] = [
   {
-    id: 'aleteia-meditate-joy-christmas-st-ephrem',
+    id: 'aleteia-pope-leo-christmas-greetings-urbi-et-orbi',
     sourceId: 'aleteia',
     sourceName: 'Aleteia',
-    title: 'Meditate on the joy of Christmas with St. Ephrem',
-    author: 'Philip Kosloski',
-    byline: 'by Philip Kosloski',
-    link: 'https://aleteia.org/2026/12/21/meditate-on-the-joy-of-christmas-with-st-ephrem/',
-    publishedDate: 'December 21, 2026',
-    readTime: '4 min read',
-    summary: 'Known across Christian antiquity as the “Harp of the Holy Spirit,” St. Ephrem the Syrian poured forth his overflowing wonder at the Nativity in radiant, melodious hymns of Christmas joy.',
-    imageUrl: 'https://img.aleteia.org/tr:w-1200,h-675,q-80/uploads/2021/06/WEB3-SAINT-EPHREM-THE-SYRIAN-XSAINT-PD.jpg',
+    title: 'Pope Leo’s Christmas greetings and “Urbi et Orbi” blessing',
+    author: 'Kathleen N. Hattrup',
+    byline: 'by Kathleen N. Hattrup',
+    link: 'https://aleteia.org/2026/12/25/pope-leos-christmas-greetings-and-urbi-et-orbi-blessing/',
+    publishedDate: 'December 25, 2026',
+    readTime: '6 min read',
+    summary: 'From the central balcony of St. Peter’s Basilica, Pope Leo XIV offered multilingual Christmas greetings and his solemn Urbi et Orbi blessing, calling humanity to awaken to the light of Christ and pray for peace in Ukraine, Gaza, and Sudan.',
+    imageUrl: '/images/sunday-stories/pope-leo-urbi-et-orbi.jpg',
     imagePosition: 'object-top',
     isLead: true
-  },
-  {
-    id: 'ci-why-christmas-matters-george-weigel',
-    sourceId: 'catholic-insight',
-    sourceName: 'Catholic Insight',
-    title: 'Why Christmas matters',
-    author: 'George Weigel',
-    byline: 'by George Weigel',
-    link: 'https://www.catholicworldreport.com/2026/12/23/why-christmas-matters/',
-    publishedDate: 'December 23, 2026',
-    readTime: '5 min read',
-    summary: 'Culturally overshadowed by Christmas, Easter remains the critical climax of salvation history—yet Christmas anchors the Christian faith in real world history through the mystery of the Incarnation.',
-    imageUrl: 'https://www.catholicworldreport.com/wp-content/uploads/2019/12/Botticelli_Nativity.jpg',
-    imagePosition: 'object-center'
   },
   {
     id: 'ci-relic-christs-manger-rome-incarnation',
@@ -262,6 +248,20 @@ export const HERO_RIGHT_ARTICLES: HeroRightArticleConfig[] = [
     readTime: '6 min read',
     summary: 'The relic of the Holy Crib (Sacra Culla) has been venerated in the Papal Basilica of St. Mary Major in Rome since the seventh century, making the historical humility of Bethlehem tangible for pilgrims.',
     imageUrl: 'https://cdn.ewtn.com/v1/ecf768a0-f8bf-4e35-b0f2-125e5f047b58?w=1400&h=900&fit=cover&g=face&f=auto&q=82',
+    imagePosition: 'object-center'
+  },
+  {
+    id: 'wof-nativity-scene-gift-from-st-francis',
+    sourceId: 'word-on-fire',
+    sourceName: 'Word on Fire',
+    title: 'The Nativity Scene: A Gift From St. Francis',
+    author: 'Isabelle Larivee',
+    byline: 'by Isabelle Larivee',
+    link: 'https://www.wordonfire.org/articles/the-nativity-scene-a-gift-from-st-francis/',
+    publishedDate: 'December 24, 2026',
+    readTime: '5 min read',
+    summary: 'In December 1223 in the quiet hillside town of Greccio, an exhausted St. Francis of Assisi staged the first living Nativity scene so the faithful could behold with bodily eyes the simplicity, poverty, and humility of Bethlehem.',
+    imageUrl: 'https://woforgmedia.wordonfire.org/wp-content/uploads/2026/12/17070702/ingmar-2IoZzZLLbDI-unsplash-1536x1024.jpg',
     imagePosition: 'object-center'
   }
 ];
@@ -311,6 +311,39 @@ export function matchesRequestedCatholicArticle(
 
   const lowerTitle = normalizeMatchText(article.title || '');
   const normLink = normalizeMatchUrl(article.link || '');
+
+  if (
+    requestedId === 'spc-our-true-home-feast-holy-family' ||
+    requestedId.includes('our-true-home')
+  ) {
+    return (
+      article.id === 'spc-our-true-home-feast-holy-family' ||
+      normLink.includes('our-true-home') ||
+      lowerTitle.includes('our true home')
+    );
+  }
+
+  if (
+    requestedId === 'aleteia-pope-leo-christmas-greetings-urbi-et-orbi' ||
+    requestedId.includes('pope-leos-christmas-greetings-and-urbi-et-orbi-blessing')
+  ) {
+    return (
+      article.id === 'aleteia-pope-leo-christmas-greetings-urbi-et-orbi' ||
+      normLink.includes('pope-leos-christmas-greetings-and-urbi-et-orbi-blessing') ||
+      lowerTitle.includes('christmas greetings and urbi et orbi')
+    );
+  }
+
+  if (
+    requestedId === 'wof-nativity-scene-gift-from-st-francis' ||
+    requestedId.includes('nativity-scene-a-gift-from-st-francis')
+  ) {
+    return (
+      article.id === 'wof-nativity-scene-gift-from-st-francis' ||
+      normLink.includes('the-nativity-scene-a-gift-from-st-francis') ||
+      lowerTitle.includes('the nativity scene a gift from st francis')
+    );
+  }
 
   if (
     requestedId === 'ci-pope-leo-christmas-search-lost-humanity' ||
@@ -969,6 +1002,78 @@ When humanity forgets that its existence, reason, and relational capacity are gi
     link: 'https://churchlifejournal.nd.edu/articles/magnifica-humanitas-an-encyclical-in-an-augustinian-register/',
     imageUrl: 'https://churchlifejournal.nd.edu/assets/686581/1900px_gozzoli_augustine_teaching_rhetoric_in_rome.jpg',
     categories: ['Theology', 'Magisterium', 'St. Augustine', 'University of Notre Dame'],
+    isFullContentLoaded: true
+  },
+  // Feast of the Holy Family Hero Main Story — St. Paul Center (Dr. Scott Hahn)
+  {
+    id: 'spc-our-true-home-feast-holy-family',
+    sourceId: 'st-paul-center',
+    sourceName: 'St. Paul Center',
+    title: 'Our True Home: Scott Hahn Reflects on the Feast of the Holy Family',
+    author: 'Dr. Scott Hahn',
+    publishedDate: 'December 27, 2026',
+    readTime: '5 min read',
+    summary: 'By choosing to enter human history as an infant born into the household of Nazareth, Jesus reveals God’s ultimate plan to gather all peoples into one holy family—the Church, our true and eternal home.',
+    content: `Readings: Sirach 3:2–6, 12–14 · Psalm 128:1–2, 3, 4–5 · Colossians 3:12–21 · Luke 2:41–52
+
+Why did the Eternal Son of God choose to enter human history as a vulnerable child born into an ordinary household? On the Feast of the Holy Family, the Church invites us to look past sentimental greetings and contemplate the deep covenant mystery hidden within the home of Nazareth. In Jesus, Mary, and Joseph, God reveals His eternal plan to draw every nation and generation into one holy family—His Church.
+
+Today’s First Reading from Sirach and Second Reading from St. Paul’s Letter to the Colossians offer concrete, time-tested wisdom for husbands and wives, parents and children: mutual reverence, forbearance, forgiveness, compassion, and humble obedience. Yet the Liturgy points even higher than practical domestic advice. Every Christian home is called to be a “domestic church,” a living icon of the covenant love binding Christ and His Bride, the Church.
+
+In the Gospel, when the twelve-year-old Jesus remains behind in Jerusalem and is found in the Temple, His words gently lift Mary and Joseph’s gaze—and ours—toward the Fatherhood of God: “Did you not know that I must be in my Father’s house?” The physical Temple of Jerusalem foreshadows the true household of God, the Church, where every earthly family discovers its deepest meaning, vocation, and lasting peace.
+
+Yet immediately after declaring His divine Sonship, Jesus “went down with them and came to Nazareth, and was obedient to them.” In the quiet fidelity of daily work, shared prayer, and sacrificial love under a humble roof, our families become living temples of God on earth—pilgrim households journeying together toward our true home in the heavenly Jerusalem.`,
+    link: 'https://stpaulcenter.com/posts/our-true-home-scott-hahn-reflects-on-the-feast-of-the-holy-family',
+    imageUrl: '/images/sunday-stories/holy-family-our-true-home.jpg',
+    imageCredit: 'Bartolomé Esteban Murillo, The Holy Family with a Little Bird (1650), Museo del Prado',
+    categories: ['Feast of the Holy Family', 'Scott Hahn', 'Biblical Theology', 'St. Paul Center'],
+    isFullContentLoaded: true
+  },
+  // Feast of the Holy Family Hero Article 2 (Right Story 1) — Aleteia (Kathleen N. Hattrup)
+  {
+    id: 'aleteia-pope-leo-christmas-greetings-urbi-et-orbi',
+    sourceId: 'aleteia',
+    sourceName: 'Aleteia',
+    title: 'Pope Leo’s Christmas greetings and “Urbi et Orbi” blessing',
+    author: 'Kathleen N. Hattrup',
+    publishedDate: 'December 25, 2026',
+    readTime: '6 min read',
+    summary: 'From the central balcony of St. Peter’s Basilica, Pope Leo XIV offered multilingual Christmas greetings and his solemn Urbi et Orbi blessing, calling humanity to awaken to the light of Christ and pray for peace in Ukraine, Gaza, and Sudan.',
+    content: `As is tradition, Pope Leo XIV delivered his solemn Christmas blessing to the City of Rome and the world (Urbi et Orbi) from the central balcony of St. Peter’s Square. Continuing the multilingual tradition of his predecessors Saint John Paul II and Pope Benedict XVI, he offered “Merry Christmas” greetings in Italian, French, English, German, Spanish, Portuguese, Polish, Latin, Arabic, and Chinese.
+
+The Holy Father opened his address with a classic summons from Saint Augustine—“Wake up, o man; for you God became man!” (Sermon 185, 1)—inviting an age marked by extraordinary technological advances yet painful contradictions to experience a renewed awakening of conscience. “The mystery we celebrated and contemplated last night needs no words,” Pope Leo reflected. “Rather, it calls for silence, like that of Mary and Joseph, who lovingly and reverently wrap the little Jesus in swaddling clothes and lay him in the manger.”
+
+Reflecting on Saint John’s proclamation that “the light shines in the darkness, and the darkness did not overcome it” (Jn 1:5), the Pope acknowledged how resistant darkness and cold remain in our world today. He lifted up in prayer the children suffering amid ongoing conflicts in Ukraine, Gaza, and Sudan, as well as abandoned children, the homeless, the lonely, and unborn children denied the right to be born.
+
+Quoting J. S. Bach’s Christmas Oratorio—“Break forth, O lovely morning light, and let the heavens dawn!”—Pope Leo urged believers to open their hearts to the good, the true, and the beautiful. Expressing gratitude for priests, caregivers, peacemakers, and all people of goodwill, he concluded with a prayer to the Prince of Peace: “Let us make our own the song of the angels: ‘… on earth peace to people of good will.’ Indeed, we are loved. We are all precious in God’s eyes. For each one of us, God became man. May the peace of the Lord be with you all. Merry Christmas!”`,
+    link: 'https://aleteia.org/2026/12/25/pope-leos-christmas-greetings-and-urbi-et-orbi-blessing/',
+    imageUrl: '/images/sunday-stories/pope-leo-urbi-et-orbi.jpg',
+    imageCredit: 'Antoine Mekary | Aleteia',
+    categories: ['Pope Leo XIV', 'Christmas', 'Urbi et Orbi', 'Aleteia'],
+    isFullContentLoaded: true
+  },
+  // Feast of the Holy Family Hero Article 4 (Right Story 3) — Word on Fire (Isabelle Larivee)
+  {
+    id: 'wof-nativity-scene-gift-from-st-francis',
+    sourceId: 'word-on-fire',
+    sourceName: 'Word on Fire',
+    title: 'The Nativity Scene: A Gift From St. Francis',
+    author: 'Isabelle Larivee',
+    publishedDate: 'December 24, 2026',
+    readTime: '5 min read',
+    summary: 'In December 1223 in the quiet hillside town of Greccio, an exhausted St. Francis of Assisi staged the first living Nativity scene so the faithful could behold with bodily eyes the simplicity, poverty, and humility of Bethlehem.',
+    content: `On November 29, 1223, an exhausted, half-blind Saint Francis of Assisi stood before Pope Honorius III in Rome and received papal approval for his revised Franciscan Rule. Weary from illness, fasting, and administrative legalism that was never in his nature, Francis walked north in the winter cold toward Greccio—a small Italian hillside town he loved for its simple, ardent faith.
+
+According to Brother Thomas of Celano, Francis’s “highest aim, foremost desire, and greatest intention was to pay heed to the holy Gospel in all things and through all things. So thoroughly did the humility of the Incarnation and the charity of the Passion occupy his memory that he scarcely wanted to think of anything else.” Remembering how visiting the Holy Land had made Christ’s life vivid and tangible, Francis resolved to bring that same wonder to the people of Greccio.
+
+Two weeks before Christmas, Francis asked his noble friend Lord Giovanni Velita to prepare a cave with a manger, hay, an ox, and an ass: “For I would make memorial of that Child who was born in Bethlehem, and in some sort behold with bodily eyes His infant hardships; how He lay in a manger on the hay, with the ox and the ass standing by.”
+
+On Christmas Eve, the whole town climbed the rocky hillside carrying torches and candles that turned the winter night bright as day. “There Simplicity was honored, Poverty exalted, Humility commended; and of Greccio there was made as it were a new Bethlehem.” Midnight Mass was celebrated right over the manger while Francis, serving as deacon, chanted the Gospel and preached with overflowing joy. A renowned soldier present that night testified to seeing a radiant Infant miraculously appear in the hay, smiling as Francis tenderly lifted the Christ Child into his arms.
+
+More than eight centuries later, churches, homes, and public squares around the world still gather around their own “new Bethlehem.” So as you exchange gifts with loved ones this Christmas, don’t forget to thank Saint Francis for the timeless gift of the Nativity scene.`,
+    link: 'https://www.wordonfire.org/articles/the-nativity-scene-a-gift-from-st-francis/',
+    imageUrl: 'https://woforgmedia.wordonfire.org/wp-content/uploads/2026/12/17070702/ingmar-2IoZzZLLbDI-unsplash-1536x1024.jpg',
+    categories: ['Christmas', 'St. Francis of Assisi', 'Nativity', 'Word on Fire'],
     isFullContentLoaded: true
   },
   // Christmas Hero Main Story — Catholic Insight (Victoria Cardiel)

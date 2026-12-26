@@ -104,7 +104,11 @@ function registerStandaloneReelRoutes(cfg: {
       res.status(404).type('text/plain').send('Reel is still rendering. Please refresh in a moment.');
       return;
     }
-    const fileSize = fs.statSync(mp4Path).size;
+    const stat = fs.statSync(mp4Path);
+    const fileSize = stat.size;
+    const etag = `W/"${fileSize}-${Math.floor(stat.mtimeMs)}"`;
+    const lastModified = stat.mtime.toUTCString();
+
     if (req.query.download === '1') {
       res.setHeader('Content-Type', 'video/mp4');
       res.setHeader('Content-Disposition', `attachment; filename="${cfg.downloadFilename}"`);
@@ -118,45 +122,89 @@ function registerStandaloneReelRoutes(cfg: {
       }
       const stream = fs.createReadStream(mp4Path);
       req.on('close', () => stream.destroy());
+      stream.on('error', () => {
+        if (!res.headersSent) res.status(500).end();
+        else res.end();
+      });
       stream.pipe(res);
       return;
     }
+
+    const baseHeaders: Record<string, string | number> = {
+      'Accept-Ranges': 'bytes',
+      'Content-Type': 'video/mp4',
+      'ETag': etag,
+      'Last-Modified': lastModified,
+      'Cache-Control': 'public, max-age=3600',
+      'Access-Control-Expose-Headers': 'Content-Range, Content-Length, Accept-Ranges, ETag',
+    };
+
     const range = req.headers.range;
-    res.setHeader('Accept-Ranges', 'bytes');
-    res.setHeader('Content-Type', 'video/mp4');
-    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
     if (range) {
       const match = /bytes=(\d*)-(\d*)/.exec(range);
-      if (!match) {
-        res.status(416).setHeader('Content-Range', `bytes */${fileSize}`).end();
+      if (!match || (!match[1] && !match[2])) {
+        res.writeHead(416, { ...baseHeaders, 'Content-Range': `bytes */${fileSize}` });
+        res.end();
         return;
       }
-      const start = match[1] ? parseInt(match[1], 10) : 0;
-      const maxChunk = 2 * 1024 * 1024;
-      const requestedEnd = match[2] ? parseInt(match[2], 10) : Math.min(start + maxChunk - 1, fileSize - 1);
-      const end = Math.min(requestedEnd, start + maxChunk - 1, fileSize - 1);
-      if (Number.isNaN(start) || Number.isNaN(end) || start >= fileSize || start > end) {
-        res.status(416).setHeader('Content-Range', `bytes */${fileSize}`).end();
+      let start: number;
+      let end: number;
+      if (!match[1] && match[2]) {
+        const suffixLen = parseInt(match[2], 10);
+        if (Number.isNaN(suffixLen) || suffixLen <= 0) {
+          res.writeHead(416, { ...baseHeaders, 'Content-Range': `bytes */${fileSize}` });
+          res.end();
+          return;
+        }
+        start = Math.max(0, fileSize - suffixLen);
+        end = fileSize - 1;
+      } else {
+        start = parseInt(match[1], 10);
+        const openEnd =
+          fileSize <= 16 * 1024 * 1024
+            ? fileSize - 1
+            : Math.min(start + 4 * 1024 * 1024 - 1, fileSize - 1);
+        end = match[2] ? Math.min(parseInt(match[2], 10), fileSize - 1) : openEnd;
+      }
+      if (Number.isNaN(start) || Number.isNaN(end) || start < 0 || start >= fileSize || start > end) {
+        res.writeHead(416, { ...baseHeaders, 'Content-Range': `bytes */${fileSize}` });
+        res.end();
         return;
       }
       res.writeHead(206, {
+        ...baseHeaders,
         'Content-Range': `bytes ${start}-${end}/${fileSize}`,
-        'Accept-Ranges': 'bytes',
-        'Access-Control-Expose-Headers': 'Content-Range, Content-Length, Accept-Ranges',
         'Content-Length': end - start + 1,
-        'Content-Type': 'video/mp4',
-        'Cache-Control': 'no-store, no-cache, must-revalidate',
       });
-      fs.createReadStream(mp4Path, { start, end }).pipe(res);
+      if (req.method === 'HEAD') {
+        res.end();
+        return;
+      }
+      const stream = fs.createReadStream(mp4Path, { start, end });
+      req.on('close', () => stream.destroy());
+      stream.on('error', () => {
+        if (!res.headersSent) res.status(500).end();
+        else res.end();
+      });
+      stream.pipe(res);
       return;
     }
+
     res.writeHead(200, {
+      ...baseHeaders,
       'Content-Length': fileSize,
-      'Content-Type': 'video/mp4',
-      'Accept-Ranges': 'bytes',
-      'Cache-Control': 'no-store, no-cache, must-revalidate',
     });
-    fs.createReadStream(mp4Path).pipe(res);
+    if (req.method === 'HEAD') {
+      res.end();
+      return;
+    }
+    const stream = fs.createReadStream(mp4Path);
+    req.on('close', () => stream.destroy());
+    stream.on('error', () => {
+      if (!res.headersSent) res.status(500).end();
+      else res.end();
+    });
+    stream.pipe(res);
   });
 
   app.get(`/downloads/${cfg.posterName}`, (req, res) => {
@@ -170,6 +218,7 @@ function registerStandaloneReelRoutes(cfg: {
       return;
     }
     res.setHeader('Content-Type', 'image/jpeg');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
     if (req.query.download === '1') {
       res.setHeader('Content-Disposition', `attachment; filename="${cfg.posterDownloadFilename}"`);
     }
