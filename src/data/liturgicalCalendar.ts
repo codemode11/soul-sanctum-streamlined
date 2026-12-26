@@ -2946,7 +2946,7 @@ export function getLiturgicalDayInfo(year: number, monthIndex0: number, day: num
       isFasting = false;
     } else if (dayOfWeekNum === 0 || (day === 30 && new Date(Date.UTC(year, 11, 25)).getUTCDay() === 0)) {
       // Feast of the Holy Family is the Sunday within the Octave of Christmas, or Dec 30 if Christmas is on Sunday
-      title = 'Feast of the Holy Family of Jesus, Mary, and Joseph';
+      title = 'Feast of the Holy Family';
       rank = 'Feast';
       saintName = 'The Holy Family of Nazareth';
     } else {
@@ -3021,7 +3021,8 @@ export function getLiturgicalDayInfo(year: number, monthIndex0: number, day: num
       diffFromEaster === 56 || // Trinity Sunday
       diffFromEaster === 63 || // Corpus Christi Sunday
       diffFromEaster === 68 || // Sacred Heart
-      diffFromAdvent1 === -7; // Christ the King
+      diffFromAdvent1 === -7 || // Christ the King
+      title === 'Feast of the Holy Family'; // Sunday within Christmas Octave (or Dec 30)
 
     if (!isProtectedMoveableDay) {
       if (fixedEntry.rank === 'Solemnity') {

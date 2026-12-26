@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Play,
   Bookmark,
@@ -47,6 +48,7 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
   const [downloadProgress, setDownloadProgress] = useState<number | null>(null);
+  const [videoError, setVideoError] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const [savedIds, setSavedIds] = useState<string[]>(() => {
@@ -103,6 +105,7 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
   const openReel = useCallback(
     (reel: FaithflixReel) => {
       onPlaybackStart?.();
+      setVideoError(false);
       setActiveReel(reel);
       markWatched(reel.id);
     },
@@ -153,9 +156,11 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
     [categoryCounts]
   );
 
-  // Keyboard navigation in theater modal
+  // Lock page scroll and handle keyboard navigation while theater modal is open
   useEffect(() => {
     if (!activeReel) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setActiveReel(null);
@@ -172,7 +177,10 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [activeReel, filteredReels, openReel]);
 
   const handleCopyShareLink = useCallback((reel: FaithflixReel) => {
@@ -307,13 +315,19 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
 
           {/* Right 40% Featured Reel Showcase Frame */}
           {featuredReel && (
-            <div className="lg:col-span-5 relative min-h-[280px] sm:min-h-[340px] bg-[#090705] border-t lg:border-t-0 lg:border-l border-[#D4AF37]/25 overflow-hidden group">
+            <div className="lg:col-span-5 relative min-h-[340px] sm:min-h-[380px] bg-[#090705] border-t lg:border-t-0 lg:border-l border-[#D4AF37]/25 overflow-hidden group">
+              <img
+                src={featuredReel.posterUrl}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover object-center scale-110 blur-xl opacity-40 pointer-events-none"
+              />
               <img
                 src={featuredReel.posterUrl}
                 alt={featuredReel.title}
-                className="w-full h-full object-cover object-center opacity-90 group-hover:scale-[1.03] transition-transform duration-500"
+                className="relative w-full h-full max-h-[420px] mx-auto object-contain object-center opacity-95 group-hover:scale-[1.03] transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#090705] via-[#090705]/35 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#090705]/95 via-[#090705]/25 to-black/35" />
               <button
                 type="button"
                 onClick={() => openReel(featuredReel)}
@@ -522,11 +536,17 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
         </section>
       )}
 
-      {/* Full Theater Modal for Vertical 9:16 Playback */}
-      {activeReel && (
+      {/* Full Theater Modal for Vertical 9:16 Playback (portaled out of backdrop-blur container) */}
+      {activeReel && typeof document !== 'undefined' && createPortal(
         <div
-          className="fixed inset-0 z-[90] bg-black/90 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-5"
-          onClick={() => setActiveReel(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeReel.title}
+          className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-5"
+          onClick={(e) => {
+            e.stopPropagation();
+            setActiveReel(null);
+          }}
         >
           <div
             className="relative w-full max-w-5xl max-h-[94dvh] bg-[#120D09] border border-[#D4AF37]/40 shadow-2xl overflow-y-auto grid grid-cols-1 md:grid-cols-12"
@@ -544,17 +564,45 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
 
             {/* Left Column: 9:16 Video Player */}
             <div className="md:col-span-6 lg:col-span-5 bg-black flex items-center justify-center p-3 sm:p-4 border-b md:border-b-0 md:border-r border-[#D4AF37]/25">
-              <video
-                ref={videoRef}
-                key={activeReel.id}
-                src={activeReel.mp4Url}
-                poster={activeReel.posterUrl}
-                controls
-                playsInline
-                autoPlay
-                preload="metadata"
-                className="w-full max-h-[68dvh] md:max-h-[82dvh] aspect-[9/16] object-contain bg-black"
-              />
+              {videoError ? (
+                <div className="w-full max-h-[68dvh] md:max-h-[82dvh] aspect-[9/16] bg-[#0B0806] border border-[#D4AF37]/30 flex flex-col items-center justify-center p-6 text-center gap-4">
+                  <Film className="w-8 h-8 text-[#D4AF37]" />
+                  <p className="font-serif text-sm text-[#E5DAC6]">
+                    This video could not load in the inline player. You can retry or open the standalone page.
+                  </p>
+                  <div className="flex flex-wrap justify-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setVideoError(false)}
+                      className="px-3.5 py-2 bg-[#D4AF37] text-[#140E08] font-cinzel text-xs font-bold uppercase tracking-[0.1em] cursor-pointer"
+                    >
+                      Retry
+                    </button>
+                    <a
+                      href={`/${activeReel.slug}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white/[0.08] border border-[#D4AF37]/40 text-[#F5EFE2] font-cinzel text-xs uppercase tracking-[0.1em]"
+                    >
+                      <span>Open Page</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              ) : (
+                <video
+                  ref={videoRef}
+                  key={activeReel.id}
+                  src={activeReel.mp4Url}
+                  poster={activeReel.posterUrl}
+                  controls
+                  playsInline
+                  autoPlay
+                  preload="metadata"
+                  onError={() => setVideoError(true)}
+                  className="w-full max-h-[68dvh] md:max-h-[82dvh] aspect-[9/16] object-contain bg-black"
+                />
+              )}
             </div>
 
             {/* Right Column: Details, Navigation & Actions */}
@@ -682,7 +730,8 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
