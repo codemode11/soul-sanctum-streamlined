@@ -401,26 +401,58 @@ export const Header: React.FC<HeaderProps> = ({
                         />
                       )}
                       <h1
-                        className={`relative z-10 select-none transition-all duration-300 flex items-center justify-center text-center overflow-visible ${fxClass}`}
+                        className={`relative z-10 select-none transition-all duration-300 flex items-center justify-center text-center overflow-visible ${
+                          wordmarkEffect.hasVaticanEntablatureCross ? '' : fxClass
+                        }`}
                       >
                         <span className="sr-only">Soul Sanctum</span>
-                        <span className={`relative inline-flex items-center justify-center ${wordmarkEffect.hasShimmer ? 'overflow-hidden' : 'overflow-visible'}`}>
-                          <img
-                            src={imgSrc}
-                            alt="Soul Sanctum"
-                            width={1415}
-                            height={152}
-                            draggable={false}
-                            referrerPolicy="no-referrer"
-                            className={`w-auto object-contain object-center ${sizeClass}`}
-                          />
-                          {wordmarkEffect.hasShimmer && (
+                        {wordmarkEffect.hasVaticanEntablatureCross ? (
+                          <span className="relative inline-flex items-center justify-center overflow-visible">
+                            <span className={`inline-flex items-center justify-center overflow-visible ${fxClass}`}>
+                              <img
+                                src={imgSrc}
+                                alt="Soul Sanctum"
+                                width={1415}
+                                height={152}
+                                draggable={false}
+                                referrerPolicy="no-referrer"
+                                className={`w-auto object-contain object-center wordmark-mask-letters-only ${sizeClass}`}
+                              />
+                            </span>
                             <span
-                              className="sanctum-wordmark-shimmer-band pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-amber-200/60 to-transparent mix-blend-screen"
                               aria-hidden="true"
+                              className={`pointer-events-none absolute inset-0 inline-flex items-center justify-center overflow-visible wordmark-fx-relief-deep-vatican-entablature-${surfaceKey}`}
+                            >
+                              <img
+                                src={imgSrc}
+                                alt=""
+                                width={1415}
+                                height={152}
+                                draggable={false}
+                                referrerPolicy="no-referrer"
+                                className={`w-auto object-contain object-center wordmark-clip-cross-only ${sizeClass}`}
+                              />
+                            </span>
+                          </span>
+                        ) : (
+                          <span className={`relative inline-flex items-center justify-center ${wordmarkEffect.hasShimmer ? 'overflow-hidden' : 'overflow-visible'}`}>
+                            <img
+                              src={imgSrc}
+                              alt="Soul Sanctum"
+                              width={1415}
+                              height={152}
+                              draggable={false}
+                              referrerPolicy="no-referrer"
+                              className={`w-auto object-contain object-center ${sizeClass}`}
                             />
-                          )}
-                        </span>
+                            {wordmarkEffect.hasShimmer && (
+                              <span
+                                className="sanctum-wordmark-shimmer-band pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-amber-200/60 to-transparent mix-blend-screen"
+                                aria-hidden="true"
+                              />
+                            )}
+                          </span>
+                        )}
                       </h1>
                     </div>
 

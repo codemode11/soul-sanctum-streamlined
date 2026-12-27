@@ -6739,9 +6739,26 @@ app.get('/wordmark-lab', (_req, res) => {
       background: var(--surface-gold);
       opacity: 0.78;
     }
+    .wm-mask-letters {
+      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 72.33%, transparent 72.33%, transparent 80.56%, #000 80.56%, #000 100%);
+      mask-image: linear-gradient(to right, #000 0%, #000 72.33%, transparent 72.33%, transparent 80.56%, #000 80.56%, #000 100%);
+    }
+    .wm-clip-cross {
+      clip-path: inset(0 19.44% 0 72.33%);
+    }
+    .wm-cross-overlay {
+      position: absolute;
+      inset: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      overflow: visible;
+    }
   </style>
 </head>
 <body>
+  ${renderWordmarkReliefSvgDefsHtml()}
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-label">Soul Sanctum · Wordmark Effects Studio</div>
@@ -6788,15 +6805,16 @@ app.get('/wordmark-lab', (_req, res) => {
   </main>
 
   <script>
-    const STORAGE_KEY = 'sanctum_wordmark_effect_v3';
+    const STORAGE_KEY = 'sanctum_wordmark_effect_v4';
     const DEFAULT_ID = 'deep-royal-relief';
     const EFFECTS = [
       // Batch 2 (13–24 · Strictly Static, Zero Animations)
       {
-        batch: 2, id: 'deep-royal-relief', index: '13', name: 'Deep Royal Relief', category: 'Carved Depth · Active (No Indigo Blur)',
-        description: 'Sharp upper chisel highlight, deep sculpted contact shadow, and clean architectural depth with zero indigo aura or outer blur.',
+        batch: 2, id: 'deep-royal-relief', index: '13', name: 'Deep Royal Relief', category: 'Carved Depth + Vatican Entablature Cross · Active',
+        description: 'Sharp upper chisel highlight and deep carved relief on the lettering, paired with the recessed metallic bronze-gold Cross “T” of Vatican Entablature (no indigo blur).',
         lightFilter: 'drop-shadow(0 -1px 0 rgba(255,255,255,0.98)) drop-shadow(0 1.5px 0.8px rgba(36,20,11,0.44)) drop-shadow(0 3px 5px rgba(36,20,11,0.18))',
-        darkFilter: 'drop-shadow(0 -1px 0 rgba(255,246,222,0.42)) drop-shadow(0 2.5px 1.5px rgba(0,0,0,0.98)) drop-shadow(0 4px 10px rgba(0,0,0,0.72))'
+        darkFilter: 'drop-shadow(0 -1px 0 rgba(255,246,222,0.42)) drop-shadow(0 2.5px 1.5px rgba(0,0,0,0.98)) drop-shadow(0 4px 10px rgba(0,0,0,0.72))',
+        hasVaticanEntablatureCross: true
       },
       {
         batch: 2, id: 'gold-indigo-split-aura', index: '14', name: 'Antique Gold & Indigo Split Aura', category: 'Dual-Zone Halo · Cross & Lettering',
@@ -6978,16 +6996,31 @@ app.get('/wordmark-lab', (_req, res) => {
         : '/images/soul-sanctum-masthead-brown-gold.png?v=5';
       const filter = isDark ? fx.darkFilter : fx.lightFilter;
       const aura = isDark ? (fx.darkAura || '') : (fx.lightAura || '');
-      return \`
-        <div class="wm-stack">
-          \${fx.hasHairlineFrame ? '<div class="wm-rule-top" aria-hidden="true"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>' : ''}
-          <div class="wm-core">
-            \${aura ? \`<div class="wm-aura" style="background:\${aura}"></div>\` : ''}
+      const crossFilter = isDark ? 'url(#sanctum-r09-dark)' : 'url(#sanctum-r09-light)';
+      const coreMarkup = fx.hasVaticanEntablatureCross
+        ? \`
+            <div class="wm-fx-wrap" style="position:relative">
+              <div class="wm-fx-wrap" style="filter:\${filter}">
+                <img class="wm-img wm-mask-letters" src="\${src}" alt="Soul Sanctum" draggable="false" />
+              </div>
+              <div class="wm-cross-overlay" style="filter:\${crossFilter}" aria-hidden="true">
+                <img class="wm-img wm-clip-cross" src="\${src}" alt="" draggable="false" />
+              </div>
+            </div>
+          \`
+        : \`
             <div class="wm-fx-wrap" style="filter:\${filter}">
               <div class="wm-clip">
                 <img class="wm-img" src="\${src}" alt="Soul Sanctum" draggable="false" />
               </div>
             </div>
+          \`;
+      return \`
+        <div class="wm-stack">
+          \${fx.hasHairlineFrame ? '<div class="wm-rule-top" aria-hidden="true"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>' : ''}
+          <div class="wm-core">
+            \${aura ? \`<div class="wm-aura" style="background:\${aura}"></div>\` : ''}
+            \${coreMarkup}
           </div>
           \${fx.hasReflection ? \`<img class="wm-reflection" src="\${src}" alt="" aria-hidden="true" draggable="false" />\` : ''}
           \${fx.hasHairlineFrame ? '<div class="wm-rule-bottom" aria-hidden="true"></div>' : ''}
@@ -7667,7 +7700,7 @@ app.get(['/masthead-relief-styles', '/relief-styles', '/masthead-reliefs'], (_re
   </main>
 
   <script>
-    const STORAGE_KEY = 'sanctum_wordmark_effect_v3';
+    const STORAGE_KEY = 'sanctum_wordmark_effect_v4';
     const LIGHT_SRC = '/images/soul-sanctum-masthead-brown-gold.png?v=5';
     const DARK_SRC = '/images/soul-sanctum-masthead-gold-classic.png?v=5';
     const STYLES = ${stylesJson};

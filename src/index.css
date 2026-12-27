@@ -3990,5 +3990,31 @@ svg.sanctum-doctors-icon:hover .sanctum-doctors-tome path {
 .wordmark-fx-relief-deep-monumental-plinth-light { filter: url(#sanctum-r10-light); }
 .wordmark-fx-relief-deep-monumental-plinth-dark { filter: url(#sanctum-r10-dark); }
 
+/* Precision horizontal isolation of the Cross "T" (x=1030..1132 of 1415px = 72.79%..80.07%)
+   Split inside clean transparent gaps between "C" (71.87%) and "U" (81.06%). */
+.wordmark-mask-letters-only {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 72.33%,
+    transparent 72.33%,
+    transparent 80.56%,
+    #000 80.56%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 72.33%,
+    transparent 72.33%,
+    transparent 80.56%,
+    #000 80.56%,
+    #000 100%
+  );
+}
+.wordmark-clip-cross-only {
+  clip-path: inset(0 19.44% 0 72.33%);
+}
+
 
 

@@ -45,9 +45,10 @@ export interface WordmarkEffectSpec {
   hasReflection?: boolean;
   hasHairlineFrame?: boolean;
   hasPedestalRule?: boolean;
+  hasVaticanEntablatureCross?: boolean;
 }
 
-export const WORDMARK_EFFECT_STORAGE_KEY = 'sanctum_wordmark_effect_v3';
+export const WORDMARK_EFFECT_STORAGE_KEY = 'sanctum_wordmark_effect_v4';
 
 export const DEFAULT_WORDMARK_EFFECT_ID: WordmarkEffectId = 'deep-royal-relief';
 
@@ -183,9 +184,10 @@ export const WORDMARK_EFFECTS: WordmarkEffectSpec[] = [
     id: 'deep-royal-relief',
     index: '13',
     name: 'Deep Royal Relief',
-    category: 'Carved Depth · Active (No Indigo Blur)',
+    category: 'Carved Depth + Vatican Entablature Cross · Active',
     description:
-      'Sharp upper chisel highlight, deep sculpted contact shadow, and clean architectural depth with zero indigo aura or outer blur.',
+      'Sharp upper chisel highlight and deep carved relief on the lettering, paired with the recessed metallic bronze-gold Cross “T” of Vatican Entablature (no indigo blur).',
+    hasVaticanEntablatureCross: true,
   },
   {
     id: 'gold-indigo-split-aura',
