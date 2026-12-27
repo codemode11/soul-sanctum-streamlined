@@ -1,4 +1,5 @@
 import { LiturgicalColor, LiturgicalDayInfo } from '../types';
+import { getCatholicHistoryByMonthDay } from './catholicHistory';
 
 export interface MonthCalendarData {
   year: number;
@@ -2771,7 +2772,15 @@ export function getLiturgicalDayInfo(year: number, monthIndex0: number, day: num
   let isHolyDay = dayOfWeekNum === 0;
   let isFasting = dayOfWeekNum === 5;
   let saintName: string | undefined = fixedEntry?.saintName;
-  const historicalEvent = fixedEntry?.historicalEvent;
+  const historyRecord = getCatholicHistoryByMonthDay(monthNum, day);
+  const historicalEvent = {
+    year: historyRecord.yearDisplay,
+    title: historyRecord.title,
+    description: `${historyRecord.summary} ${historyRecord.context}`,
+    significance: historyRecord.currentRelevance,
+    currentRelevance: historyRecord.currentRelevance,
+    category: historyRecord.category,
+  };
 
   // 1. CHECK MOVEABLE SEASONS & SOLEMNITIES RELATIVE TO EASTER
   if (diffFromEaster === -46) {

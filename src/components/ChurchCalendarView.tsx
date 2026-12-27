@@ -767,8 +767,9 @@ export const ChurchCalendarView: React.FC<ChurchCalendarViewProps> = ({
                 {inspectedDay.historicalEvent.description}
               </p>
               {inspectedDay.historicalEvent.significance && (
-                <p className="text-xs sm:text-sm font-serif italic text-slate-700 pt-1 border-t border-[#D8CFC0] leading-snug">
-                  Ecclesial Significance: {inspectedDay.historicalEvent.significance}
+                <p className="text-xs sm:text-sm font-serif text-slate-700 pt-2 border-t border-[#D8CFC0] leading-relaxed">
+                  <span className="font-cinzel font-bold text-slate-900 not-italic">Current Relevance: </span>
+                  {inspectedDay.historicalEvent.significance}
                 </p>
               )}
             </div>

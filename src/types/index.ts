@@ -142,6 +142,8 @@ export interface LiturgicalDayInfo {
     title: string;
     description: string;
     significance?: string;
+    currentRelevance?: string;
+    category?: string;
   };
 }
 

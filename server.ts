@@ -72,10 +72,80 @@ import {
   handleCatholicCinemaResolve,
 } from './src/utils/catholicCinemaServer.js';
 import { getSaintForDate } from './src/data/saints';
+import {
+  CATHOLIC_HISTORY_DATABASE,
+  CATHOLIC_HISTORY_BY_MMDD,
+  getCatholicHistoryForDate,
+  searchCatholicHistory,
+  buildDailyReelBrief,
+  exportCatholicHistoryToCsv,
+  type CatholicHistoryCategory,
+} from './src/data/catholicHistory';
 
 app.get('/api/catholic-radio/directory', handleCatholicRadioDirectory);
 app.get('/api/catholic-cinema/archive', handleCatholicCinemaArchiveSearch);
-app.get('/api/catholic-cinema/resolve/:identifier', handleCatholicCinemaResolve)
+app.get('/api/catholic-cinema/resolve/:identifier', handleCatholicCinemaResolve);
+
+// This Day in Catholic History 366-Day Database API (Main Source for Daily History Reels)
+app.get('/api/catholic-history', (req, res) => {
+  const monthParam = typeof req.query.month === 'string' ? parseInt(req.query.month, 10) : NaN;
+  const categoryParam = typeof req.query.category === 'string' ? req.query.category : 'All';
+  const queryParam = typeof req.query.q === 'string' ? req.query.q : '';
+  const format = typeof req.query.format === 'string' ? req.query.format.toLowerCase() : 'json';
+
+  const results = searchCatholicHistory({
+    month: Number.isInteger(monthParam) && monthParam >= 1 && monthParam <= 12 ? monthParam : 'All',
+    category: categoryParam as CatholicHistoryCategory | 'All',
+    query: queryParam,
+  });
+
+  if (format === 'csv') {
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="this-day-in-catholic-history-366.csv"');
+    return res.send(exportCatholicHistoryToCsv(results));
+  }
+
+  return res.json({
+    totalInDatabase: CATHOLIC_HISTORY_DATABASE.length,
+    count: results.length,
+    entries: results,
+  });
+});
+
+app.get('/api/catholic-history/today', (req, res) => {
+  const dateParam = typeof req.query.date === 'string' ? req.query.date : undefined;
+  const format = typeof req.query.format === 'string' ? req.query.format.toLowerCase() : 'json';
+  const entry = getCatholicHistoryForDate(dateParam);
+
+  if (format === 'brief') {
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    return res.send(buildDailyReelBrief(entry));
+  }
+
+  return res.json({
+    entry,
+    reelBrief: buildDailyReelBrief(entry),
+  });
+});
+
+app.get('/api/catholic-history/:mmdd', (req, res) => {
+  const raw = String(req.params.mmdd || '').trim();
+  const entry = CATHOLIC_HISTORY_BY_MMDD[raw];
+  if (!entry) {
+    return res.status(404).json({
+      error: 'Date not found. Use MM-DD format from 01-01 to 12-31 (including 02-29).',
+    });
+  }
+  const format = typeof req.query.format === 'string' ? req.query.format.toLowerCase() : 'json';
+  if (format === 'brief') {
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    return res.send(buildDailyReelBrief(entry));
+  }
+  return res.json({
+    entry,
+    reelBrief: buildDailyReelBrief(entry),
+  });
+});
 
 function registerStandaloneReelRoutes(cfg: {
   slug: string;
