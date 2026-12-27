@@ -32,9 +32,26 @@ export const FAITHFLIX_CATEGORIES: { id: FaithflixCategory; label: string }[] = 
   { id: 'theology', label: 'Theology & Doctrine' },
 ];
 
-// All 26 playable vertical 9:16 HD reels currently available on disk in /public/downloads/.
+// All 27 playable vertical 9:16 HD reels currently available on disk in /public/downloads/.
 // Ordered newest first; every MP4, poster JPG, and standalone page route is verified live.
 export const FAITHFLIX_POSTED_REELS: FaithflixReel[] = [
+  {
+    id: 'medjugorje-latest-message-dec-25-2026-reel',
+    slug: 'medjugorje-latest-message-dec-25-2026-reel',
+    title: 'Our Lady of Medjugorje — Latest Message (December 25, 2026)',
+    shortTitle: 'Medjugorje Message (Dec 25, 2026)',
+    category: 'marian',
+    categoryLabel: 'Marian Apparitions',
+    duration: '1:17',
+    durationSec: 77,
+    sizeLabel: '10.7 MB',
+    mp4Url: '/downloads/medjugorje-latest-message-dec-25-2026-reel.mp4?v=2',
+    posterUrl: '/downloads/medjugorje-latest-message-dec-25-2026-poster.jpg?v=2',
+    downloadFilename: 'Soul-Sanctum-Medjugorje-Latest-Message-Dec-25-2026-Reel.mp4',
+    summary:
+      'Vertical devotional reel opening with a brief introduction to the Medjugorje apparitions (June 24, 1981 and the Vatican’s September 2024 Nihil Obstat), followed by Our Lady’s official December 25, 2026 monthly message spoken in Jenny’s voice over Gabriel Fauré’s Cantique de Jean Racine, closing with “Our Lady of Medjugorje, pray for us.”',
+    featured: true,
+  },
   {
     id: 'fatima-part-3-miracle-of-the-sun-1917-eucharistic-miracle-reel',
     slug: 'fatima-part-3-miracle-of-the-sun-1917-eucharistic-miracle-reel',
@@ -50,7 +67,6 @@ export const FAITHFLIX_POSTED_REELS: FaithflixReel[] = [
     downloadFilename: 'Soul-Sanctum-Fatima-Part-III-Miracle-of-the-Sun-1917-Reel.mp4',
     summary:
       'Contemplative documentary from The Eucharistic Miracles of the World underscored by J. S. Bach’s Air on the G String and illustrated with bespoke Caravaggio-and-Rembrandt-style story paintings—recounting Our Lady of the Rosary’s six apparitions at Cova da Iria culminating in the Miracle of the Sun on October 13, 1917.',
-    featured: true,
   },
   {
     id: 'fatima-part-1-angel-reparation-1916-eucharistic-miracle-reel',

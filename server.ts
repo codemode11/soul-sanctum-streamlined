@@ -435,6 +435,30 @@ Queen of Peace, pray for us!
 });
 
 registerStandaloneReelRoutes({
+  slug: 'medjugorje-latest-message-dec-25-2026-reel',
+  mp4Name: 'medjugorje-latest-message-dec-25-2026-reel.mp4',
+  posterName: 'medjugorje-latest-message-dec-25-2026-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Medjugorje-Latest-Message-Dec-25-2026-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Medjugorje-Latest-Message-Dec-25-2026-Cover.jpg',
+  pageTitle: 'Our Lady of Medjugorje — Latest Message (December 25, 2026)',
+  eyebrow: 'Soul Sanctum Marian Reel • Vertical 9:16 HD (1080×1920)',
+  heading: 'Our Lady of Medjugorje: Latest Message (December 25, 2026)',
+  summaryHtml: 'Contemplative vertical reel opening with a brief introduction to the <strong>Medjugorje apparitions</strong> (June 24, 1981 on Apparition Hill and the Vatican’s September 2024 <em>Nihil Obstat</em>), followed by the official <strong>December 25, 2026 monthly message</strong> (with ecclesiastical approval) narrated in Jenny’s voice over Gabriel Fauré’s <em>Cantique de Jean Racine</em>, closing with Our Lady of Medjugorje’s statue and the prayer “Our Lady of Medjugorje, pray for us.”',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 17s • 10.7 MB)',
+  ver: 2,
+  caption: `Our Lady of Medjugorje — Latest Monthly Message (December 25, 2026)
+
+Since June 24, 1981, millions of pilgrims have gathered at Apparition Hill and St. James Parish in Medjugorje in answer to Mary’s call to prayer, conversion, and peace—recognized by the Vatican’s September 2024 Nihil Obstat for its abundant spiritual fruits.
+
+Official Monthly Message (December 25, 2026 • With Ecclesiastical Approval):
+“Dear children! Today I am carrying to you my Son Jesus, your King, to bless you and to give you His peace. Receive Him, little children, and be carriers of peace in this peaceless world so that love and hope may begin to reign among people, because life is short and eternal life awaits you. That is why, pray and offer your prayers and sacrifices for peace. Thank you for having responded to my call.”
+
+Our Lady of Medjugorje, pray for us.
+
+#Medjugorje #OurLadyOfMedjugorje #QueenOfPeace #CatholicPrayer #Rosary #SoulSanctum`,
+});
+
+registerStandaloneReelRoutes({
   slug: 'doctors-of-the-church-reel',
   mp4Name: 'doctors-of-the-church-reel.mp4',
   posterName: 'doctors-of-the-church-poster.jpg',
