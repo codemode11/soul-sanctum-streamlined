@@ -711,14 +711,50 @@ function renderSingleFilterHtml(p: ReliefSurfacePipeline): string {
 }
 
 /**
- * Generates the hidden inline SVG <defs> block containing all 20 sculptural
- * relief filters (10 light + 10 dark) for standalone server-rendered preview pages.
+ * Dedicated Vatican Entablature Cross "T" filter preserving the original antique gold
+ * letter color while retaining the exact recessed cornice & luminous lower sill shape.
+ */
+export const VATICAN_ENTABLATURE_CROSS_PIPELINES: {
+  light: ReliefSurfacePipeline;
+  dark: ReliefSurfacePipeline;
+} = {
+  light: {
+    filterId: 'sanctum-vatican-cross-light',
+    innerShadows: [
+      { dx: 0.25, dy: 0.7, blur: 0.35, color: '#5C3A0B', opacity: 0.28 },
+    ],
+    rimEdges: [
+      { dx: -0.4, dy: -1.4, blur: 0.5, color: '#24140B', opacity: 0.30 },
+      { dx: 0.5, dy: 1.3, color: '#FFFFFF', opacity: 0.98 },
+      { dx: 0.8, dy: 2.5, blur: 0.7, color: '#FFFFFF', opacity: 0.84 },
+    ],
+  },
+  dark: {
+    filterId: 'sanctum-vatican-cross-dark',
+    innerShadows: [
+      { dx: 0.25, dy: 0.75, blur: 0.4, color: '#3A2204', opacity: 0.36 },
+    ],
+    rimEdges: [
+      { dx: -0.4, dy: -1.5, blur: 0.6, color: '#000000', opacity: 0.96 },
+      { dx: 0.5, dy: 1.3, color: '#FCE7B2', opacity: 0.48 },
+      { dx: 0.9, dy: 2.6, blur: 0.8, color: '#E8C56A', opacity: 0.24 },
+    ],
+  },
+};
+
+/**
+ * Generates the hidden inline SVG <defs> block containing all sculptural
+ * relief filters (10 light + 10 dark + dedicated Cross T filters) for server-rendered preview pages.
  */
 export function renderWordmarkReliefSvgDefsHtml(): string {
-  const filters = RELIEF_WORDMARK_STYLES.flatMap((style) => [
-    renderSingleFilterHtml(style.light),
-    renderSingleFilterHtml(style.dark),
-  ]).join('\n');
+  const filters = [
+    ...RELIEF_WORDMARK_STYLES.flatMap((style) => [
+      renderSingleFilterHtml(style.light),
+      renderSingleFilterHtml(style.dark),
+    ]),
+    renderSingleFilterHtml(VATICAN_ENTABLATURE_CROSS_PIPELINES.light),
+    renderSingleFilterHtml(VATICAN_ENTABLATURE_CROSS_PIPELINES.dark),
+  ].join('\n');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none"><defs>${filters}</defs></svg>`;
 }

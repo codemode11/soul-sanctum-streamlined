@@ -186,7 +186,7 @@ export const WORDMARK_EFFECTS: WordmarkEffectSpec[] = [
     name: 'Deep Royal Relief',
     category: 'Carved Depth + Vatican Entablature Cross · Active',
     description:
-      'Sharp upper chisel highlight and deep carved relief on the lettering, paired with the recessed metallic bronze-gold Cross “T” of Vatican Entablature (no indigo blur).',
+      'Sharp upper chisel highlight and deep carved relief on the lettering, paired with the Vatican Entablature sculpted shape on the original antique-gold Cross “T” (no indigo blur).',
     hasVaticanEntablatureCross: true,
   },
   {

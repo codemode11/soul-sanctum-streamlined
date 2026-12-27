@@ -6996,7 +6996,7 @@ app.get('/wordmark-lab', (_req, res) => {
         : '/images/soul-sanctum-masthead-brown-gold.png?v=5';
       const filter = isDark ? fx.darkFilter : fx.lightFilter;
       const aura = isDark ? (fx.darkAura || '') : (fx.lightAura || '');
-      const crossFilter = isDark ? 'url(#sanctum-r09-dark)' : 'url(#sanctum-r09-light)';
+      const crossFilter = isDark ? 'url(#sanctum-vatican-cross-dark)' : 'url(#sanctum-vatican-cross-light)';
       const coreMarkup = fx.hasVaticanEntablatureCross
         ? \`
             <div class="wm-fx-wrap" style="position:relative">

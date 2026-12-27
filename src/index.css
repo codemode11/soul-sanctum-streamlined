@@ -4015,6 +4015,8 @@ svg.sanctum-doctors-icon:hover .sanctum-doctors-tome path {
 .wordmark-clip-cross-only {
   clip-path: inset(0 19.44% 0 72.33%);
 }
+.wordmark-fx-vatican-cross-light { filter: url(#sanctum-vatican-cross-light); }
+.wordmark-fx-vatican-cross-dark { filter: url(#sanctum-vatican-cross-dark); }
 
 
 

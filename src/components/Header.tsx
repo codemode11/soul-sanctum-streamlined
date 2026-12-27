@@ -421,7 +421,7 @@ export const Header: React.FC<HeaderProps> = ({
                             </span>
                             <span
                               aria-hidden="true"
-                              className={`pointer-events-none absolute inset-0 inline-flex items-center justify-center overflow-visible wordmark-fx-relief-deep-vatican-entablature-${surfaceKey}`}
+                              className={`pointer-events-none absolute inset-0 inline-flex items-center justify-center overflow-visible wordmark-fx-vatican-cross-${surfaceKey}`}
                             >
                               <img
                                 src={imgSrc}

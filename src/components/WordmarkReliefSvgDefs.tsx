@@ -2,6 +2,7 @@ import React from 'react';
 import {
   RELIEF_WORDMARK_STYLES,
   ReliefSurfacePipeline,
+  VATICAN_ENTABLATURE_CROSS_PIPELINES,
 } from '../data/wordmarkReliefDefs';
 
 const ReliefFilterNode: React.FC<{ pipeline: ReliefSurfacePipeline }> = ({ pipeline }) => {
@@ -129,6 +130,8 @@ export const WordmarkReliefSvgDefs: React.FC = React.memo(() => (
           <ReliefFilterNode pipeline={style.dark} />
         </React.Fragment>
       ))}
+      <ReliefFilterNode pipeline={VATICAN_ENTABLATURE_CROSS_PIPELINES.light} />
+      <ReliefFilterNode pipeline={VATICAN_ENTABLATURE_CROSS_PIPELINES.dark} />
     </defs>
   </svg>
 ));
