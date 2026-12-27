@@ -17,6 +17,7 @@ import {
   WORDMARK_EFFECT_STORAGE_KEY,
   WordmarkEffectSpec,
 } from '../data/wordmarkEffects';
+import { WordmarkReliefSvgDefs } from './WordmarkReliefSvgDefs';
 
 interface HeaderProps {
   currentDateStr: string;
@@ -211,6 +212,7 @@ export const Header: React.FC<HeaderProps> = ({
           ? 'text-white bg-[#23140B]/82 backdrop-blur-md lg:bg-transparent lg:backdrop-blur-none border-b border-amber-300/30 lg:border-b-0 flex-initial'
           : 'text-white bg-transparent flex-1 sm:flex-initial'
     }`}>
+      <WordmarkReliefSvgDefs />
       {/* Website Masthead */}
       <div className={`relative z-10 w-full mx-auto flex flex-col ${
         isLightEditorialMasthead

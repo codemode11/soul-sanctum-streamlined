@@ -5,6 +5,10 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import { fetchLiveHolyMassStreams } from './src/utils/holyMassLiveServer';
+import {
+  RELIEF_WORDMARK_STYLES,
+  renderWordmarkReliefSvgDefsHtml,
+} from './src/data/wordmarkReliefDefs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -75,6 +79,8 @@ import { getSaintForDate } from './src/data/saints';
 import {
   CATHOLIC_HISTORY_DATABASE,
   CATHOLIC_HISTORY_BY_MMDD,
+  CATHOLIC_HISTORY_CATEGORIES,
+  CATHOLIC_HISTORY_MONTHS,
   getCatholicHistoryForDate,
   searchCatholicHistory,
   buildDailyReelBrief,
@@ -5776,8 +5782,344 @@ app.get('/fatima-part-3-reel', (_req, res) => {
   res.redirect(302, '/fatima-part-3-miracle-of-the-sun-1917-eucharistic-miracle-reel');
 });
 
+registerStandaloneReelRoutes({
+  slug: 'bologna-bl-imelda-lambertini-1333-eucharistic-miracle-reel',
+  mp4Name: 'bologna-bl-imelda-lambertini-1333-eucharistic-miracle-reel.mp4',
+  posterName: 'bologna-bl-imelda-lambertini-1333-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Bologna-Bl-Imelda-Lambertini-1333-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Bologna-Bl-Imelda-Lambertini-1333-Cover.jpg',
+  pageTitle: 'Bologna, Italy (1333 AD) — Bl. Imelda Lambertini & the Levitating Host | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Bologna, Italy (1333) — Bl. Imelda Lambertini',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Wolfgang Amadeus Mozart’s <em>Ave Verum Corpus</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting eleven-year-old Dominican novice Blessed Imelda Lambertini in Bologna on the Vigil of the Ascension (May 12, 1333), when a luminous consecrated Host hovered in golden light above her head until the priest placed it upon her tongue and she died in pure Eucharistic ecstasy.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 3m 03s • 9.2 MB)',
+  ver: 2,
+  caption: `Bologna, Italy (May 12, 1333) — Blessed Imelda Lambertini & the Levitating Host
+
+Eleven-year-old Dominican novice Blessed Imelda Lambertini longed with tears to receive Jesus in Holy Communion, though local custom reserved First Communion for age twelve. On the Vigil of the Ascension in 1333, as she knelt weeping after Mass, a radiant consecrated Host floated from the tabernacle and hovered in golden light directly above her head.
+
+Recognizing heaven’s unmistakable answer, the priest took up the golden paten and placed the Bread of Angels upon her tongue—and kneeling in pure Eucharistic ecstasy with a radiant smile, she peacefully surrendered her soul to Christ. Confirmed as Blessed by Pope Leo XII (1826) and proclaimed Patroness of First Communicants by Pope St. Pius X, her incorrupt relics rest today at San Sigismondo in Bologna.
+
+Closing Prayer:
+Lord Jesus Christ, Who answered the childlike hunger of Blessed Imelda Lambertini with a luminous Host hovering in light, kindle in our hearts that same longing for Your Real Presence. Bless all children preparing for First Holy Communion, renew our awe before every tabernacle, and unite us to You forever in heaven. Amen.
+
+Music: Wolfgang Amadeus Mozart — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #BlImeldaLambertini #Bologna #FirstCommunion #AveVerumCorpus #RealPresence #Italy #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/imelda-lambertini-reel', (_req, res) => res.redirect(302, '/bologna-bl-imelda-lambertini-1333-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'florence-st-juliana-falconieri-1341-eucharistic-miracle-reel',
+  mp4Name: 'florence-st-juliana-falconieri-1341-eucharistic-miracle-reel.mp4',
+  posterName: 'florence-st-juliana-falconieri-1341-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Florence-St-Juliana-Falconieri-1341-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Florence-St-Juliana-Falconieri-1341-Cover.jpg',
+  pageTitle: 'Florence, Italy (1341 AD) — St. Juliana Falconieri & the Host Imprinted on Her Heart | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Florence, Italy (1341) — St. Juliana Falconieri',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>César Franck’s <em>Panis Angelicus</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling St. Juliana Falconieri, foundress of the Servite Third Order Sisters in Florence, who in June 1341 was unable to swallow Holy Viaticum; when the priest laid the consecrated Host on a linen corporal over her chest, it miraculously vanished into her heart, leaving a visible seal of the Host and Crucifixion etched upon her flesh.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 09s • 7.1 MB)',
+  ver: 1,
+  caption: `Florence, Italy (June 19, 1341) — St. Juliana Falconieri & the Host Imprinted Upon Her Heart
+
+In June 1341, seventy-year-old Saint Juliana Falconieri, foundress of the Servite Third Order Sisters, lay dying in Florence unable to swallow even a drop of water or receive Holy Viaticum. Longing to adore her Savior one final time, she begged the priest to spread a clean linen corporal over her chest and rest the consecrated Host upon it.
+
+Before the astonished eyes of the priest and sisters, the Sacred Host vanished straight into her chest—and whispering the Name of Jesus, she died in radiant peace. Preparing her body for burial, the sisters found an unmistakable purple seal over her heart bearing the circular form of the Host and the crucified Christ. Canonized by Pope Clement XII in 1737, her shrine stands at Santissima Annunziata in Florence.
+
+Closing Prayer:
+Lord Jesus Christ, Bridegroom of souls, Who miraculously entered the heart of Saint Juliana Falconieri and sealed her flesh with the sign of Your Passion, come dwell within us today. Strengthen the sick and dying who hunger for Holy Viaticum, and keep Your Eucharistic love imprinted upon our hearts forever. Amen.
+
+Music: César Franck — Panis Angelicus
+
+#EucharisticMiraclesOfTheWorld #StJulianaFalconieri #Florence #MiraculousCommunion #PanisAngelicus #RealPresence #Italy #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/juliana-falconieri-reel', (_req, res) => res.redirect(302, '/florence-st-juliana-falconieri-1341-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'muro-lucano-st-gerard-majella-1733-eucharistic-miracle-reel',
+  mp4Name: 'muro-lucano-st-gerard-majella-1733-eucharistic-miracle-reel.mp4',
+  posterName: 'muro-lucano-st-gerard-majella-1733-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Muro-Lucano-St-Gerard-Majella-1733-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Muro-Lucano-St-Gerard-Majella-1733-Cover.jpg',
+  pageTitle: 'Muro Lucano, Italy (1733 AD) — St. Gerard Majella Fed by Archangel Michael | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Muro Lucano, Italy (1733) — St. Gerard Majella',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>J. S. Bach’s <em>Jesu, Joy of Man’s Desiring</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting eight-year-old Gerard Majella turned away from the Communion rail in Muro Lucano for being too young, until St. Michael the Archangel descended in celestial light that very night to place a consecrated Host upon his tongue.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 54s • 6.2 MB)',
+  ver: 2,
+  caption: `Muro Lucano, Italy (1733 AD) — St. Gerard Majella & Communion Brought by St. Michael the Archangel
+
+In the mountain town of Muro Lucano in southern Italy, young Gerard Majella spent every spare hour kneeling before the quiet tabernacle. Yearning for Holy Communion at age eight, he approached the altar rail only to be gently turned away by the priest as too young.
+
+That very night, as the child wept in longing for his Savior, Saint Michael the Archangel appeared in dazzling heavenly light and placed a gleaming consecrated Host directly upon Gerard’s tongue—kindling a lifelong Eucharistic fire. Joining the Redemptorists of St. Alphonsus Liguori and canonized by Pope St. Pius X in 1904, he is honored worldwide as patron of mothers, unborn children, and families.
+
+Closing Prayer:
+Lord Jesus Christ, Who sent Saint Michael the Archangel to nourish the pure longing of young Saint Gerard Majella with the Bread of Heaven, deepen our hunger for Holy Communion. Protect expectant mothers, bless every family, and guard our faith in Your living Presence upon every altar, now and forever. Amen.
+
+Music: Johann Sebastian Bach — Jesu, Joy of Man’s Desiring
+
+#EucharisticMiraclesOfTheWorld #StGerardMajella #StMichaelTheArchangel #MuroLucano #JesuJoyOfMansDesiring #RealPresence #Italy #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/gerard-majella-reel', (_req, res) => res.redirect(302, '/muro-lucano-st-gerard-majella-1733-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'villarreal-st-paschal-baylon-1592-eucharistic-miracle-reel',
+  mp4Name: 'villarreal-st-paschal-baylon-1592-eucharistic-miracle-reel.mp4',
+  posterName: 'villarreal-st-paschal-baylon-1592-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Villarreal-St-Paschal-Baylon-1592-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Villarreal-St-Paschal-Baylon-1592-Cover.jpg',
+  pageTitle: 'Villarreal, Spain (1592 AD) — St. Paschal Baylón & Eyes Opened at the Elevation | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Villarreal, Spain (1592) — St. Paschal Baylón',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gabriel Fauré’s <em>Cantique de Jean Racine</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling humble Spanish Franciscan doorkeeper St. Paschal Baylón, who died on Pentecost Sunday 1592 at the bells of the Elevation and whose lifeless eyes opened twice inside his coffin during his Requiem Mass to adore the Elevated Host and Chalice.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 05s • 7.0 MB)',
+  ver: 1,
+  caption: `Villarreal, Spain (May 17, 1592) — St. Paschal Baylón & Eyes Opened Twice at the Elevation
+
+Humble Aragonese shepherd and Franciscan lay brother Saint Paschal Baylón spent entire nights kneeling motionless before the tabernacle, defending the Real Presence even under violent attack. He died peacefully on Pentecost Sunday, May 17, 1592, at the exact moment the sanctuary bells sounded for the Elevation at High Mass.
+
+During his Requiem Mass in Villarreal, before a packed congregation, his lifeless eyes suddenly opened wide to gaze in serene adoration at the Elevated Host—and opened a second time at the Elevation of the Chalice. Canonized by Pope Alexander VIII in 1690, he was proclaimed Heavenly Patron of all Eucharistic Congresses by Pope Leo XIII in 1897.
+
+Closing Prayer:
+Lord Jesus Christ, True Body and True Blood lifted high upon our altars, Who granted Saint Paschal Baylón the grace to gaze upon Your Elevated Host even in death, open the eyes of our souls in faith. Bless Eucharistic Congresses throughout the world and draw every parish into joyful adoration of Your Real Presence. Amen.
+
+Music: Gabriel Fauré — Cantique de Jean Racine
+
+#EucharisticMiraclesOfTheWorld #StPaschalBaylon #Villarreal #EucharisticCongresses #CantiqueDeJeanRacine #RealPresence #Spain #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/paschal-baylon-reel', (_req, res) => res.redirect(302, '/villarreal-st-paschal-baylon-1592-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'helfta-st-gertrude-1281-eucharistic-miracle-reel',
+  mp4Name: 'helfta-st-gertrude-1281-eucharistic-miracle-reel.mp4',
+  posterName: 'helfta-st-gertrude-1281-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Helfta-St-Gertrude-the-Great-1281-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Helfta-St-Gertrude-the-Great-1281-Cover.jpg',
+  pageTitle: 'Helfta, Germany (1281 AD) — St. Gertrude the Great & the Eucharistic Sacred Heart | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Helfta, Germany (1281) — St. Gertrude the Great',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Traditional Catholic Benediction <em>O Salutaris Hostia</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting the liturgical and Eucharistic visions of St. Gertrude the Great at Helfta Abbey in Saxony, who beheld Christ offering His luminous Sacred Heart from the altar during the Elevation of the Host and recorded these graces in <em>The Herald of Divine Love</em>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 02s • 6.7 MB)',
+  ver: 2,
+  caption: `Helfta Abbey, Germany (1281 AD) — St. Gertrude the Great & Eucharistic Visions of the Sacred Heart
+
+Raised in the Benedictine-Cistercian monastery of Helfta in Saxony, young Gertrude experienced a decisive encounter with Christ on January 27, 1281 that drew her heart forever into the living mystery of Holy Mass. Again and again during the Elevation of the Host, she beheld the Lord offering His radiant Sacred Heart from the altar, pouring mercy upon sinners and the holy souls in Purgatory.
+
+Alongside St. Mechtilde of Hackeborn, she recorded these Scripture-rooted visions in The Herald of Divine Love—pioneering devotion to the Sacred Heart four centuries before Paray-le-Monial. Honored with the rare title “the Great” by Pope Innocent XI in 1677, she remains a luminous witness in St. Carlo Acutis’s exhibition.
+
+Closing Prayer:
+Lord Jesus Christ, Fountain of Divine Love, Who unveiled the treasures of Your Sacred Heart to Saint Gertrude the Great during the Holy Sacrifice of the Mass, cleanse and inflame our hearts today. Have mercy on sinners and the faithful departed, and unite us to Your Eucharistic Heart, now and forever. Amen.
+
+Music: Traditional Catholic Benediction — O Salutaris Hostia
+
+#EucharisticMiraclesOfTheWorld #StGertrudeTheGreat #Helfta #SacredHeart #OSalutarisHostia #RealPresence #Germany #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/gertrude-helfta-reel', (_req, res) => res.redirect(302, '/helfta-st-gertrude-1281-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'paris-st-peter-julian-eymard-1856-eucharistic-miracle-reel',
+  mp4Name: 'paris-st-peter-julian-eymard-1856-eucharistic-miracle-reel.mp4',
+  posterName: 'paris-st-peter-julian-eymard-1856-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Paris-St-Peter-Julian-Eymard-1856-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Paris-St-Peter-Julian-Eymard-1856-Cover.jpg',
+  pageTitle: 'Paris, France (1856 AD) — St. Peter Julian Eymard & Perpetual Adoration | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Paris, France (1856) — St. Peter Julian Eymard',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>J. S. Bach’s <em>Air on the G String</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling St. Peter Julian Eymard’s decisive Eucharistic calling at Notre-Dame de Fourvière (1851), his founding of the Congregation of the Blessed Sacrament in Paris (1856), and his canonization during Vatican II as the Apostle of Perpetual Eucharistic Adoration.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 06s • 7.1 MB)',
+  ver: 1,
+  caption: `Paris, France (May 13, 1856) — St. Peter Julian Eymard: Apostle of Perpetual Eucharistic Adoration
+
+Praying at the Marian shrine of Notre-Dame de Fourvière in Lyon on January 21, 1851, Father Peter Julian Eymard received an unmistakable interior calling: every true renewal of the Church and society must begin before Jesus Christ enthroned in the Most Blessed Sacrament.
+
+On May 13, 1856 in Paris, he founded the Congregation of the Blessed Sacrament (and later the Servants of the Blessed Sacrament) to establish solemn, perpetual Eucharistic Adoration and prepare workers and youth for First Communion, proclaiming: “The Eucharist is the life of the people.” Canonized by Pope St. John XXIII at Vatican II on December 9, 1962, his legacy fuels perpetual adoration chapels on every continent.
+
+Closing Prayer:
+Lord Jesus Christ, King of Love enthroned in the Most Blessed Sacrament, Who raised up Saint Peter Julian Eymard to awaken the world to Perpetual Adoration, draw every parish to kneel before You. Renew the Church through the fire of the Eucharist and make our hearts living monstrances of Your grace, now and forever. Amen.
+
+Music: Johann Sebastian Bach — Air on the G String
+
+#EucharisticMiraclesOfTheWorld #StPeterJulianEymard #PerpetualAdoration #Paris #AirOnTheGString #RealPresence #France #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/peter-julian-eymard-reel', (_req, res) => res.redirect(302, '/paris-st-peter-julian-eymard-1856-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'rome-st-tarcisius-257-eucharistic-miracle-reel',
+  mp4Name: 'rome-st-tarcisius-257-eucharistic-miracle-reel.mp4',
+  posterName: 'rome-st-tarcisius-257-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Rome-St-Tarcisius-257-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Rome-St-Tarcisius-257-Cover.jpg',
+  pageTitle: 'Rome, Italy (c. 257 AD) — St. Tarcisius, Boy Martyr of the Eucharist | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Rome, Italy (c. 257) — St. Tarcisius',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Wolfgang Amadeus Mozart’s <em>Ave Verum Corpus</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting twelve-year-old Roman acolyte St. Tarcisius carrying the Blessed Sacrament from the Catacombs of St. Callixtus to condemned Christian prisoners during Emperor Valerian’s persecution, choosing martyrdom on the Appian Way rather than surrender Jesus while the Sacred Hosts miraculously vanished from pagan hands.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 59s • 6.2 MB)',
+  ver: 1,
+  caption: `Rome, Italy (c. 257 AD) — St. Tarcisius, Boy Martyr of the Most Holy Eucharist
+
+During Emperor Valerian’s fierce persecution of the Church in Rome, Christians gathered secretly in the Catacombs of St. Callixtus for Holy Mass. When condemned prisoners awaited execution without Viaticum, twelve-year-old acolyte Saint Tarcisius stepped forward to carry the consecrated Hosts hidden against his heart.
+
+Stopped by a hostile pagan mob on the Appian Way, he clasped the linen-wrapped Blessed Sacrament tightly to his chest and endured blows and stones unto death rather than surrender Christ—and when pagan hands pried open his lifeless fingers, the Sacred Hosts had miraculously vanished from profanation. Honored in marble verse by Pope St. Damasus, he is revered worldwide as Patron of Altar Servers and First Communicants.
+
+Closing Prayer:
+Lord Jesus Christ, Who gave young Saint Tarcisius heroic courage to guard Your Eucharistic Body even unto death, strengthen our reverence at every Mass. Bless all altar servers and young people, and teach us to carry You faithfully in our hearts, now and forever. Amen.
+
+Music: Wolfgang Amadeus Mozart — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #StTarcisius #Rome #AltarServers #AveVerumCorpus #RealPresence #Italy #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/tarcisius-reel', (_req, res) => res.redirect(302, '/rome-st-tarcisius-257-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'bagnoregio-st-bonaventure-1260-eucharistic-miracle-reel',
+  mp4Name: 'bagnoregio-st-bonaventure-1260-eucharistic-miracle-reel.mp4',
+  posterName: 'bagnoregio-st-bonaventure-1260-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Bagnoregio-St-Bonaventure-1260-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Bagnoregio-St-Bonaventure-1260-Cover.jpg',
+  pageTitle: 'Bagnoregio & Paris (1260s AD) — St. Bonaventure & the Angelic Communion | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Bagnoregio & Paris (1260s) — St. Bonaventure',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Traditional Chant <em>Pange Lingua Gloriosi</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting Franciscan theologian and Seraphic Doctor St. Bonaventure holding back from Communion out of profound awe during Mass until a luminous fragment of the consecrated Host detached from the priest’s hands and was borne by an angel directly onto his tongue.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 55s • 6.3 MB)',
+  ver: 1,
+  caption: `Bagnoregio & Paris (1260s AD) — St. Bonaventure & the Angelic Communion
+
+Born in Bagnoregio, Italy and healed as a child through the prayers of St. Francis of Assisi, Saint Bonaventure felt such overwhelming awe before the Most Blessed Sacrament that during Holy Mass he often refrained from approaching the altar rail, believing himself unworthy to receive his Lord.
+
+One day, as he knelt in silent tears meditating on the Passion during the fraction of the Host, a luminous fragment detached from the consecrated Host in the priest’s hands, was borne swiftly through the sanctuary by an angel, and was placed gently upon Bonaventure’s tongue. Proclaimed the Seraphic Doctor of the Church, he taught that we approach Communion not because we are worthy, but precisely because we are poor and in need of the Divine Physician.
+
+Closing Prayer:
+Lord Jesus Christ, Who honored the deep humility of Saint Bonaventure by sending an angel to place Your Sacred Body upon his tongue, purify our consciences and inflame our longing. Never let fear keep us from Your mercy, but unite us to Yourself in every Holy Communion, now and forever. Amen.
+
+Music: Traditional Chant — Pange Lingua Gloriosi
+
+#EucharisticMiraclesOfTheWorld #StBonaventure #SeraphicDoctor #PangeLingua #RealPresence #Italy #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/bonaventure-reel', (_req, res) => res.redirect(302, '/bagnoregio-st-bonaventure-1260-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'genoa-st-catherine-1474-eucharistic-miracle-reel',
+  mp4Name: 'genoa-st-catherine-1474-eucharistic-miracle-reel.mp4',
+  posterName: 'genoa-st-catherine-1474-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Genoa-St-Catherine-1474-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Genoa-St-Catherine-1474-Cover.jpg',
+  pageTitle: 'Genoa, Italy (1474 AD) — St. Catherine of Genoa & the Eucharistic Fast | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Genoa, Italy (1474) — St. Catherine of Genoa',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>César Franck’s <em>Panis Angelicus</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling fifteenth-century mystic and Pammatone Hospital director St. Catherine of Genoa, who received daily Holy Communion for thirty-five years and for twenty-three consecutive Lents and Advents lived solely on the consecrated Host and water while nursing plague victims.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 06s • 7.1 MB)',
+  ver: 1,
+  caption: `Genoa, Italy (1474 AD) — St. Catherine of Genoa & Twenty-Three Years of Eucharistic Fasting
+
+After a profound conversion in 1473, Genoese noblewoman Catherine Fieschi Adorno devoted her life to the poorest sick and plague victims at Genoa’s great Pammatone Hospital, eventually serving as its director. In an era when laypeople rarely received Communion, she received Jesus daily for thirty-five years.
+
+For twenty-three consecutive Lents and Advents, she took no earthly food whatsoever—subsisting solely on the consecrated Host and a sip of water while maintaining tireless strength and joyful charity among the suffering. Canonized by Pope Clement XII in 1737, her life in St. Carlo Acutis’s exhibition shows that true Eucharistic adoration overflows into sacrificial mercy.
+
+Closing Prayer:
+Lord Jesus Christ, True Food of eternal life, Who sustained Saint Catherine of Genoa through twenty-three years of miraculous fasting by Your Real Presence alone, set our hearts ablaze with charity. Strengthen all who care for the sick and dying, and make the Holy Eucharist our daily strength, now and forever. Amen.
+
+Music: César Franck — Panis Angelicus
+
+#EucharisticMiraclesOfTheWorld #StCatherineOfGenoa #Genoa #PanisAngelicus #RealPresence #Italy #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/catherine-genoa-reel', (_req, res) => res.redirect(302, '/genoa-st-catherine-1474-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'avila-st-teresa-1562-eucharistic-miracle-reel',
+  mp4Name: 'avila-st-teresa-1562-eucharistic-miracle-reel.mp4',
+  posterName: 'avila-st-teresa-1562-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Avila-St-Teresa-1562-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Avila-St-Teresa-1562-Cover.jpg',
+  pageTitle: 'Ávila, Spain (1562 AD) — St. Teresa of Ávila & Visions of the Living Host | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Ávila, Spain (1562) — St. Teresa of Ávila',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gabriel Fauré’s <em>Cantique de Jean Racine</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling Carmelite reformer and first female Doctor of the Church St. Teresa of Ávila, who beheld Christ’s glorified majesty within the consecrated Host and was lifted in ecstatic rapture during Holy Communion.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 56s • 6.2 MB)',
+  ver: 1,
+  caption: `Ávila, Spain (1562 AD) — St. Teresa of Ávila & Visions of the Living Host
+
+Founding the reformed Carmelite Monastery of Saint Joseph in Ávila in 1562, Saint Teresa sought above all to build silent houses of prayer around the tabernacle. Again and again during Holy Mass, she beheld the glorified majesty of Jesus Christ vividly present within the consecrated Host, her face shining with heavenly light and her body lifted in ecstatic rapture at Holy Communion.
+
+Canonized in 1622 and proclaimed the Church’s first female Doctor by Pope St. Paul VI in 1970, her immortal works—The Interior Castle and The Way of Perfection—remind every believer that the tabernacle is our closest meeting place with the Divine Friend Who alone suffices.
+
+Closing Prayer:
+Lord Jesus Christ, Divine Friend Who unveiled Your radiant majesty in the Blessed Sacrament to Saint Teresa of Ávila, quiet our restless hearts before Your altar. Teach us to converse with You in loving silence and trust forever that God alone suffices, now and unto eternity. Amen.
+
+Music: Gabriel Fauré — Cantique de Jean Racine
+
+#EucharisticMiraclesOfTheWorld #StTeresaOfAvila #Avila #DoctorOfTheChurch #CantiqueDeJeanRacine #RealPresence #Spain #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/teresa-avila-reel', (_req, res) => res.redirect(302, '/avila-st-teresa-1562-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'ars-st-john-vianney-1824-eucharistic-miracle-reel',
+  mp4Name: 'ars-st-john-vianney-1824-eucharistic-miracle-reel.mp4',
+  posterName: 'ars-st-john-vianney-1824-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Ars-St-John-Vianney-1824-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Ars-St-John-Vianney-1824-Cover.jpg',
+  pageTitle: 'Ars, France (1824–1859) — St. John Vianney, Curé of Ars & the Tabernacle | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Ars, France (1824) — St. John Vianney',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>J. S. Bach’s <em>Jesu, Joy of Man’s Desiring</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting how the humble Curé of Ars wept with joy pointing to the tabernacle (“He is there!”), celebrated the simple farmer’s silent prayer (“I look at Him, and He looks at me”), and drew up to 100,000 pilgrims a year back to Confession and Holy Mass.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 57s • 6.6 MB)',
+  ver: 1,
+  caption: `Ars, France (1824–1859) — St. John Vianney, Curé of Ars & the Living Tabernacle
+
+Arriving in the neglected post-Revolutionary village of Ars, humble priest Saint John Vianney spent long hours of the night kneeling motionless before the tabernacle, weeping with joy and telling his people with childlike wonder: “He is there!”
+
+When he asked an elderly farmer what he prayed during silent hours before the altar, the peasant answered: “I look at Him, and He looks at me.” That pure Eucharistic gaze turned Ars into a lighthouse of grace drawing up to 100,000 pilgrims a year to Confession and Mass. Canonized in 1925 and named Patron of all Parish Priests by Pope Pius XI, he reminds every parish that renewal begins at the altar.
+
+Closing Prayer:
+Lord Jesus Christ, Eternal High Priest, Who filled Saint John Vianney with burning devotion to Your Real Presence in the tabernacle of Ars, sanctify all priests throughout the world. Draw lukewarm hearts back to Confession and Holy Mass, and grant us the quiet joy of looking upon You as You look upon us. Amen.
+
+Music: Johann Sebastian Bach — Jesu, Joy of Man’s Desiring
+
+#EucharisticMiraclesOfTheWorld #StJohnVianney #CureOfArs #Ars #JesuJoyOfMansDesiring #RealPresence #France #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/john-vianney-reel', (_req, res) => res.redirect(302, '/ars-st-john-vianney-1824-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'lucca-st-gemma-galgani-1900-eucharistic-miracle-reel',
+  mp4Name: 'lucca-st-gemma-galgani-1900-eucharistic-miracle-reel.mp4',
+  posterName: 'lucca-st-gemma-galgani-1900-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Lucca-St-Gemma-Galgani-1900-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Lucca-St-Gemma-Galgani-1900-Cover.jpg',
+  pageTitle: 'Lucca, Italy (1900 AD) — St. Gemma Galgani & Eucharistic Ecstasy | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Lucca, Italy (1900) — St. Gemma Galgani',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>J. S. Bach’s <em>Air on the G String</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling young Tuscan lay mystic St. Gemma Galgani, “the Flower of Lucca,” whose heart burned with tangible supernatural fire at Holy Communion and who lived a hidden martyrdom of Eucharistic love before dying on Holy Saturday 1903 at age twenty-five.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 03s • 6.3 MB)',
+  ver: 1,
+  caption: `Lucca, Italy (1900 AD) — St. Gemma Galgani, the Flower of Lucca & Eucharistic Ecstasy
+
+In the walled Tuscan city of Lucca at the dawn of the twentieth century, twenty-year-old orphaned laywoman Saint Gemma Galgani counted every hour until morning Mass. Witnessed by her spiritual director and the Giannini family, she entered profound Eucharistic ecstasies at Holy Communion, her chest burning with tangible supernatural fire as she offered every suffering in reparation for sinners.
+
+Prevented by illness from entering a Passionist cloister, she lived heroic holiness in ordinary lay life and died peacefully on Holy Saturday, April 11, 1903, at age twenty-five. Canonized by Pope Pius XII in 1940, her testimony in St. Carlo Acutis’s exhibition calls every young Catholic to ardent love for Jesus in the Blessed Sacrament.
+
+Closing Prayer:
+Lord Jesus Christ, Crucified and Risen in the Most Blessed Sacrament, Who enflamed the young heart of Saint Gemma Galgani with tender love for Your Passion and Eucharist, heal our coldness today. Teach us to unite our daily crosses to Your altar and long for You above all earthly things, now and forever. Amen.
+
+Music: Johann Sebastian Bach — Air on the G String
+
+#EucharisticMiraclesOfTheWorld #StGemmaGalgani #Lucca #AirOnTheGString #RealPresence #Italy #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/gemma-galgani-reel', (_req, res) => res.redirect(302, '/lucca-st-gemma-galgani-1900-eucharistic-miracle-reel'));
+
 app.get('/eucharistic-miracles-reels', (_req, res) => {
   const allItems = [
+    { slug: 'lucca-st-gemma-galgani-1900-eucharistic-miracle-reel', title: 'Lucca, Italy (1900 AD)', sub: 'St. Gemma Galgani • Bach Air on the G String', poster: '/downloads/lucca-st-gemma-galgani-1900-eucharistic-miracle-poster.jpg?v=1', mp4File: 'lucca-st-gemma-galgani-1900-eucharistic-miracle-reel.mp4', meta: '2m 03s • 6.3 MB' },
+    { slug: 'ars-st-john-vianney-1824-eucharistic-miracle-reel', title: 'Ars, France (1824–1859)', sub: 'St. John Vianney • Bach Jesu, Joy of Man’s Desiring', poster: '/downloads/ars-st-john-vianney-1824-eucharistic-miracle-poster.jpg?v=1', mp4File: 'ars-st-john-vianney-1824-eucharistic-miracle-reel.mp4', meta: '1m 57s • 6.6 MB' },
+    { slug: 'avila-st-teresa-1562-eucharistic-miracle-reel', title: 'Ávila, Spain (1562 AD)', sub: 'St. Teresa of Ávila • Fauré Cantique de Jean Racine', poster: '/downloads/avila-st-teresa-1562-eucharistic-miracle-poster.jpg?v=1', mp4File: 'avila-st-teresa-1562-eucharistic-miracle-reel.mp4', meta: '1m 56s • 6.2 MB' },
+    { slug: 'genoa-st-catherine-1474-eucharistic-miracle-reel', title: 'Genoa, Italy (1474 AD)', sub: 'St. Catherine of Genoa • Franck Panis Angelicus', poster: '/downloads/genoa-st-catherine-1474-eucharistic-miracle-poster.jpg?v=1', mp4File: 'genoa-st-catherine-1474-eucharistic-miracle-reel.mp4', meta: '2m 06s • 7.1 MB' },
+    { slug: 'bagnoregio-st-bonaventure-1260-eucharistic-miracle-reel', title: 'Bagnoregio & Paris (1260s AD)', sub: 'St. Bonaventure • Pange Lingua Gloriosi', poster: '/downloads/bagnoregio-st-bonaventure-1260-eucharistic-miracle-poster.jpg?v=1', mp4File: 'bagnoregio-st-bonaventure-1260-eucharistic-miracle-reel.mp4', meta: '1m 55s • 6.3 MB' },
+    { slug: 'rome-st-tarcisius-257-eucharistic-miracle-reel', title: 'Rome, Italy (c. 257 AD)', sub: 'St. Tarcisius • Mozart Ave Verum Corpus', poster: '/downloads/rome-st-tarcisius-257-eucharistic-miracle-poster.jpg?v=1', mp4File: 'rome-st-tarcisius-257-eucharistic-miracle-reel.mp4', meta: '1m 59s • 6.2 MB' },
+    { slug: 'paris-st-peter-julian-eymard-1856-eucharistic-miracle-reel', title: 'Paris, France (1856 AD)', sub: 'St. Peter Julian Eymard • Bach Air on the G String', poster: '/downloads/paris-st-peter-julian-eymard-1856-eucharistic-miracle-poster.jpg?v=1', mp4File: 'paris-st-peter-julian-eymard-1856-eucharistic-miracle-reel.mp4', meta: '2m 06s • 7.1 MB' },
+    { slug: 'helfta-st-gertrude-1281-eucharistic-miracle-reel', title: 'Helfta, Germany (1281 AD)', sub: 'St. Gertrude the Great • O Salutaris Hostia', poster: '/downloads/helfta-st-gertrude-1281-eucharistic-miracle-poster.jpg?v=2', mp4File: 'helfta-st-gertrude-1281-eucharistic-miracle-reel.mp4', meta: '2m 02s • 6.7 MB' },
+    { slug: 'villarreal-st-paschal-baylon-1592-eucharistic-miracle-reel', title: 'Villarreal, Spain (1592 AD)', sub: 'St. Paschal Baylón • Fauré Cantique de Jean Racine', poster: '/downloads/villarreal-st-paschal-baylon-1592-eucharistic-miracle-poster.jpg?v=1', mp4File: 'villarreal-st-paschal-baylon-1592-eucharistic-miracle-reel.mp4', meta: '2m 05s • 7.0 MB' },
+    { slug: 'muro-lucano-st-gerard-majella-1733-eucharistic-miracle-reel', title: 'Muro Lucano, Italy (1733 AD)', sub: 'St. Gerard Majella • Bach Jesu, Joy of Man’s Desiring', poster: '/downloads/muro-lucano-st-gerard-majella-1733-eucharistic-miracle-poster.jpg?v=2', mp4File: 'muro-lucano-st-gerard-majella-1733-eucharistic-miracle-reel.mp4', meta: '1m 54s • 6.2 MB' },
+    { slug: 'florence-st-juliana-falconieri-1341-eucharistic-miracle-reel', title: 'Florence, Italy (1341 AD)', sub: 'St. Juliana Falconieri • Franck Panis Angelicus', poster: '/downloads/florence-st-juliana-falconieri-1341-eucharistic-miracle-poster.jpg?v=1', mp4File: 'florence-st-juliana-falconieri-1341-eucharistic-miracle-reel.mp4', meta: '2m 09s • 7.1 MB' },
+    { slug: 'bologna-bl-imelda-lambertini-1333-eucharistic-miracle-reel', title: 'Bologna, Italy (1333 AD)', sub: 'Bl. Imelda Lambertini • Mozart Ave Verum Corpus', poster: '/downloads/bologna-bl-imelda-lambertini-1333-eucharistic-miracle-poster.jpg?v=2', mp4File: 'bologna-bl-imelda-lambertini-1333-eucharistic-miracle-reel.mp4', meta: '3m 03s • 9.2 MB' },
     { slug: 'fatima-part-3-miracle-of-the-sun-1917-eucharistic-miracle-reel', title: 'Fátima, Portugal (Part III, 1917)', sub: 'Miracle of the Sun • Bach Air on the G String', poster: '/downloads/fatima-part-3-miracle-of-the-sun-1917-eucharistic-miracle-poster.jpg?v=1', mp4File: 'fatima-part-3-miracle-of-the-sun-1917-eucharistic-miracle-reel.mp4', meta: '1m 47s • 6.7 MB' },
     { slug: 'fatima-part-1-angel-reparation-1916-eucharistic-miracle-reel', title: 'Fátima, Portugal (Part I, 1916)', sub: 'Angel Teaches Reparation • Bruckner Locus Iste', poster: '/downloads/fatima-part-1-angel-reparation-1916-eucharistic-miracle-poster.jpg?v=1', mp4File: 'fatima-part-1-angel-reparation-1916-eucharistic-miracle-reel.mp4', meta: '1m 43s • 6.9 MB' },
     { slug: 'st-peter-damian-11th-century-eucharistic-miracle-reel', title: 'St. Peter Damian, Italy (11th Century)', sub: 'Divided Host of Flesh & Bread • Mozart Ave Verum Corpus', poster: '/downloads/st-peter-damian-11th-century-eucharistic-miracle-poster.jpg?v=1', mp4File: 'st-peter-damian-11th-century-eucharistic-miracle-reel.mp4', meta: '1m 40s • 5.9 MB' },
@@ -5959,6 +6301,7 @@ app.get('/eucharistic-miracles-reels', (_req, res) => {
   <p class="lead">Individual documentary reels inspired by Saint Carlo Acutis’s international exhibition—featuring museum masterpieces, moderate contemplative narration, sacred classical music, and a closing Eucharistic prayer.</p>
   <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
     <a class="btn" href="/saint-of-the-day-reels">Saint of the Day (Jan 1–Dec 31)</a>
+    <a class="btn" href="/this-day-in-catholic-history-reels">This Day in Catholic History (366 Days)</a>
     <a class="btn" href="/saint-quotes-reels">Wisdom of the Saints</a>
   </div>
 </header>
@@ -6411,6 +6754,7 @@ app.get('/wordmark-lab', (_req, res) => {
           <button type="button" id="btnLight" class="active">Light Broadsheet</button>
           <button type="button" id="btnDark">Dark Sanctuary</button>
         </div>
+        <a href="/masthead-relief-styles" class="btn">10 Relief Styles (R01–R10)</a>
         <button type="button" id="btnReset" class="btn">Reset to Active (5+7)</button>
         <button type="button" id="btnApplyLive" class="btn primary">Preview Selected on Live Homepage →</button>
       </div>
@@ -6444,17 +6788,15 @@ app.get('/wordmark-lab', (_req, res) => {
   </main>
 
   <script>
-    const STORAGE_KEY = 'sanctum_wordmark_effect_v2';
-    const DEFAULT_ID = 'carved-velvet-indigo';
+    const STORAGE_KEY = 'sanctum_wordmark_effect_v3';
+    const DEFAULT_ID = 'deep-royal-relief';
     const EFFECTS = [
       // Batch 2 (13–24 · Strictly Static, Zero Animations)
       {
-        batch: 2, id: 'deep-royal-relief', index: '13', name: 'Deep Royal Relief', category: 'Refined 5+7 · Tighter Carved Depth',
-        description: 'Refines your current 5+7 treatment with a sharper chisel highlight, a deeper obsidian-indigo contact shadow, and a tighter royal-violet aura.',
-        lightFilter: 'drop-shadow(0 -1px 0 rgba(255,255,255,0.98)) drop-shadow(0 1.5px 0.8px rgba(20,17,48,0.44)) drop-shadow(0 3px 5px rgba(26,23,59,0.16)) drop-shadow(0 0 11px rgba(67,50,130,0.22))',
-        darkFilter: 'drop-shadow(0 -1px 0 rgba(255,246,222,0.42)) drop-shadow(0 2.5px 1.5px rgba(0,0,0,0.98)) drop-shadow(0 0 12px rgba(155,132,248,0.38))',
-        lightAura: 'radial-gradient(ellipse 62% 56% at 50% 52%, rgba(55,41,115,0.12) 0%, rgba(88,74,128,0.05) 54%, transparent 76%)',
-        darkAura: 'radial-gradient(ellipse 64% 58% at 50% 52%, rgba(129,108,230,0.28) 0%, rgba(55,34,122,0.14) 55%, transparent 78%)'
+        batch: 2, id: 'deep-royal-relief', index: '13', name: 'Deep Royal Relief', category: 'Carved Depth · Active (No Indigo Blur)',
+        description: 'Sharp upper chisel highlight, deep sculpted contact shadow, and clean architectural depth with zero indigo aura or outer blur.',
+        lightFilter: 'drop-shadow(0 -1px 0 rgba(255,255,255,0.98)) drop-shadow(0 1.5px 0.8px rgba(36,20,11,0.44)) drop-shadow(0 3px 5px rgba(36,20,11,0.18))',
+        darkFilter: 'drop-shadow(0 -1px 0 rgba(255,246,222,0.42)) drop-shadow(0 2.5px 1.5px rgba(0,0,0,0.98)) drop-shadow(0 4px 10px rgba(0,0,0,0.72))'
       },
       {
         batch: 2, id: 'gold-indigo-split-aura', index: '14', name: 'Antique Gold & Indigo Split Aura', category: 'Dual-Zone Halo · Cross & Lettering',
@@ -6742,6 +7084,746 @@ app.get('/wordmark-lab', (_req, res) => {
 </html>`);
 });
 
+app.get(['/masthead-relief-styles', '/relief-styles', '/masthead-reliefs'], (_req, res) => {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+
+  const svgDefsHtml = renderWordmarkReliefSvgDefsHtml();
+  const stylesJson = JSON.stringify(
+    RELIEF_WORDMARK_STYLES.map((s) => ({
+      id: s.id,
+      index: s.index,
+      name: s.name,
+      depth: s.depth,
+      depthLabel: s.depthLabel,
+      category: s.category,
+      projectionMetric: s.projectionMetric,
+      description: s.description,
+      lightFilterId: s.light.filterId,
+      darkFilterId: s.dark.filterId,
+    }))
+  );
+
+  res.send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soul Sanctum — Ten Masthead Relief Styles (Shallow &amp; Deep)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #F7F4ED;
+      --paper: #FFFFFF;
+      --plinth-light: #F3EEE3;
+      --plinth-dark: #14100D;
+      --ink: #2C1A10;
+      --muted: #6A584C;
+      --gold: #9A7024;
+      --gold-bright: #D6AD50;
+      --rule: #E3DACB;
+      --rule-soft: #EFEAE0;
+      --stage-bg: #F6F2E9;
+      --stage-ink: #2C1A10;
+      --stage-gold: #946A20;
+      --stage-rule: #E2D9C9;
+    }
+    body.dark-stage {
+      --stage-bg: #14100D;
+      --stage-ink: #F5EFE4;
+      --stage-gold: #D9B152;
+      --stage-rule: rgba(217, 177, 82, 0.22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: 'Lora', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Museum Studio Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 244, 237, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-col {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      white-space: nowrap;
+    }
+    .brand-label {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 13.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .brand-sep { color: var(--rule); }
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      padding: 2px;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Lora', Georgia, serif;
+      font-size: 12.5px;
+      padding: 6px 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 160ms ease, color 160ms ease;
+    }
+    .seg button.active {
+      background: var(--ink);
+      color: #FAF7F0;
+    }
+    .btn {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 12.5px;
+      padding: 7px 14px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+    .btn:hover { border-color: var(--ink); }
+    .btn.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FAF7F0;
+    }
+    .btn.primary:hover { background: #43281A; border-color: #43281A; }
+    .btn.applied {
+      background: #F4ECDA;
+      border-color: var(--gold);
+      color: #6B4A10;
+      font-weight: 600;
+    }
+
+    /* Main Monograph Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    .hero-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 24px;
+      padding-bottom: 26px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--rule);
+    }
+    @media (max-width: 860px) {
+      .hero-head { grid-template-columns: 1fr; }
+    }
+    .kicker {
+      font-size: 11.5px;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero-head h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(32px, 4.4vw, 48px);
+      line-height: 1.04;
+      margin: 0 0 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .hero-head p {
+      margin: 0;
+      max-width: 740px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .palette-note {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .swatch-dot {
+      width: 12px;
+      height: 12px;
+      border: 1px solid rgba(44, 26, 16, 0.22);
+      display: inline-block;
+    }
+
+    /* Live Full-Masthead Inspection Stage */
+    .stage-wrap {
+      background: var(--stage-bg);
+      border: 1px solid var(--stage-rule);
+      padding: 32px 34px 22px;
+      margin-bottom: 48px;
+      transition: background 220ms ease, border-color 220ms ease;
+    }
+    .stage-header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      gap: 20px;
+      padding-bottom: 22px;
+    }
+    @media (max-width: 860px) {
+      .stage-header {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+      .stage-left, .stage-right { display: none; }
+    }
+    .stage-left, .stage-right {
+      font-size: 13px;
+      color: var(--stage-ink);
+      opacity: 0.85;
+    }
+    .stage-right { text-align: right; }
+    .stage-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .stage-wordmark-box {
+      padding: 12px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+    .stage-img {
+      height: 44px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      transition: height 180ms ease;
+    }
+    body.zoom-stage .stage-img {
+      height: 62px;
+    }
+    @media (max-width: 640px) {
+      .stage-img { height: 28px; }
+      body.zoom-stage .stage-img { height: 38px; }
+    }
+    .stage-motto {
+      font-size: 14.5px;
+      color: var(--stage-ink);
+      letter-spacing: -0.015em;
+    }
+    .stage-motto span {
+      color: var(--stage-gold);
+      font-weight: 600;
+      font-variant-numeric: oldstyle-nums;
+      margin-left: 6px;
+    }
+    .stage-rule {
+      height: 1px;
+      background: var(--stage-rule);
+      margin-bottom: 16px;
+    }
+    .stage-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--stage-ink);
+    }
+    .stage-footer strong { color: var(--stage-gold); }
+    .stage-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stage-note {
+      font-size: 12.5px;
+      color: var(--stage-gold);
+      letter-spacing: 0.02em;
+    }
+
+    /* Section Headings */
+    .relief-section {
+      margin-bottom: 52px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .section-kicker {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .section-head h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      line-height: 1.1;
+      margin: 0;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .section-summary {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+      max-width: 520px;
+    }
+
+    /* Specimen Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+    .card:hover {
+      border-color: #BA9654;
+      box-shadow: 0 10px 26px rgba(44, 26, 16, 0.06);
+      transform: translateY(-1px);
+    }
+    .card.selected {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 1px var(--ink), 0 14px 32px rgba(44, 26, 16, 0.09);
+    }
+    .card-specimen-stack {
+      display: flex;
+      flex-direction: column;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+    .specimen-strip {
+      padding: 40px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 132px;
+      position: relative;
+      overflow: visible;
+    }
+    .specimen-strip.light {
+      background: var(--plinth-light);
+    }
+    .specimen-strip.dark {
+      background: var(--plinth-dark);
+    }
+    .specimen-strip + .specimen-strip {
+      border-top: 1px solid rgba(217, 177, 82, 0.18);
+      padding: 34px 28px;
+      min-height: 112px;
+    }
+    .strip-label {
+      position: absolute;
+      top: 10px;
+      left: 14px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.58;
+      pointer-events: none;
+    }
+    .specimen-strip.light .strip-label { color: var(--ink); }
+    .specimen-strip.dark .strip-label { color: #E8D9BC; }
+    .wm-img {
+      height: 44px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+    }
+    @media (max-width: 640px) {
+      .wm-img { height: 27px; }
+    }
+
+    .card-body {
+      padding: 20px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-meta-line {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .card-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 25px;
+      line-height: 1.12;
+      margin: 0;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .card-metric {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .card-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.62;
+      color: var(--muted);
+    }
+    .card-actions {
+      margin-top: auto;
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--rule-soft);
+    }
+    .inspect-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      font-family: 'Lora', Georgia, serif;
+    }
+    .inspect-link:hover { text-decoration: underline; }
+    .active-tag {
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  ${svgDefsHtml}
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-col">
+        <span class="brand-label">Soul Sanctum</span>
+        <span class="brand-sep">·</span>
+        <span class="brand-sub">Masthead Relief Catalog (R01–R10)</span>
+      </div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Relief depth filter">
+          <button type="button" id="btnFilterAll" class="active">All 10</button>
+          <button type="button" id="btnFilterShallow">Shallow (5)</button>
+          <button type="button" id="btnFilterDeep">Deep (5)</button>
+        </div>
+        <div class="seg" role="group" aria-label="Surface backdrop">
+          <button type="button" id="btnSurfLight" class="active">Light Masthead</button>
+          <button type="button" id="btnSurfDark">Dark Sanctuary</button>
+          <button type="button" id="btnSurfDual">Both Surfaces</button>
+        </div>
+        <a href="/wordmark-lab" class="btn">All Wordmark Studies</a>
+        <a href="/" class="btn primary">Open Live Homepage →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-head">
+      <div>
+        <div class="kicker">Sculptural Masthead Edition · Exact Original Letter Colors Preserved</div>
+        <h1>Ten Relief Styles for Soul Sanctum</h1>
+        <p>Five <strong>Shallow Relief (Bas-Relief)</strong> studies and five <strong>Deep Relief (Alto-Relievo)</strong> studies sculpted directly onto the official Soul Sanctum masthead—preserving the exact deep-espresso lettering and antique-gold Cross “T” with zero color shift.</p>
+      </div>
+      <div class="palette-note" aria-label="Preserved masthead letter palette">
+        <span class="swatch"><span class="swatch-dot" style="background:#361F12"></span>Espresso Brown</span>
+        <span class="swatch"><span class="swatch-dot" style="background:#B58932"></span>Antique Gold Cross</span>
+      </div>
+    </section>
+
+    <section class="stage-wrap" aria-label="Full masthead inspection stage">
+      <div class="stage-header">
+        <div class="stage-left">Weekday in Ordinary Time</div>
+        <div class="stage-center">
+          <div class="stage-wordmark-box" id="stageWordmarkMount"></div>
+          <div class="stage-motto">Pray without ceasing. <span>1 Thessalonians 5:17</span></div>
+        </div>
+        <div class="stage-right">Live Masthead Scale</div>
+      </div>
+      <div class="stage-rule"></div>
+      <div class="stage-footer">
+        <div>
+          Inspecting: <strong id="stageTitle">R01 · Roman Bas-Relief</strong> · <span id="stageMeta">Shallow Relief · Raised Stone Frieze</span>
+        </div>
+        <div class="stage-tools">
+          <button type="button" id="btnZoom" class="btn">1.4× Close-Up</button>
+          <button type="button" id="btnCompareFlat" class="btn">Compare Original Flat</button>
+          <button type="button" id="btnApplyStage" class="btn primary">Apply to Live Masthead</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="relief-section" id="sectionShallow" aria-label="Shallow relief styles">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Part I · Bas-Relief (1.0 – 1.8 px Sculptural Depth)</div>
+          <h2>Five Shallow Relief Styles</h2>
+        </div>
+        <p class="section-summary">Restrained, museum-grade low relief—subtle stone bevels, incised lapidary cuts, fine-press letterpress impressions, and struck-medallion modeling suited to quiet daily broadsheet reading.</p>
+      </div>
+      <div class="grid" id="gridShallow"></div>
+    </section>
+
+    <section class="relief-section" id="sectionDeep" aria-label="Deep relief styles">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Part II · Alto-Relievo (3.4 – 6.0 px Sculptural Depth)</div>
+          <h2>Five Deep Relief Styles</h2>
+        </div>
+        <p class="section-summary">Monumental architectural relief—multi-tier self-colored extrusions, 45° chiseled blocks, Baroque chiaroscuro light, deeply recessed entablature cavities, and straight vertical plinth depth.</p>
+      </div>
+      <div class="grid" id="gridDeep"></div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'sanctum_wordmark_effect_v3';
+    const LIGHT_SRC = '/images/soul-sanctum-masthead-brown-gold.png?v=5';
+    const DARK_SRC = '/images/soul-sanctum-masthead-gold-classic.png?v=5';
+    const STYLES = ${stylesJson};
+
+    let depthFilter = 'all'; // 'all' | 'shallow' | 'deep'
+    let surfaceMode = 'light'; // 'light' | 'dark' | 'dual'
+    let isZoomed = false;
+    let showFlatCompare = false;
+    let selectedId = STYLES[0].id;
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved && STYLES.some(s => s.id === saved)) {
+        selectedId = saved;
+      }
+    } catch {}
+
+    function getSavedId() {
+      try { return localStorage.getItem(STORAGE_KEY) || ''; } catch { return ''; }
+    }
+
+    function applyToMasthead(id) {
+      try { localStorage.setItem(STORAGE_KEY, id); } catch {}
+      selectedId = id;
+      renderAll();
+    }
+
+    function buildWordmarkImg(style, isDarkSurface, flatOverride) {
+      const src = isDarkSurface ? DARK_SRC : LIGHT_SRC;
+      const filterId = isDarkSurface ? style.darkFilterId : style.lightFilterId;
+      const styleAttr = flatOverride ? '' : ' style="filter:url(#' + filterId + ')"';
+      return '<img class="wm-img" src="' + src + '" alt="Soul Sanctum — ' + style.name + '" draggable="false"' + styleAttr + ' />';
+    }
+
+    function buildCardHtml(style, savedId) {
+      const isSelected = style.id === selectedId;
+      const isApplied = style.id === savedId;
+
+      let stripsHtml = '';
+      if (surfaceMode === 'light') {
+        stripsHtml = '<div class="specimen-strip light">' + buildWordmarkImg(style, false, false) + '</div>';
+      } else if (surfaceMode === 'dark') {
+        stripsHtml = '<div class="specimen-strip dark">' + buildWordmarkImg(style, true, false) + '</div>';
+      } else {
+        stripsHtml =
+          '<div class="specimen-strip light"><span class="strip-label">Light Broadsheet</span>' + buildWordmarkImg(style, false, false) + '</div>' +
+          '<div class="specimen-strip dark"><span class="strip-label">Dark Sanctuary</span>' + buildWordmarkImg(style, true, false) + '</div>';
+      }
+
+      return \`
+        <article class="card \${isSelected ? 'selected' : ''}" data-id="\${style.id}">
+          <div class="card-specimen-stack">\${stripsHtml}</div>
+          <div class="card-body">
+            <div class="card-meta-line">\${style.index} · \${style.category}</div>
+            <div class="card-title-row">
+              <h3 class="card-title">\${style.name}</h3>
+              <span class="card-metric">\${style.projectionMetric}</span>
+            </div>
+            <p class="card-desc">\${style.description}</p>
+            <div class="card-actions">
+              <button type="button" class="inspect-link" data-inspect="\${style.id}">
+                \${isSelected ? 'Inspecting in Stage Above' : 'Inspect in Masthead Stage'}
+              </button>
+              <button type="button" class="btn \${isApplied ? 'applied' : ''}" data-apply="\${style.id}">
+                \${isApplied ? 'Active on Live Masthead ✓' : 'Apply to Masthead'}
+              </button>
+            </div>
+          </div>
+        </article>
+      \`;
+    }
+
+    function renderAll() {
+      const savedId = getSavedId();
+      const stageDark = surfaceMode === 'dark';
+
+      document.body.classList.toggle('dark-stage', stageDark);
+      document.body.classList.toggle('zoom-stage', isZoomed);
+
+      document.getElementById('btnFilterAll').classList.toggle('active', depthFilter === 'all');
+      document.getElementById('btnFilterShallow').classList.toggle('active', depthFilter === 'shallow');
+      document.getElementById('btnFilterDeep').classList.toggle('active', depthFilter === 'deep');
+
+      document.getElementById('btnSurfLight').classList.toggle('active', surfaceMode === 'light');
+      document.getElementById('btnSurfDark').classList.toggle('active', surfaceMode === 'dark');
+      document.getElementById('btnSurfDual').classList.toggle('active', surfaceMode === 'dual');
+
+      document.getElementById('sectionShallow').classList.toggle('hidden', depthFilter === 'deep');
+      document.getElementById('sectionDeep').classList.toggle('hidden', depthFilter === 'shallow');
+
+      const current = STYLES.find(s => s.id === selectedId) || STYLES[0];
+      const stageSrc = stageDark ? DARK_SRC : LIGHT_SRC;
+      const stageFilterId = stageDark ? current.darkFilterId : current.lightFilterId;
+      const stageFilterCss = showFlatCompare ? '' : ' style="filter:url(#' + stageFilterId + ')"';
+
+      document.getElementById('stageWordmarkMount').innerHTML =
+        '<img class="stage-img" src="' + stageSrc + '" alt="Soul Sanctum" draggable="false"' + stageFilterCss + ' />';
+
+      document.getElementById('stageTitle').textContent =
+        current.index + ' · ' + current.name + (showFlatCompare ? ' (Showing Original Flat)' : '');
+      document.getElementById('stageMeta').textContent =
+        current.category + ' · ' + current.projectionMetric;
+
+      const btnZoom = document.getElementById('btnZoom');
+      btnZoom.textContent = isZoomed ? 'Actual Masthead Size' : '1.4× Close-Up';
+      btnZoom.classList.toggle('applied', isZoomed);
+
+      const btnFlat = document.getElementById('btnCompareFlat');
+      btnFlat.textContent = showFlatCompare ? 'Show Relief Effect' : 'Compare Original Flat';
+      btnFlat.classList.toggle('applied', showFlatCompare);
+
+      const btnApplyStage = document.getElementById('btnApplyStage');
+      const stageApplied = savedId === current.id;
+      btnApplyStage.textContent = stageApplied ? 'Active on Live Masthead ✓' : 'Apply to Live Masthead';
+      btnApplyStage.className = stageApplied ? 'btn applied' : 'btn primary';
+
+      const shallowStyles = STYLES.filter(s => s.depth === 'shallow');
+      const deepStyles = STYLES.filter(s => s.depth === 'deep');
+
+      document.getElementById('gridShallow').innerHTML = shallowStyles.map(s => buildCardHtml(s, savedId)).join('');
+      document.getElementById('gridDeep').innerHTML = deepStyles.map(s => buildCardHtml(s, savedId)).join('');
+
+      document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          const applyBtn = e.target.closest('[data-apply]');
+          if (applyBtn) {
+            e.stopPropagation();
+            applyToMasthead(applyBtn.getAttribute('data-apply'));
+            return;
+          }
+          selectedId = card.getAttribute('data-id');
+          showFlatCompare = false;
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    document.getElementById('btnFilterAll').addEventListener('click', () => { depthFilter = 'all'; renderAll(); });
+    document.getElementById('btnFilterShallow').addEventListener('click', () => { depthFilter = 'shallow'; renderAll(); });
+    document.getElementById('btnFilterDeep').addEventListener('click', () => { depthFilter = 'deep'; renderAll(); });
+
+    document.getElementById('btnSurfLight').addEventListener('click', () => { surfaceMode = 'light'; renderAll(); });
+    document.getElementById('btnSurfDark').addEventListener('click', () => { surfaceMode = 'dark'; renderAll(); });
+    document.getElementById('btnSurfDual').addEventListener('click', () => { surfaceMode = 'dual'; renderAll(); });
+
+    document.getElementById('btnZoom').addEventListener('click', () => { isZoomed = !isZoomed; renderAll(); });
+    document.getElementById('btnCompareFlat').addEventListener('click', () => { showFlatCompare = !showFlatCompare; renderAll(); });
+    document.getElementById('btnApplyStage').addEventListener('click', () => { applyToMasthead(selectedId); });
+
+    renderAll();
+  </script>
+</body>
+</html>`);
+});
+
 registerStandaloneReelRoutes({
   slug: 'st-isidore-of-seville-quote-reel',
   mp4Name: 'st-isidore-of-seville-quote-reel.mp4',
@@ -6909,6 +7991,7 @@ app.get('/saint-quotes-reels', (_req, res) => {
   <p class="lead">Thirty-second contemplative reels built from a unified sacred template—pairing timeless quotations of the saints with Caravaggio-style artwork, classical sacred music, and each saint’s framed portrait at the close.</p>
   <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
     <a class="btn" href="/saint-of-the-day-reels">Saint of the Day (Jan 1–Dec 31)</a>
+    <a class="btn" href="/this-day-in-catholic-history-reels">This Day in Catholic History (366 Days)</a>
     <a class="btn" href="/eucharistic-miracles-reels">Eucharistic Miracles</a>
   </div>
 </header>
@@ -7536,6 +8619,7 @@ app.get('/saint-of-the-day-reels', (req, res) => {
     <a class="pill-link gold" href="/01-01-mary-mother-of-god-reel">Watch Inaugural Jan 1 Reel (2m 01s)</a>
     <a class="pill-link" href="/saint-of-the-day-reels?rendered=1">Rendered Reels (${renderedCount} / 366)</a>
     <a class="pill-link" href="javascript:jumpToday()">Jump to Today’s Saint</a>
+    <a class="pill-link" href="/this-day-in-catholic-history-reels">This Day in Catholic History (366 Days)</a>
     <a class="pill-link" href="/eucharistic-miracles-reels">Eucharistic Miracles</a>
     <a class="pill-link" href="/saint-quotes-reels">Wisdom of the Saints</a>
   </div>
@@ -7574,6 +8658,364 @@ app.get('/saint-of-the-day-reels', (req, res) => {
 </script>
 </body></html>`);
 });
+
+app.get('/this-day-in-catholic-history-reels', (req, res) => {
+  const esc = (s: string) =>
+    String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  const RENDERED_HISTORY_REELS: Record<string, {
+    slug: string;
+    mp4File: string;
+    poster: string;
+    meta: string;
+    music: string;
+  }> = {
+    // Register rendered daily Catholic History MP4 reels here by MM-DD key (e.g., '01-01', '12-27')
+  };
+
+  const now = new Date();
+  const todayMonth = now.getMonth() + 1;
+  const todayKey = `${String(todayMonth).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const todayEntry = getCatholicHistoryForDate();
+
+  const rawMonth = String(req.query.month || '').trim().toLowerCase();
+  const isAllMonths = rawMonth === 'all';
+  const parsedMonth = parseInt(rawMonth, 10);
+  const activeMonth = Number.isFinite(parsedMonth) && parsedMonth >= 1 && parsedMonth <= 12
+    ? parsedMonth
+    : todayMonth;
+  const onlyRendered = String(req.query.rendered || '') === '1';
+  const rawCategory = String(req.query.category || 'All').trim();
+  const activeCategory: CatholicHistoryCategory | 'All' =
+    rawCategory === 'All' || (CATHOLIC_HISTORY_CATEGORIES as readonly string[]).includes(rawCategory)
+      ? (rawCategory as CatholicHistoryCategory | 'All')
+      : 'All';
+  const searchQuery = String(req.query.q || '').trim();
+
+  const allItems = CATHOLIC_HISTORY_DATABASE.map((entry) => {
+    const rendered = RENDERED_HISTORY_REELS[entry.id];
+    const hasMp4 = Boolean(
+      rendered && (
+        fs.existsSync(path.resolve(__dirname, 'public', 'downloads', rendered.mp4File)) ||
+        fs.existsSync(path.resolve(__dirname, 'dist', 'downloads', rendered.mp4File))
+      )
+    );
+    return {
+      entry,
+      hasMp4,
+      rendered: hasMp4 ? rendered : null,
+      brief: buildDailyReelBrief(entry),
+    };
+  });
+
+  const renderedCount = allItems.filter((item) => item.hasMp4).length;
+
+  let visibleItems = allItems;
+  if (onlyRendered) {
+    visibleItems = visibleItems.filter((item) => item.hasMp4);
+  } else if (searchQuery) {
+    const matchedIds = new Set(
+      searchCatholicHistory({
+        month: isAllMonths || !rawMonth ? 'All' : activeMonth,
+        category: activeCategory,
+        query: searchQuery,
+      }).map((e) => e.id)
+    );
+    visibleItems = visibleItems.filter((item) => matchedIds.has(item.entry.id));
+  } else {
+    if (!isAllMonths) {
+      visibleItems = visibleItems.filter((item) => item.entry.month === activeMonth);
+    }
+    if (activeCategory !== 'All') {
+      visibleItems = visibleItems.filter((item) => item.entry.category === activeCategory);
+    }
+  }
+
+  const buildFilterUrl = (opts: { month?: string | number; category?: string; rendered?: boolean; q?: string }) => {
+    const params = new URLSearchParams();
+    if (opts.rendered) {
+      params.set('rendered', '1');
+    } else if (opts.month !== undefined && opts.month !== '') {
+      params.set('month', String(opts.month));
+    }
+    if (opts.category && opts.category !== 'All') {
+      params.set('category', opts.category);
+    }
+    if (opts.q && opts.q.trim()) {
+      params.set('q', opts.q.trim());
+    }
+    const qs = params.toString();
+    return `/this-day-in-catholic-history-reels${qs ? `?${qs}` : ''}`;
+  };
+
+  const monthTabsHtml = [
+    `<a class="tab ${!onlyRendered && isAllMonths ? 'active' : ''}" href="${buildFilterUrl({ month: 'all', category: activeCategory, q: searchQuery })}">All <span class="cnt">366</span></a>`,
+    ...CATHOLIC_HISTORY_MONTHS.map((m) => {
+      const isActive = !onlyRendered && !isAllMonths && !searchQuery && m.month === activeMonth;
+      return `<a class="tab ${isActive ? 'active' : ''}" href="${buildFilterUrl({ month: m.month, category: activeCategory })}">${m.shortName} <span class="cnt">${m.days}</span></a>`;
+    }),
+  ].join('');
+
+  const categoryTabsHtml = [
+    `<a class="cat-tab ${activeCategory === 'All' && !onlyRendered ? 'active' : ''}" href="${buildFilterUrl({ month: isAllMonths ? 'all' : activeMonth, category: 'All', q: searchQuery })}">All Categories</a>`,
+    ...CATHOLIC_HISTORY_CATEGORIES.map((cat) => {
+      const isActive = !onlyRendered && activeCategory === cat;
+      return `<a class="cat-tab ${isActive ? 'active' : ''}" href="${buildFilterUrl({ month: isAllMonths ? 'all' : activeMonth, category: cat, q: searchQuery })}">${esc(cat)}</a>`;
+    }),
+  ].join('');
+
+  const cardsHtml = visibleItems.length === 0
+    ? `<div class="empty-state">
+        <div class="eyebrow" style="margin-bottom:8px;">${onlyRendered ? 'Rendered Reels Queue (0 / 366)' : 'No Matching Dates'}</div>
+        <h2>${onlyRendered ? 'No Catholic History MP4 Reels Rendered Yet' : 'No Historical Events Match This Filter'}</h2>
+        <p>${
+          onlyRendered
+            ? 'All 366 daily scripts, historical contexts, current relevance reflections, and visual briefs are ready below. As each vertical 9:16 HD MP4 reel is rendered, it will appear in this Rendered Reels view automatically.'
+            : 'Try clearing your search query, switching to All 366 days, or choosing a different historical category.'
+        }</p>
+        <div class="empty-actions">
+          <a class="pill-link gold" href="/this-day-in-catholic-history-reels?month=${todayMonth}#day-${todayKey}">Open Today’s Event (${esc(todayEntry.dateLabel)})</a>
+          <a class="pill-link" href="/this-day-in-catholic-history-reels?month=all">Browse All 366 Days</a>
+          <a class="pill-link" href="/api/catholic-history?format=csv">Download 366-Day CSV</a>
+        </div>
+      </div>`
+    : visibleItems.map(({ entry, hasMp4, rendered, brief }) => {
+        const isToday = entry.id === todayKey;
+        const statusBadge = hasMp4 && rendered
+          ? `<span class="badge ready">HD Reel Ready • ${esc(rendered.meta)}</span>`
+          : `<span class="badge template">6-Part Reel Script Ready</span>`;
+        const todayBadge = isToday ? `<span class="badge today">Today’s Daily Post</span>` : '';
+        const actionButtons = hasMp4 && rendered
+          ? `<a class="btn primary" href="/${rendered.slug}">Watch HD Reel &amp; Caption</a>
+             <a class="btn" href="/downloads/${rendered.mp4File}?download=1">Download MP4 (${esc(rendered.meta)})</a>
+             <button type="button" class="btn copy-btn" onclick="copyBrief(this)">Copy Reel Script Brief</button>`
+          : `<button type="button" class="btn script-btn" onclick="toggleScript(this)">${isToday ? 'Hide 6-Part Script' : 'View 6-Part Reel Script'}</button>
+             <div class="btn-row">
+               <button type="button" class="btn primary copy-btn" onclick="copyBrief(this)">Copy Reel Brief</button>
+               <a class="btn" href="/api/catholic-history/${entry.id}?format=brief" download="catholic-history-${entry.id}-brief.txt">Brief .TXT</a>
+             </div>`;
+
+        const mediaHeader = hasMp4 && rendered
+          ? `<div class="media-wrap ratio-9-16">
+              <a href="/${rendered.slug}" class="media-link">
+                <img src="${esc(rendered.poster)}" alt="${esc(entry.title)}" loading="lazy" />
+              </a>
+              <div class="date-pill">${esc(entry.dateLabel)}</div>
+              <div class="year-pill">${esc(entry.yearDisplay)}</div>
+            </div>`
+          : `<div class="banner-head">
+              <div class="banner-top">
+                <span class="date-chip">${esc(entry.dateLabel)}</span>
+                <span class="year-chip">${esc(entry.yearDisplay)}</span>
+              </div>
+              <div class="banner-era">${esc(entry.era)} • ${esc(entry.category)}</div>
+              <div class="banner-loc">${esc(entry.location)}</div>
+            </div>`;
+
+        return `
+        <article class="card ${hasMp4 ? 'is-ready' : ''} ${isToday ? 'is-today' : ''}" id="day-${entry.id}" data-key="${entry.id}" data-search="${esc(`${entry.dateLabel} ${entry.yearDisplay} ${entry.title} ${entry.location} ${entry.category} ${entry.era} ${entry.keyFigures.join(' ')} ${entry.summary}`.toLowerCase())}">
+          ${mediaHeader}
+          <div class="meta">
+            <div class="badge-row">${todayBadge}${statusBadge}</div>
+            <h2>${esc(entry.title)}</h2>
+            <p class="figures-line"><strong>Key Figures:</strong> ${esc(entry.keyFigures.join(', '))}</p>
+            <p class="quote">${esc(entry.summary)}</p>
+            <div class="script-drawer" ${hasMp4 || isToday ? '' : 'hidden'}>
+              <div class="beat"><span>01 • Opening Hook (0:00–0:15)</span><p>${esc(entry.summary)}</p></div>
+              <div class="beat"><span>02 • Setting &amp; Key Figures (0:15–0:35)</span><p>${esc(entry.yearDisplay)} • ${esc(entry.location)} — ${esc(entry.keyFigures.join(', '))}.</p></div>
+              <div class="beat"><span>03 • Historical Context (0:35–1:10)</span><p>${esc(entry.context)}</p></div>
+              <div class="beat relevance-beat"><span>04 • Current Relevance (1:10–1:40)</span><p>${esc(entry.currentRelevance)}</p></div>
+              <div class="beat"><span>05 • Visual &amp; Story Angle</span><p>${esc(entry.reelAngle)}</p></div>
+              <div class="beat prayer-beat"><span>06 • Closing Sign-Off (1:40–2:00)</span><p>“Remembering ${esc(entry.dateLabel)} (${esc(entry.yearDisplay)}) — May the witness of the Church strengthen our faith today. Soul Sanctum.”</p></div>
+            </div>
+            <textarea class="brief-store" hidden readonly>${esc(brief)}</textarea>
+            <div class="actions">
+              ${actionButtons}
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+
+  const activeScopeLabel = onlyRendered
+    ? `Showing ${visibleItems.length} rendered reel${visibleItems.length === 1 ? '' : 's'} of 366`
+    : searchQuery
+      ? `Showing ${visibleItems.length} matching day${visibleItems.length === 1 ? '' : 's'} for “${esc(searchQuery)}”`
+      : isAllMonths
+        ? `Showing ${visibleItems.length} of 366 days${activeCategory !== 'All' ? ` in ${esc(activeCategory)}` : ''}`
+        : `Showing ${visibleItems.length} day${visibleItems.length === 1 ? '' : 's'} in ${esc(CATHOLIC_HISTORY_MONTHS[activeMonth - 1]?.name || 'Month')}${activeCategory !== 'All' ? ` • ${esc(activeCategory)}` : ''}`;
+
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>This Day in Catholic History Reels (January 1 – December 31) | Soul Sanctum</title>
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#0b0a08;color:#f3ede0;font-family:Georgia,serif;padding:34px 20px 72px;}
+  .wrap{max-width:1240px;margin:0 auto;}
+  header{text-align:center;margin-bottom:26px;border-bottom:1px solid #4e3f23;padding-bottom:24px;}
+  .eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:12px;color:#d4b270;margin-bottom:10px;font-family:system-ui,sans-serif;}
+  h1{margin:0 0 10px;font-size:clamp(26px,4vw,42px);color:#fff;font-weight:700;}
+  .lead{max-width:820px;margin:0 auto 18px;color:#cfc4ae;line-height:1.6;font-size:15.5px;}
+  .template-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:18px auto 20px;max-width:1120px;text-align:left;}
+  .t-step{background:#14110c;border:1px solid #45381f;border-radius:8px;padding:10px 12px;}
+  .t-step strong{display:block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#d8b97a;font-family:system-ui,sans-serif;margin-bottom:3px;}
+  .t-step span{font-size:12.5px;color:#e8dfd0;line-height:1.35;display:block;}
+  .nav-pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;}
+  .pill-link{text-decoration:none;padding:8px 13px;border-radius:6px;font-size:12.5px;font-family:system-ui,sans-serif;border:1px solid #6b562e;color:#f3ede0;background:#14110c;cursor:pointer;}
+  .pill-link.gold{background:#b49352;color:#0b0a08;font-weight:700;border-color:#b49352;}
+  .pill-link.active-pill{background:#2a2214;border-color:#b49352;color:#f5dda9;font-weight:600;}
+  .search-bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px auto 14px;max-width:720px;}
+  .search-bar input{flex:1;min-width:240px;padding:10px 14px;border-radius:6px;border:1px solid #5c4a28;background:#14110c;color:#f3ede0;font-size:14px;font-family:system-ui,sans-serif;outline:none;}
+  .search-bar input:focus{border-color:#b49352;}
+  .controls{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;align-items:center;margin:14px 0 12px;}
+  .tab{text-decoration:none;padding:7px 11px;border-radius:6px;font-size:12.5px;font-family:system-ui,sans-serif;border:1px solid #4e3f23;color:#d9ceb8;background:#13100c;}
+  .tab .cnt{opacity:0.6;font-size:11px;margin-left:3px;}
+  .tab.active{background:#b49352;color:#0b0a08;font-weight:700;border-color:#b49352;}
+  .cat-controls{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 18px;}
+  .cat-tab{text-decoration:none;padding:5px 10px;border-radius:5px;font-size:11.5px;font-family:system-ui,sans-serif;border:1px solid #3c301b;color:#c7bba4;background:#110e0a;}
+  .cat-tab.active{background:#2c2314;border-color:#b49352;color:#f5dda9;font-weight:600;}
+  .scope-bar{text-align:center;font-family:system-ui,sans-serif;font-size:12.5px;color:#b9ab90;margin:0 0 22px;letter-spacing:0.3px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px;}
+  .card{background:#12100c;border:1px solid #4e3f23;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;}
+  .card.is-ready,.card.is-today{border-color:#b49352;box-shadow:0 0 0 1px rgba(180,147,82,0.35);}
+  .media-wrap{position:relative;background:#090806;overflow:hidden;}
+  .media-wrap.ratio-9-16{aspect-ratio:9/16;}
+  .media-link{display:block;width:100%;height:100%;}
+  .media-wrap img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;}
+  .date-pill{position:absolute;top:10px;left:10px;background:rgba(11,10,8,0.88);border:1px solid #7c6538;color:#e5c88a;padding:4px 9px;border-radius:5px;font-size:11.5px;font-family:system-ui,sans-serif;letter-spacing:0.6px;text-transform:uppercase;}
+  .year-pill{position:absolute;top:10px;right:10px;background:rgba(180,147,82,0.94);color:#0b0a08;font-weight:700;padding:4px 9px;border-radius:5px;font-size:11.5px;font-family:system-ui,sans-serif;}
+  .banner-head{background:linear-gradient(135deg,#1b160e 0%,#100d09 100%);border-bottom:1px solid #3b2f1a;padding:14px 18px;}
+  .banner-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;}
+  .date-chip{font-family:system-ui,sans-serif;font-size:12px;letter-spacing:0.9px;text-transform:uppercase;color:#e5c88a;font-weight:700;}
+  .year-chip{font-family:system-ui,sans-serif;font-size:11.5px;padding:3px 8px;border-radius:4px;background:#241c10;border:1px solid #6b562e;color:#f3ddb0;font-weight:700;}
+  .banner-era{font-family:system-ui,sans-serif;font-size:11.5px;color:#cbbd9f;letter-spacing:0.3px;}
+  .banner-loc{font-family:system-ui,sans-serif;font-size:11.5px;color:#9d8f75;margin-top:3px;}
+  .meta{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .badge-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+  .badge{display:inline-block;padding:3px 8px;border-radius:4px;font-size:10.5px;font-family:system-ui,sans-serif;letter-spacing:0.5px;text-transform:uppercase;}
+  .badge.ready,.badge.today{background:#b49352;color:#0b0a08;font-weight:700;}
+  .badge.template{background:#1d1912;color:#d4b270;border:1px solid #4e3f23;}
+  .meta h2{margin:0;font-size:19px;color:#fff;line-height:1.28;}
+  .figures-line{margin:0;font-size:12.5px;color:#c9bea8;line-height:1.4;font-family:system-ui,sans-serif;}
+  .quote{margin:4px 0 0;font-size:14px;color:#f3ede0;line-height:1.5;border-left:2px solid #7c6538;padding-left:10px;}
+  .script-drawer{margin-top:8px;border-top:1px solid #352b18;padding-top:10px;display:flex;flex-direction:column;gap:9px;}
+  .script-drawer[hidden]{display:none;}
+  .beat span{display:block;font-size:10.5px;letter-spacing:1.1px;text-transform:uppercase;color:#d4b270;font-family:system-ui,sans-serif;margin-bottom:2px;}
+  .beat p{margin:0;font-size:12.8px;color:#ded4c2;line-height:1.5;}
+  .relevance-beat p{color:#f5e7c8;}
+  .prayer-beat p{color:#f6ebd4;font-style:italic;}
+  .actions{margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:8px;}
+  .btn-row{display:grid;grid-template-columns:1fr auto;gap:8px;}
+  .btn{text-decoration:none;text-align:center;padding:9px 12px;border-radius:6px;font-size:12.5px;font-family:system-ui,sans-serif;border:1px solid #7c6538;color:#f3ede0;background:transparent;cursor:pointer;}
+  .btn.primary{background:#b49352;color:#0b0a08;font-weight:700;border-color:#b49352;}
+  .script-btn:hover,.btn:hover{background:#1b1711;}
+  .btn.primary:hover{background:#c5a460;}
+  .empty-state{grid-column:1/-1;background:#12100c;border:1px solid #4e3f23;border-radius:10px;padding:40px 24px;text-align:center;max-width:760px;margin:0 auto;}
+  .empty-state h2{margin:0 0 10px;color:#fff;font-size:24px;}
+  .empty-state p{margin:0 auto 20px;color:#cfc4ae;line-height:1.6;max-width:600px;font-size:15px;}
+  .empty-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+</style></head><body><div class="wrap">
+<header>
+  <div class="eyebrow">Soul Sanctum 366-Day Database • Daily Vertical 9:16 HD Reels (Jan 1 – Dec 31)</div>
+  <h1>This Day in Catholic History Reels (January 1 – December 31)</h1>
+  <p class="lead">The complete 366-day Catholic Church history database—built as the main production source for daily vertical reels, giving every date from January 1 to December 31 its historical milestone, context, current relevance, and ready-to-use 6-part script brief.</p>
+  <div class="template-strip">
+    <div class="t-step"><strong>01 • Opening Hook</strong><span>Date, year &amp; turning point</span></div>
+    <div class="t-step"><strong>02 • Setting &amp; Figures</strong><span>Location, era &amp; protagonists</span></div>
+    <div class="t-step"><strong>03 • Historical Context</strong><span>Why this shaped Christendom</span></div>
+    <div class="t-step"><strong>04 • Current Relevance</strong><span>What it means for Catholics today</span></div>
+    <div class="t-step"><strong>05 • Visual &amp; Story Angle</strong><span>Sacred art, pacing &amp; music cue</span></div>
+    <div class="t-step"><strong>06 • Closing Sign-Off</strong><span>Prayerful takeaway &amp; Soul Sanctum</span></div>
+  </div>
+  <div class="nav-pills">
+    <a class="pill-link gold" href="/this-day-in-catholic-history-reels?month=${todayMonth}#day-${todayKey}">Today’s Event (${esc(todayEntry.dateLabel)})</a>
+    <a class="pill-link ${onlyRendered ? 'active-pill' : ''}" href="/this-day-in-catholic-history-reels?rendered=1">Rendered Reels (${renderedCount} / 366)</a>
+    <a class="pill-link" href="/api/catholic-history?format=csv">Download 366-Day CSV</a>
+    <a class="pill-link" href="/api/catholic-history">JSON API</a>
+    <a class="pill-link" href="/saint-of-the-day-reels">Saint of the Day</a>
+    <a class="pill-link" href="/eucharistic-miracles-reels">Eucharistic Miracles</a>
+    <a class="pill-link" href="/saint-quotes-reels">Wisdom of the Saints</a>
+  </div>
+  <form class="search-bar" method="get" action="/this-day-in-catholic-history-reels">
+    <input type="search" name="q" value="${esc(searchQuery)}" placeholder="Search all 366 days (e.g., Nicaea, Trent, Fatima, Aquinas, 1571, Rome)..." />
+    ${activeCategory !== 'All' ? `<input type="hidden" name="category" value="${esc(activeCategory)}" />` : ''}
+    <button type="submit" class="pill-link gold">Search All 366</button>
+    ${searchQuery ? `<a class="pill-link" href="/this-day-in-catholic-history-reels?month=${activeMonth}">Clear</a>` : ''}
+  </form>
+</header>
+<nav class="controls" aria-label="Months of the Year">
+  ${monthTabsHtml}
+</nav>
+<nav class="cat-controls" aria-label="Historical Categories">
+  ${categoryTabsHtml}
+</nav>
+<p class="scope-bar">${activeScopeLabel}</p>
+<section class="grid">${cardsHtml}</section>
+</div>
+<script>
+  function toggleScript(btn) {
+    var card = btn.closest('.card');
+    var drawer = card.querySelector('.script-drawer');
+    if (!drawer) return;
+    var isHidden = drawer.hasAttribute('hidden');
+    if (isHidden) {
+      drawer.removeAttribute('hidden');
+      btn.textContent = 'Hide 6-Part Script';
+    } else {
+      drawer.setAttribute('hidden', '');
+      btn.textContent = 'View 6-Part Reel Script';
+    }
+  }
+  function copyBrief(btn) {
+    var card = btn.closest('.card');
+    var store = card ? card.querySelector('.brief-store') : null;
+    if (!store) return;
+    var text = store.value;
+    var orig = btn.textContent;
+    var finish = function() {
+      btn.textContent = 'Copied Brief ✓';
+      setTimeout(function() { btn.textContent = orig; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(finish).catch(function() {
+        store.hidden = false;
+        store.select();
+        document.execCommand('copy');
+        store.hidden = true;
+        finish();
+      });
+    } else {
+      store.hidden = false;
+      store.select();
+      document.execCommand('copy');
+      store.hidden = true;
+      finish();
+    }
+  }
+  if (window.location.hash && window.location.hash.indexOf('#day-') === 0) {
+    var key = window.location.hash.replace('#day-', '');
+    var el = document.querySelector('[data-key="' + key + '"]');
+    if (el) {
+      var drawer = el.querySelector('.script-drawer');
+      var btn = el.querySelector('.script-btn');
+      if (drawer && drawer.hasAttribute('hidden')) {
+        drawer.removeAttribute('hidden');
+        if (btn) btn.textContent = 'Hide 6-Part Script';
+      }
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+</script>
+</body></html>`);
+});
+
+app.get('/catholic-history-reels', (_req, res) => res.redirect(302, '/this-day-in-catholic-history-reels'));
+app.get('/this-day-history-reels', (_req, res) => res.redirect(302, '/this-day-in-catholic-history-reels'));
+app.get('/this-day-in-catholic-history', (_req, res) => res.redirect(302, '/this-day-in-catholic-history-reels'));
 
 registerStandaloneReelRoutes({
   slug: 'st-stanislaus-kostka-miraculous-communion-reel',

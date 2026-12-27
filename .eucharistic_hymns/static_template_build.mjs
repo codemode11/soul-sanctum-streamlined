@@ -2,8 +2,14 @@ import { MsEdgeTTS, OUTPUT_FORMAT } from '/app/applet/node_modules/msedge-tts/di
 import { execFileSync } from 'child_process';
 import fs from 'fs';
 
+let activeReject = null;
 process.on('uncaughtException', (err) => {
-  if (/Stream closed before|WebSocket|turn\.end|ECONNRESET|ETIMEDOUT/i.test(String(err))) {
+  if (/Stream closed before|WebSocket|turn\.end|ECONNRESET|ETIMEDOUT|TTS chunk timeout/i.test(String(err))) {
+    if (activeReject) {
+      const r = activeReject;
+      activeReject = null;
+      r(err);
+    }
     return;
   }
   throw err;
@@ -18,11 +24,17 @@ const FONT_REG  = '/usr/share/fonts/truetype/noto/NotoSerif-Regular.ttf';
 const FONT_ITAL = '/usr/share/fonts/truetype/noto/NotoSerif-Italic.ttf';
 
 async function synthChunk(text, outPath) {
-  for (let attempt = 1; attempt <= 8; attempt++) {
+  for (let attempt = 1; attempt <= 45; attempt++) {
     let tts = null;
     try {
       tts = new MsEdgeTTS();
-      await tts.setMetadata('en-US-AndrewMultilingualNeural', OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3);
+      await new Promise((resolve, reject) => {
+        let done = false;
+        const fin = (e) => { if (done) return; done = true; activeReject = null; clearTimeout(mt); e ? reject(e) : resolve(); };
+        activeReject = (e) => fin(e);
+        const mt = setTimeout(() => fin(new Error('setMetadata timeout')), 10000);
+        tts.setMetadata('en-US-AndrewMultilingualNeural', OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3).then(() => fin(), fin);
+      });
       const { audioStream } = tts.toStream(text, { rate: '-10%', pitch: '-2Hz' });
       const chunks = [];
       await new Promise((resolve, reject) => {
@@ -30,9 +42,11 @@ async function synthChunk(text, outPath) {
         const finish = (err) => {
           if (settled) return;
           settled = true;
+          activeReject = null;
           clearTimeout(timer);
           err ? reject(err) : resolve();
         };
+        activeReject = (err) => finish(err);
         const timer = setTimeout(() => finish(new Error('TTS chunk timeout')), 15000);
         audioStream.on('data', (c) => chunks.push(c));
         audioStream.on('end', () => finish());
@@ -45,21 +59,55 @@ async function synthChunk(text, outPath) {
       try { tts.close(); } catch {}
       return;
     } catch (err) {
+      activeReject = null;
       try { tts?.close(); } catch {}
-      if (attempt === 8) throw err;
-      await new Promise((r) => setTimeout(r, 400 * attempt));
+      if (attempt === 45) throw err;
+      await new Promise((r) => setTimeout(r, Math.min(1200, 250 + attempt * 50)));
     }
   }
 }
 
 async function synthTTS(text, outPath) {
   const spokenText = text
-    .replace(/\bBlessed(?=\s+(?:Sacrament|Virgin|Mother|Trinity|Host|Altar|Eucharist|Carlo|Fulton|Mary|Body|Blood))/gi, 'blessid')
-    .replace(/\bBruges\b/g, 'Brouge');
+    .replace(/\bBl\.\s+/g, 'blessid ')
+    .replace(/\bBlessed(?=\s+(?:Sacrament|Virgin|Mother|Trinity|Host|Altar|Eucharist|Carlo|Fulton|Mary|Body|Blood|Imelda|Lambertini|Nicolas|Anne|Alexandrina|Maria))/gi, 'blessid')
+    .replace(/\bLambertini\b/g, 'Lahm-behr-tee-nee')
+    .replace(/\bBologna\b/g, 'Boh-lohn-yah')
+    .replace(/\bVal di Pietra\b/g, 'Vahl dee Pyeh-trah')
+    .replace(/\bMaddalena\b/g, 'Mah-dah-leh-nah')
+    .replace(/\bBruges\b/g, 'Brouge')
+    .replace(/\bBaylón\b/g, 'Bay-lone')
+    .replace(/\bVillarreal\b/g, 'Vee-yah-ray-ahl')
+    .replace(/\bFalconieri\b/g, 'Fahl-ko-nyeh-ree')
+    .replace(/\bSantissima Annunziata\b/g, 'Sahn-tee-see-mah Ah-noon-tsee-ah-tah')
+    .replace(/\bMuro Lucano\b/g, 'Moo-roh Loo-kah-noh')
+    .replace(/\bLiguori\b/g, 'Lee-gwoh-ree')
+    .replace(/\bMajella\b/g, 'Mah-yel-lah')
+    .replace(/\bMaterdomini\b/g, 'Mah-tehr-doh-mee-nee')
+    .replace(/\bEymard\b/g, 'Ay-mahr')
+    .replace(/\bFourvière\b/g, 'Foor-vyehr')
+    .replace(/\bMechtilde\b/g, 'Mek-til-deh')
+    .replace(/\bTarcisius\b/g, 'Tahr-sish-us')
+    .replace(/\bCallixtus\b/g, 'Kah-liks-tus')
+    .replace(/\bValerian\b/g, 'Vah-leh-ree-an')
+    .replace(/\bDamasus\b/g, 'Dah-mah-sus')
+    .replace(/\bBagnoregio\b/g, 'Bahn-yoh-reh-joh')
+    .replace(/\bBonaventure\b/g, 'Bon-ah-ven-chur')
+    .replace(/\bGenoa\b/g, 'Jeh-noh-ah')
+    .replace(/\bPammatone\b/g, 'Pahm-mah-toh-neh')
+    .replace(/\bÁvila\b/g, 'Ah-vee-lah')
+    .replace(/\bVianney\b/g, 'Vee-ah-nay')
+    .replace(/\bCuré\b/g, 'Koo-ray')
+    .replace(/\bArs\b/g, 'Ahr')
+    .replace(/\bGalgani\b/g, 'Gahl-gah-nee')
+    .replace(/\bLucca\b/g, 'Loo-kah')
+    .replace(/\bFieschi\b/g, 'Fyeh-skee')
+    .replace(/\bGiannini\b/g, 'Jah-nee-nee')
+    .replace(/\bSigismondo\b/g, 'See-jeez-mohn-do');
   const rawSentences = spokenText.match(/[^.!?]+[.!?]+/g)?.map((s) => s.trim()).filter(Boolean) || [spokenText];
   const chunks = [];
   for (const s of rawSentences) {
-    if (s.length <= 155) { chunks.push(s); continue; }
+    if (s.length <= 185) { chunks.push(s); continue; }
     const mid = Math.floor(s.length / 2);
     let best = -1, bestDist = 1e9;
     for (let i = 30; i < s.length - 30; i++) {
@@ -76,13 +124,14 @@ async function synthTTS(text, outPath) {
     }
   }
   if (chunks.length <= 1) return synthChunk(chunks[0], outPath);
-  const parts = await Promise.all(chunks.map(async (chunk, i) => {
+  const parts = [];
+  for (let i = 0; i < chunks.length; i++) {
     const p = `${outPath}.part${i}.mp3`;
     if (!fs.existsSync(p) || fs.statSync(p).size < 1000) {
-      await synthChunk(chunk, p);
+      await synthChunk(chunks[i], p);
     }
-    return p;
-  }));
+    parts.push(p);
+  }
   const concatArg = parts.map((_, i) => `[${i}:a]`).join('') + `concat=n=${parts.length}:v=0:a=1[a]`;
   const ffArgs = ['-y'];
   for (const p of parts) ffArgs.push('-i', p);
@@ -143,8 +192,9 @@ function prepImage(slide, outPath, geom = '1080x1920') {
 
 const t0 = Date.now();
 
-// 1. Parallel TTS narration across all 4 slides
-const meta = await Promise.all(cfg.slides.map(async (s) => {
+// 1. Sequential TTS narration across all 4 slides (avoids Edge TTS WebSocket collisions)
+const meta = [];
+for (const s of cfg.slides) {
   const rawMp3 = `${WORK}/tts_${s.id}.mp3`;
   if (!fs.existsSync(rawMp3) || fs.statSync(rawMp3).size < 1500) {
     await synthTTS(s.narration, rawMp3);
@@ -157,8 +207,8 @@ const meta = await Promise.all(cfg.slides.map(async (s) => {
     '-af', `adelay=${Math.round(s.padBefore * 1000)}|${Math.round(s.padBefore * 1000)},apad`,
     '-t', String(totalDur), '-ar', '44100', '-ac', '2', padWav
   ], { stdio: 'ignore', timeout: 45000 });
-  return { ...s, padWav, dur: totalDur };
-}));
+  meta.push({ ...s, padWav, dur: totalDur });
+}
 console.log(`[${cfg.slug}] TTS done (${meta.length} slides) in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 
 // 2. Poster Cover (1080x1920) — exact Soul Sanctum template

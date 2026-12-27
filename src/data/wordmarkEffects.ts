@@ -1,3 +1,9 @@
+import {
+  RELIEF_WORDMARK_STYLES,
+  ReliefDepthCategory,
+  ReliefWordmarkId,
+} from './wordmarkReliefDefs';
+
 export type WordmarkEffectId =
   | 'classic'
   | 'gold-outer-glow'
@@ -23,7 +29,8 @@ export type WordmarkEffectId =
   | 'florentine-bronze-slate'
   | 'basilica-colonnade-pedestal'
   | 'luminous-alabaster-crown'
-  | 'vatican-archival-ink';
+  | 'vatican-archival-ink'
+  | ReliefWordmarkId;
 
 export interface WordmarkEffectSpec {
   id: WordmarkEffectId;
@@ -31,6 +38,7 @@ export interface WordmarkEffectSpec {
   name: string;
   category: string;
   description: string;
+  reliefDepth?: ReliefDepthCategory;
   lightAuraStyle?: string;
   darkAuraStyle?: string;
   hasShimmer?: boolean;
@@ -39,9 +47,9 @@ export interface WordmarkEffectSpec {
   hasPedestalRule?: boolean;
 }
 
-export const WORDMARK_EFFECT_STORAGE_KEY = 'sanctum_wordmark_effect_v2';
+export const WORDMARK_EFFECT_STORAGE_KEY = 'sanctum_wordmark_effect_v3';
 
-export const DEFAULT_WORDMARK_EFFECT_ID: WordmarkEffectId = 'carved-velvet-indigo';
+export const DEFAULT_WORDMARK_EFFECT_ID: WordmarkEffectId = 'deep-royal-relief';
 
 export const WORDMARK_EFFECTS: WordmarkEffectSpec[] = [
   {
@@ -175,13 +183,9 @@ export const WORDMARK_EFFECTS: WordmarkEffectSpec[] = [
     id: 'deep-royal-relief',
     index: '13',
     name: 'Deep Royal Relief',
-    category: 'Refined 5+7 · Tighter Carved Depth',
+    category: 'Carved Depth · Active (No Indigo Blur)',
     description:
-      'Refines your current 5+7 treatment with a sharper chisel highlight, a deeper obsidian-indigo contact shadow, and a tighter royal-violet aura.',
-    lightAuraStyle:
-      'radial-gradient(ellipse 62% 56% at 50% 52%, rgba(55,41,115,0.12) 0%, rgba(88,74,128,0.05) 54%, transparent 76%)',
-    darkAuraStyle:
-      'radial-gradient(ellipse 64% 58% at 50% 52%, rgba(129,108,230,0.28) 0%, rgba(55,34,122,0.14) 55%, transparent 78%)',
+      'Sharp upper chisel highlight, deep sculpted contact shadow, and clean architectural depth with zero indigo aura or outer blur.',
   },
   {
     id: 'gold-indigo-split-aura',
@@ -288,6 +292,14 @@ export const WORDMARK_EFFECTS: WordmarkEffectSpec[] = [
     description:
       'Sharpens contrast and richness with a razor-tight micro-shadow and subtle bevel so every serif reads with authoritative print clarity.',
   },
+  ...RELIEF_WORDMARK_STYLES.map((style) => ({
+    id: style.id,
+    index: style.index,
+    name: style.name,
+    category: style.category,
+    description: style.description,
+    reliefDepth: style.depth,
+  })),
 ];
 
 export function getWordmarkEffectById(id: string | null | undefined): WordmarkEffectSpec {
