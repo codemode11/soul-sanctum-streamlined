@@ -409,7 +409,7 @@ for (const m of meta) {
       '-stroke', 'none', '-gravity', 'north',
       '-font', FONT_REG, '-pointsize', '23', '-kerning', '4.5', '-fill', '#d8b97a', '-annotate', '+0+92', m.eyebrow || `05 • WORDS OF THE SAINT`,
       '-fill', 'rgba(212,178,112,0.48)', '-draw', 'rectangle 380,138 700,140',
-      '-font', FONT_BOLD, '-pointsize', '54', '-kerning', '1', '-fill', '#ffffff', '-annotate', '+0+164', m.heading || 'SACRED WORDS',
+      '-font', FONT_BOLD, '-pointsize', '54', '-kerning', '1', '-fill', '#ffffff', '-annotate', '+0+164', String(m.heading || 'SACRED WORDS').toUpperCase(),
       '-font', FONT_REG, '-pointsize', '24', '-kerning', '4', '-fill', '#e3c78a', '-annotate', '+0+242', m.sub || cfg.saintName.toUpperCase(),
       '-gravity', 'south',
       '-font', FONT_ITAL, '-pointsize', '44', '-kerning', '0.4', '-interline-spacing', '10', '-fill', '#ffffff', '-annotate', '+0+196', quoteWrapped,
@@ -420,7 +420,8 @@ for (const m of meta) {
   } else {
     prepFullBleedBg(m, bgPath, '960x1706');
     const capWrapped = wrapText(m.caption, 42);
-    const hLen = (m.heading || '').length;
+    const upperHeading = String(m.heading || '').toUpperCase();
+    const hLen = upperHeading.length;
     const hSize = String(m.headingSize || (hLen <= 14 ? 64 : hLen <= 18 ? 56 : hLen <= 22 ? 48 : 42));
     const subY = Number(hSize) <= 52 ? '+0+240' : '+0+258';
 
@@ -432,7 +433,7 @@ for (const m of meta) {
       '-stroke', 'none', '-gravity', 'north',
       '-font', FONT_REG, '-pointsize', '23', '-kerning', '4.5', '-fill', '#d8b97a', '-annotate', '+0+92', m.eyebrow,
       '-fill', 'rgba(212,178,112,0.48)', '-draw', 'rectangle 380,138 700,140',
-      '-font', FONT_BOLD, '-pointsize', hSize, '-kerning', '1', '-fill', '#ffffff', '-annotate', '+0+164', m.heading,
+      '-font', FONT_BOLD, '-pointsize', hSize, '-kerning', '1', '-fill', '#ffffff', '-annotate', '+0+164', upperHeading,
     ];
     if (m.sub) {
       args.push('-font', FONT_REG, '-pointsize', '24', '-kerning', '4', '-fill', '#e3c78a', '-annotate', subY, m.sub);

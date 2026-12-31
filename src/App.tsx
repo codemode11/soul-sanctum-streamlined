@@ -503,7 +503,7 @@ export default function App() {
   const [activeCatholicArticleId, setActiveCatholicArticleId] = useState<string | null>(null);
   const [activeCatholicArticleConfig, setActiveCatholicArticleConfig] = useState<HeroRightArticleConfig | null>(null);
   const [featuredMastheadArticle] = useState<CatholicArticleItem>(
-    () => CURATED_CATHOLIC_ARTICLES.find(a => a.id === 'spc-our-true-home-feast-holy-family') || CURATED_CATHOLIC_ARTICLES[0]
+    () => CURATED_CATHOLIC_ARTICLES.find(a => a.id === 'ce-marys-motherhood-heals-souls-families') || CURATED_CATHOLIC_ARTICLES[0]
   );
   const [heroViewMode, setHeroViewMode] = useState<HeroViewMode>(() => loadHeroViewMode());
   const handleChangeHeroViewMode = React.useCallback((mode: HeroViewMode) => {
@@ -1733,7 +1733,11 @@ export default function App() {
                         )}
                         <img
                           src={featuredMastheadArticle.imageUrl || '/images/sunday-stories/advent-main-story.jpg?v=3'}
-                          alt={featuredMastheadArticle.title}
+                          alt={
+                            featuredMastheadArticle.imageCredit
+                              ? `${featuredMastheadArticle.title} — ${featuredMastheadArticle.imageCredit}`
+                              : featuredMastheadArticle.title
+                          }
                           decoding="async"
                           referrerPolicy="no-referrer"
                           className={`absolute inset-0 w-full h-full ${
@@ -1743,6 +1747,14 @@ export default function App() {
                           } group-hover:scale-[1.015] transition-transform duration-500 ease-out`}
                         />
                       </button>
+
+                      {featuredMastheadArticle.imageCredit && (
+                        <div className="shrink-0 px-4 sm:px-5 lg:px-6 xl:px-8 py-1.5 bg-[#FAF6F0] border-b border-[#EFE8E0] flex items-center justify-end">
+                          <p className="font-serif italic text-[11px] sm:text-[11.5px] text-[#6B5744] text-right leading-snug">
+                            {featuredMastheadArticle.imageCredit}
+                          </p>
+                        </div>
+                      )}
 
                       <div className="shrink-0 p-4 sm:p-5 lg:px-6 lg:py-4 xl:px-8 xl:py-5 flex flex-col justify-between gap-2.5 lg:gap-3 bg-white">
                         <div className="space-y-1.5 sm:space-y-2">

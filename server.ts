@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import { fetchLiveHolyMassStreams } from './src/utils/holyMassLiveServer';
@@ -9,6 +10,7 @@ import {
   RELIEF_WORDMARK_STYLES,
   renderWordmarkReliefSvgDefsHtml,
 } from './src/data/wordmarkReliefDefs';
+import { renderWindows11DockStudioHtml } from './windows11-dock-src/studioPage';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -153,6 +155,109 @@ app.get('/api/catholic-history/:mmdd', (req, res) => {
   });
 });
 
+// Normalize polytonic Biblical Greek (breathings, circumflexes, iota subscripts)
+// into monotonic Greek so native el-GR neural voices pronounce every character clearly.
+function normalizePolytonicGreekForTts(raw: string): string {
+  return raw
+    .normalize('NFD')
+    // Convert grave (` \u0300) and Greek perispomeni (~ \u0342) into standard tonos/acute (\u0301)
+    .replace(/[\u0300\u0342]/g, '\u0301')
+    // Strip smooth/rough breathings (\u0313, \u0314), iota subscript (\u0345), macron/breve
+    .replace(/[\u0313\u0314\u0345\u0304\u0306]/g, '')
+    // Collapse duplicate acute marks if any
+    .replace(/\u0301+/g, '\u0301')
+    .normalize('NFC')
+    .replace(/[·;]/g, ', ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const KOINE_AUDIO_CACHE_DIR = '/tmp/koine_greek_audio_cache';
+
+app.get('/api/koine-greek/audio', async (req, res) => {
+  try {
+    const rawText = typeof req.query.text === 'string' ? req.query.text.trim() : '';
+    if (!rawText || rawText.length > 180) {
+      return res.status(400).json({ error: 'Provide a Greek word or short phrase (1–180 characters).' });
+    }
+    const cleanText = normalizePolytonicGreekForTts(
+      rawText.replace(/[^\u0370-\u03FF\u1F00-\u1FFF A-Za-z0-9.,;·'’\-]/g, '').trim(),
+    );
+    if (!cleanText) {
+      return res.status(400).json({ error: 'No pronounceable Greek text found.' });
+    }
+
+    const voicePref = req.query.voice === 'female' ? 'female' : 'male';
+    const speedPref = req.query.speed === 'slow' ? 'slow' : 'normal';
+    const voiceName = voicePref === 'female' ? 'el-GR-AthinaNeural' : 'el-GR-NestorasNeural';
+    const rate = speedPref === 'slow' ? '-36%' : '-12%';
+
+    fs.mkdirSync(KOINE_AUDIO_CACHE_DIR, { recursive: true });
+    const cacheKey = crypto
+      .createHash('sha256')
+      .update(`${voiceName}|${rate}|${cleanText}`)
+      .digest('hex');
+    const cachePath = path.join(KOINE_AUDIO_CACHE_DIR, `${cacheKey}.mp3`);
+
+    if (fs.existsSync(cachePath) && fs.statSync(cachePath).size > 800) {
+      res.setHeader('Content-Type', 'audio/mpeg');
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+      return res.sendFile(cachePath);
+    }
+
+    const { MsEdgeTTS, OUTPUT_FORMAT } = await import('msedge-tts');
+    let audioBuffer: Buffer | null = null;
+    let lastError: unknown = null;
+
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      let tts: InstanceType<typeof MsEdgeTTS> | null = null;
+      try {
+        tts = new MsEdgeTTS();
+        await tts.setMetadata(voiceName, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3);
+        const { audioStream } = tts.toStream(cleanText, { rate });
+        const chunks: Buffer[] = [];
+        await new Promise<void>((resolve, reject) => {
+          let done = false;
+          const finish = (err?: unknown) => {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            err ? reject(err) : resolve();
+          };
+          const timer = setTimeout(() => finish(new Error('Greek TTS timeout')), 10000);
+          audioStream.on('data', (c: Buffer) => chunks.push(c));
+          audioStream.on('end', () => finish());
+          audioStream.on('error', (e: unknown) => finish(e));
+        });
+        const buf = Buffer.concat(chunks);
+        if (buf.length < 800) throw new Error('Short Greek TTS buffer');
+        audioBuffer = buf;
+        try { tts.close(); } catch {}
+        break;
+      } catch (err) {
+        lastError = err;
+        try { tts?.close(); } catch {}
+        await new Promise((r) => setTimeout(r, 250 * attempt));
+      }
+    }
+
+    if (!audioBuffer) {
+      console.error('Koine Greek TTS error:', lastError);
+      return res.status(503).json({ error: 'Unable to synthesize audio right now. Please try again.' });
+    }
+
+    fs.writeFileSync(`${cachePath}.tmp`, audioBuffer);
+    fs.renameSync(`${cachePath}.tmp`, cachePath);
+
+    res.setHeader('Content-Type', 'audio/mpeg');
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    return res.send(audioBuffer);
+  } catch (err) {
+    console.error('Koine Greek audio route error:', err);
+    return res.status(500).json({ error: 'Internal audio generation error.' });
+  }
+});
+
 function registerStandaloneReelRoutes(cfg: {
   slug: string;
   mp4Name: string;
@@ -168,6 +273,7 @@ function registerStandaloneReelRoutes(cfg: {
   ver?: number;
   backHref?: string;
   backLabel?: string;
+  theme?: 'dark' | 'archival';
 }) {
   const v = cfg.ver ?? 1;
   app.get(`/downloads/${cfg.mp4Name}`, (req, res) => {
@@ -302,16 +408,39 @@ function registerStandaloneReelRoutes(cfg: {
 
   app.get(`/${cfg.slug}`, (_req, res) => {
     const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.setHeader('Cache-Control', 'no-cache');
-    res.send(`<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>${esc(cfg.pageTitle)}</title>
-  <style>
-    * { box-sizing: border-box; }
+    const upperHeading = cfg.heading.toUpperCase();
+    const upperPageTitle = cfg.pageTitle.toUpperCase();
+    const captionLines = cfg.caption.split('\n');
+    const firstNonEmptyIdx = captionLines.findIndex((line) => line.trim().length > 0);
+    if (firstNonEmptyIdx >= 0) {
+      captionLines[firstNonEmptyIdx] = captionLines[firstNonEmptyIdx].toUpperCase();
+    }
+    const formattedCaption = captionLines.join('\n');
+    const isArchival = cfg.theme === 'archival';
+    const themeCss = isArchival
+      ? `
+    body { margin: 0; min-height: 100vh; background: #f3ebdc; color: #181512; font-family: Georgia, "Times New Roman", serif; padding: 28px 18px 56px; }
+    .wrap { width: 100%; max-width: 940px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; }
+    @media (min-width: 780px) { .wrap { grid-template-columns: 380px 1fr; } }
+    .player { width: 100%; max-width: 380px; margin: 0 auto; aspect-ratio: 9 / 16; background: #181512; border-radius: 6px; overflow: hidden; border: 2px solid #7a1e1e; box-shadow: 0 22px 50px rgba(42, 30, 18, 0.22); }
+    video { width: 100%; height: 100%; display: block; background: #181512; }
+    .side { display: flex; flex-direction: column; gap: 16px; }
+    .masthead-bar { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; width: fit-content; padding-bottom: 8px; border-bottom: 2px solid #7a1e1e; }
+    .masthead-bar span { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #7a1e1e; }
+    .masthead-bar small { font-family: system-ui, -apple-system, sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #6c5f4e; }
+    .eyebrow { font-family: system-ui, -apple-system, sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #8c6a2f; }
+    h1 { margin: 0; font-size: 27px; line-height: 1.22; color: #181512; border-left: 4px solid #7a1e1e; padding-left: 14px; }
+    .sub { margin: 0; font-size: 14.5px; color: #362f28; line-height: 1.62; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border-radius: 5px; font-family: system-ui, -apple-system, sans-serif; font-size: 13.5px; font-weight: 700; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-primary { background: #7a1e1e; color: #f8f3e8; }
+    .btn-gold { background: #9c7a3c; color: #f8f3e8; }
+    .btn-secondary { background: #faf5ea; color: #181512; border: 1px solid #b5a489; }
+    .card { background: #faf5ea; border: 1px solid #c9b99e; border-left: 4px solid #7a1e1e; border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .label { font-family: system-ui, -apple-system, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #7a1e1e; }
+    pre { margin: 0; white-space: pre-wrap; font-family: Georgia, serif; font-size: 12.8px; line-height: 1.55; color: #241f1a; max-height: 300px; overflow-y: auto; background: #f3ebdc; padding: 12px; border-radius: 4px; border: 1px solid #d5c7af; }
+      `
+      : `
     body { margin: 0; min-height: 100vh; background: #091321; color: #f6f0e4; font-family: Georgia, "Times New Roman", serif; padding: 28px 18px 56px; }
     .wrap { width: 100%; max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 26px; align-items: start; }
     @media (min-width: 780px) { .wrap { grid-template-columns: 380px 1fr; } }
@@ -329,6 +458,21 @@ function registerStandaloneReelRoutes(cfg: {
     .card { background: #0f1d31; border: 1px solid rgba(230, 198, 126, 0.22); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
     .label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #e6c67e; }
     pre { margin: 0; white-space: pre-wrap; font-family: Georgia, serif; font-size: 12.8px; line-height: 1.55; color: #e3dcd0; max-height: 300px; overflow-y: auto; background: #091321; padding: 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08); }
+      `;
+    const brandMarkup = isArchival
+      ? `<a href="/catholic-chronicles" class="masthead-bar" title="Catholic Chronicles Archives"><span>CATHOLIC CHRONICLES</span><small>· SOUL SANCTUM ARCHIVES</small></a>`
+      : `<a href="/" style="display:inline-flex;align-items:center;text-decoration:none;width:fit-content;" title="Return to Soul Sanctum"><img src="/images/soul-sanctum-masthead-gold.png?v=8" alt="Soul Sanctum" style="height:28px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.8));" /></a>`;
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache');
+    res.send(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>${esc(upperPageTitle)}</title>
+  <style>
+    * { box-sizing: border-box; }
+    ${themeCss}
   </style>
 </head>
 <body>
@@ -339,11 +483,9 @@ function registerStandaloneReelRoutes(cfg: {
       </video>
     </div>
     <div class="side">
-      <a href="/" style="display:inline-flex;align-items:center;text-decoration:none;width:fit-content;" title="Return to Soul Sanctum">
-        <img src="/images/soul-sanctum-masthead-gold.png?v=8" alt="Soul Sanctum" style="height:28px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.8));" />
-      </a>
+      ${brandMarkup}
       <div class="eyebrow">${esc(cfg.eyebrow)}</div>
-      <h1>${esc(cfg.heading)}</h1>
+      <h1>${esc(upperHeading)}</h1>
       <p class="sub">${cfg.summaryHtml}</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/downloads/${cfg.mp4Name}?download=1&amp;v=${v}" download="${cfg.downloadFilename}" data-stream-url="/downloads/${cfg.mp4Name}?stream=1&amp;v=${v}" data-filename="${cfg.downloadFilename}" onclick="return downloadReel(event, this)">${esc(cfg.mp4Label)}</a>
@@ -352,7 +494,7 @@ function registerStandaloneReelRoutes(cfg: {
       </div>
       <div class="card">
         <div class="label">Ready-to-Post Reel Caption &amp; Hashtags</div>
-        <pre id="reelCap">${esc(cfg.caption)}</pre>
+        <pre id="reelCap">${esc(formattedCaption)}</pre>
         <div class="btn-row">
           <button class="btn btn-secondary" type="button" onclick="copyCap(this)">Copy Caption &amp; Hashtags</button>
         </div>
@@ -5792,16 +5934,16 @@ registerStandaloneReelRoutes({
   eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
   heading: 'Bologna, Italy (1333) — Bl. Imelda Lambertini',
   summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Wolfgang Amadeus Mozart’s <em>Ave Verum Corpus</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting eleven-year-old Dominican novice Blessed Imelda Lambertini in Bologna on the Vigil of the Ascension (May 12, 1333), when a luminous consecrated Host hovered in golden light above her head until the priest placed it upon her tongue and she died in pure Eucharistic ecstasy.',
-  mp4Label: 'Download Reel MP4 (1080×1920 • 3m 03s • 9.2 MB)',
-  ver: 2,
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 35s • 7.9 MB)',
+  ver: 3,
   caption: `Bologna, Italy (May 12, 1333) — Blessed Imelda Lambertini & the Levitating Host
 
-Eleven-year-old Dominican novice Blessed Imelda Lambertini longed with tears to receive Jesus in Holy Communion, though local custom reserved First Communion for age twelve. On the Vigil of the Ascension in 1333, as she knelt weeping after Mass, a radiant consecrated Host floated from the tabernacle and hovered in golden light directly above her head.
+“Tell me,” whispered eleven-year-old Blessed Imelda Lambertini, “can anyone receive Jesus into their heart and not die?” At the Dominican convent of Santa Maria Maddalena in Val di Pietra, near Bologna, local custom barred children from Holy Communion until age twelve. On the Vigil of the Ascension in 1333, as she knelt weeping after Mass, a radiant consecrated Host floated from the tabernacle and hovered in golden light directly above her upturned face.
 
-Recognizing heaven’s unmistakable answer, the priest took up the golden paten and placed the Bread of Angels upon her tongue—and kneeling in pure Eucharistic ecstasy with a radiant smile, she peacefully surrendered her soul to Christ. Confirmed as Blessed by Pope Leo XII (1826) and proclaimed Patroness of First Communicants by Pope St. Pius X, her incorrupt relics rest today at San Sigismondo in Bologna.
+Recognizing heaven’s unmistakable answer, the priest took up the golden paten and placed the Bread of Angels upon her tongue—and kneeling in silent ecstasy with a radiant smile on her lips, she went home to Jesus, carried away by pure Eucharistic love. Confirmed as Blessed by Pope Leo XII (1826) and named Patroness of First Communicants by Pope St. Pius X, her incorrupt relics rest today at San Sigismondo in Bologna.
 
-Closing Prayer:
-Lord Jesus Christ, Who answered the childlike hunger of Blessed Imelda Lambertini with a luminous Host hovering in light, kindle in our hearts that same longing for Your Real Presence. Bless all children preparing for First Holy Communion, renew our awe before every tabernacle, and unite us to You forever in heaven. Amen.
+Closing Prayer to Christ:
+Lord Jesus Christ, Who came down in golden light to answer the tears of Blessed Imelda Lambertini, awaken in us her hunger for Your Real Presence. Bless every child preparing for First Holy Communion, heal our coldness before the tabernacle, and unite us to You forever in heaven. Amen.
 
 Music: Wolfgang Amadeus Mozart — Ave Verum Corpus
 
@@ -6106,8 +6248,1114 @@ Music: Johann Sebastian Bach — Air on the G String
 });
 app.get('/gemma-galgani-reel', (_req, res) => res.redirect(302, '/lucca-st-gemma-galgani-1900-eucharistic-miracle-reel'));
 
+registerStandaloneReelRoutes({
+  slug: 'san-giovanni-rotondo-st-padre-pio-1918-eucharistic-miracle-reel',
+  mp4Name: 'san-giovanni-rotondo-st-padre-pio-1918-eucharistic-miracle-reel.mp4',
+  posterName: 'san-giovanni-rotondo-st-padre-pio-1918-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-San-Giovanni-Rotondo-St-Padre-Pio-1918-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-San-Giovanni-Rotondo-St-Padre-Pio-1918-Cover.jpg',
+  pageTitle: 'San Giovanni Rotondo (1918–1968) — St. Padre Pio & Holy Mass | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'San Giovanni Rotondo (1918–1968) — St. Padre Pio',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Wolfgang Amadeus Mozart’s <em>Ave Verum Corpus</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling Capuchin stigmatic St. Pio of Pietrelcina, whose daily dawn Masses lasted over two hours in visible union with Calvary and who declared that the earth could more easily exist without the sun than without the Holy Mass.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 07s • 6.6 MB)',
+  ver: 1,
+  caption: `San Giovanni Rotondo, Italy (1918–1968) — St. Padre Pio of Pietrelcina & the Living Sacrifice of the Mass
+
+In the Capuchin friary of San Giovanni Rotondo on Italy’s Gargano peninsula, Saint Pio of Pietrelcina bore the bleeding wounds of Christ’s Passion for fifty years. Every dawn before crowds of pilgrims, his celebration of Holy Mass lasted over two hours—weeping silently at the Consecration as he raised the Sacred Host with pierced hands, visibly united to Calvary.
+
+Before his final breath on September 23, 1968, Padre Pio left the world an enduring witness honored in St. Carlo Acutis’s exhibition: “It would be easier for the world to survive without the sun than to do without the Holy Mass.”
+
+Closing Prayer:
+Lord Jesus Christ, High Priest and Victim upon the altar, Who united Saint Padre Pio so intimately to Your Passion in the Holy Eucharist, awaken our reverence at every Mass. Stay with us in the Blessed Sacrament, forgive our sins, and let our hearts burn with faith in Your Real Presence, now and forever. Amen.
+
+Music: Wolfgang Amadeus Mozart — Ave Verum Corpus, K. 618
+
+#EucharisticMiraclesOfTheWorld #StPadrePio #SanGiovanniRotondo #AveVerumCorpus #RealPresence #HolyMass #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/padre-pio-reel', (_req, res) => res.redirect(302, '/san-giovanni-rotondo-st-padre-pio-1918-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'pagani-st-alphonsus-liguori-1745-eucharistic-miracle-reel',
+  mp4Name: 'pagani-st-alphonsus-liguori-1745-eucharistic-miracle-reel.mp4',
+  posterName: 'pagani-st-alphonsus-liguori-1745-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Pagani-St-Alphonsus-Liguori-1745-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Pagani-St-Alphonsus-Liguori-1745-Cover.jpg',
+  pageTitle: 'Pagani, Italy (1745 AD) — St. Alphonsus Liguori & Visits to the Blessed Sacrament | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Pagani, Italy (1745) — St. Alphonsus Liguori',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>César Franck’s <em>Panis Angelicus</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling Redemptorist founder and Doctor of the Church St. Alphonsus Liguori, author of <em>Visits to the Most Blessed Sacrament</em> and the timeless Act of Spiritual Communion.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 54s • 6.2 MB)',
+  ver: 1,
+  caption: `Pagani, Italy (1745 AD) — St. Alphonsus Liguori & Visits to the Most Blessed Sacrament
+
+In eighteenth-century southern Italy, brilliant Neapolitan lawyer Saint Alphonsus Maria de’ Liguori laid down his court robes to found the Redemptorists and preach God’s mercy to the forgotten poor. Amid Jansenist coldness that kept the faithful away from the altar rail, he composed his beloved classic Visits to the Most Blessed Sacrament in 1745—inviting every soul to spend quiet daily minutes before Jesus waiting in the tabernacle.
+
+Named Doctor of the Church by Pope Pius IX, St. Alphonsus also gave Catholics across the globe his classic Act of Spiritual Communion, honored in St. Carlo Acutis’s international exhibition.
+
+Closing Prayer:
+My Jesus, I believe that You are truly present in the Most Holy Sacrament. I love You above all things, and I desire to receive You into my soul. Since I cannot always receive You sacramentally, come spiritually into my heart, and never permit me to be separated from You. Amen.
+
+Music: César Franck — Panis Angelicus
+
+#EucharisticMiraclesOfTheWorld #StAlphonsusLiguori #Pagani #PanisAngelicus #SpiritualCommunion #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/alphonsus-liguori-reel', (_req, res) => res.redirect(302, '/pagani-st-alphonsus-liguori-1745-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'foligno-st-angela-1291-eucharistic-miracle-reel',
+  mp4Name: 'foligno-st-angela-1291-eucharistic-miracle-reel.mp4',
+  posterName: 'foligno-st-angela-1291-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Foligno-St-Angela-1291-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Foligno-St-Angela-1291-Cover.jpg',
+  pageTitle: 'Foligno, Italy (1291 AD) — St. Angela of Foligno & the Living Host | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Foligno, Italy (1291) — St. Angela of Foligno',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gabriel Fauré’s <em>Cantique de Jean Racine</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling Franciscan Tertiary mystic St. Angela of Foligno, “Mistress of Theologians,” who beheld the radiant majesty of Christ hidden in the consecrated Host and lived twelve years sustained by the Eucharist.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 57s • 6.2 MB)',
+  ver: 1,
+  caption: `Foligno, Italy (1291 AD) — St. Angela of Foligno & the Radiant Majesty of the Host
+
+In the medieval Umbrian town of Foligno, wealthy noblewoman Angela underwent a radical conversion after sudden family grief, giving away her possessions to serve lepers as a Franciscan Tertiary. Dictated to her confessor Brother Arnaldo in her celebrated Memorial, she beheld the radiant countenance of Christ during the elevation of the Host and experienced extraordinary sweetness in Holy Communion—sustained in profound Eucharistic union for twelve years.
+
+Honored as the “Mistress of Theologians” and canonized by Pope Francis in 2013, her Eucharistic witness stands in St. Carlo Acutis’s exhibition as a beacon of conversion and awe before the altar.
+
+Closing Prayer:
+Lord Jesus Christ, Who turned the grief of Saint Angela of Foligno into burning love for the Blessed Sacrament, purify our hearts from every distraction. Feed our souls with the Living Bread from heaven, and teach us to recognize Your majesty hidden beneath the humble veil of the Host. Amen.
+
+Music: Gabriel Fauré — Cantique de Jean Racine, Op. 11
+
+#EucharisticMiraclesOfTheWorld #StAngelaOfFoligno #Foligno #CantiqueDeJeanRacine #RealPresence #Umbria #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/angela-foligno-reel', (_req, res) => res.redirect(302, '/foligno-st-angela-1291-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'florence-st-mary-magdalene-pazzi-1585-eucharistic-miracle-reel',
+  mp4Name: 'florence-st-mary-magdalene-pazzi-1585-eucharistic-miracle-reel.mp4',
+  posterName: 'florence-st-mary-magdalene-pazzi-1585-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Florence-St-Mary-Magdalene-Pazzi-1585-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Florence-St-Mary-Magdalene-Pazzi-1585-Cover.jpg',
+  pageTitle: 'Florence, Italy (1585 AD) — St. Mary Magdalene de’ Pazzi & Eucharistic Fire | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Florence, Italy (1585) — St. Mary Magdalene de’ Pazzi',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gregorian Chant <em>O Salutaris Hostia</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling Florentine Carmelite mystic St. Mary Magdalene de’ Pazzi, whose incandescent Eucharistic ecstasies and unforgettable cry, “Love is not loved!”, were transcribed live by her sisters at Santa Maria degli Angeli.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 55s • 6.4 MB)',
+  ver: 1,
+  caption: `Florence, Italy (1585 AD) — St. Mary Magdalene de’ Pazzi & the Cry “Love Is Not Loved!”
+
+In Renaissance Florence at the Carmelite monastery of Santa Maria degli Angeli, young noblewoman Saint Mary Magdalene de’ Pazzi burned with an extraordinary hunger for the Blessed Sacrament. Immediately after receiving Holy Communion, she entered incandescent ecstasies lasting for hours—ringing the convent bells and crying out through the cloister in tears, “O Love! Love is not loved! Love is not known!”
+
+Transcribed word for word by her Carmelite sisters and preserved in St. Carlo Acutis’s exhibition, her Eucharistic witness calls every generation to console the forgotten Heart of Christ in the tabernacle.
+
+Closing Prayer:
+Lord Jesus Christ, Eternal Love dwelling silently upon our altars, Who enkindled the heart of Saint Mary Magdalene de’ Pazzi with holy fire at every Communion, forgive the coldness of our age. Grant that we may console Your Sacred Heart and make Your Eucharistic Love known and loved throughout the world. Amen.
+
+Music: Gregorian Chant — O Salutaris Hostia
+
+#EucharisticMiraclesOfTheWorld #StMaryMagdaleneDePazzi #Florence #OSalutarisHostia #LoveIsNotLoved #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/mary-magdalene-pazzi-reel', (_req, res) => res.redirect(302, '/florence-st-mary-magdalene-pazzi-1585-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'lisieux-st-therese-1884-eucharistic-miracle-reel',
+  mp4Name: 'lisieux-st-therese-1884-eucharistic-miracle-reel.mp4',
+  posterName: 'lisieux-st-therese-1884-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Lisieux-St-Therese-1884-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Lisieux-St-Therese-1884-Cover.jpg',
+  pageTitle: 'Lisieux, France (1884 AD) — St. Thérèse of Lisieux & Her First Communion | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Lisieux, France (1884) — St. Thérèse of Lisieux',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>J. S. Bach’s <em>Jesu, Joy of Man’s Desiring</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling eleven-year-old St. Thérèse of the Child Jesus on May 8, 1884, when her First Holy Communion became a tender “fusion” of love that shaped her Little Way and Doctorate of the Church.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 54s • 6.0 MB)',
+  ver: 1,
+  caption: `Lisieux, France (May 8, 1884) — St. Thérèse of Lisieux & the First Kiss of Jesus
+
+In Normandy on May 8, 1884, eleven-year-old Thérèse Martin knelt in white veil at the Benedictine Abbey of Lisieux to receive her First Holy Communion. In Story of a Soul, she recalled that unforgettable moment not as a fleeting emotion but as a mystical union: “It was a kiss of love… it was no longer a look, it was a fusion—Thérèse had disappeared like a drop of water lost in the ocean.”
+
+Entering Carmel at fifteen and later proclaimed Doctor of the Church by St. John Paul II, the Little Flower’s Eucharistic testimony in St. Carlo Acutis’s exhibition shows that Jesus desires not grand gestures, but childlike trust at every altar.
+
+Closing Prayer:
+Lord Jesus Christ, Who embraced young Saint Thérèse of Lisieux with a kiss of Merciful Love at her First Communion, draw us to Your tabernacle with childlike confidence. Teach us to offer every small sacrifice in union with Your Holy Mass, until we see You face to face in heaven. Amen.
+
+Music: Johann Sebastian Bach — Jesu, Joy of Man’s Desiring (BWV 147)
+
+#EucharisticMiraclesOfTheWorld #StThereseOfLisieux #Lisieux #JesuJoyOfMansDesiring #LittleWay #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/therese-lisieux-reel', (_req, res) => res.redirect(302, '/lisieux-st-therese-1884-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'citta-di-castello-st-veronica-giuliani-1697-eucharistic-miracle-reel',
+  mp4Name: 'citta-di-castello-st-veronica-giuliani-1697-eucharistic-miracle-reel.mp4',
+  posterName: 'citta-di-castello-st-veronica-giuliani-1697-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Citta-di-Castello-St-Veronica-Giuliani-1697-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Citta-di-Castello-St-Veronica-Giuliani-1697-Cover.jpg',
+  pageTitle: 'Città di Castello (1697 AD) — St. Veronica Giuliani & the Eucharistic Heart | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Città di Castello (1697) — St. Veronica Giuliani',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>J. S. Bach’s <em>Air on the G String</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling Capuchin Poor Clare abbess St. Veronica Giuliani, who bore the stigmata on Good Friday 1697, drew her exact interior visions under obedience, and after her death in 1727 was found with the instruments of Christ’s Passion physically imprinted upon her heart.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 10s • 6.9 MB)',
+  ver: 1,
+  caption: `Città di Castello, Italy (1697 AD) — St. Veronica Giuliani & the Seal of Christ’s Passion
+
+In the Capuchin Poor Clare monastery of Città di Castello in Umbria, Abbess Saint Veronica Giuliani spent decades in hidden reparation before the Blessed Sacrament. On Good Friday, April 5, 1697, she received the visible stigmata, and under strict obedience to her bishop and confessors recorded twenty-two thousand pages of spiritual diaries—including a detailed drawing of the Passion emblems she felt imprinted within her heart through Eucharistic union.
+
+Following her death on July 9, 1727, a bishop-mandated medical autopsy verified those exact emblems physically engraved inside her heart—a documented testimony preserved in St. Carlo Acutis’s exhibition and confirmed at her canonization in 1839.
+
+Closing Prayer:
+Lord Jesus Christ, Crucified Savior present upon our altars, Who sealed the heart of Saint Veronica Giuliani with the living memory of Your Passion, unite our hearts to Yours in the Blessed Sacrament. Strengthen us through daily prayer and Holy Communion to love You faithfully until our final breath. Amen.
+
+Music: Johann Sebastian Bach — Air on the G String
+
+#EucharisticMiraclesOfTheWorld #StVeronicaGiuliani #CittaDiCastello #AirOnTheGString #RealPresence #Umbria #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/veronica-giuliani-reel', (_req, res) => res.redirect(302, '/citta-di-castello-st-veronica-giuliani-1697-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'rome-st-philip-neri-1544-eucharistic-miracle-reel',
+  mp4Name: 'rome-st-philip-neri-1544-eucharistic-miracle-reel.mp4',
+  posterName: 'rome-st-philip-neri-1544-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Rome-St-Philip-Neri-1544-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Rome-St-Philip-Neri-1544-Cover.jpg',
+  pageTitle: 'Rome, Italy (1544–1595) — St. Philip Neri & Ecstasy at the Altar | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Rome, Italy (1544–1595) — St. Philip Neri',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Wolfgang Amadeus Mozart’s <em>Ave Verum Corpus</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling the Apostle of Rome, whose heart physically enlarged in divine fire at Pentecost 1544, who levitated at the Elevation of the Host, and who spread the Forty Hours Devotion across Rome.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 47s • 5.9 MB)',
+  ver: 1,
+  caption: `Rome, Italy (1544–1595) — St. Philip Neri & the Enlarged Heart of Eucharistic Fire
+
+In sixteenth-century Rome, Florentine priest Saint Philip Neri rekindled the Eternal City with infectious joy, warmth, and incandescent devotion to the Blessed Sacrament. On Pentecost in 1544 in the Catacombs of St. Sebastian, a globe of divine fire entered his chest, physically enlarging his heart and curving two ribs—confirmed by sworn physicians at his autopsy fifty-one years later.
+
+During Holy Mass at the Chiesa Nuova, altar servers often locked the chapel doors while Philip remained rapt in motionless ecstasy—repeatedly witnessed levitating above the altar floor while elevating the consecrated Host—and he popularized the Forty Hours Devotion (Quarant’Ore) so Rome would never leave the tabernacle alone.
+
+Closing Prayer:
+Lord Jesus Christ, Who filled the heart of Saint Philip Neri with living fire before Your altar, warm our hearts with joyful reverence for the Blessed Sacrament. Draw us faithfully to Holy Mass and quiet adoration, that our lives may radiate Your peace and mercy in the world. Amen.
+
+Music: Wolfgang Amadeus Mozart — Ave Verum Corpus (K. 618)
+
+#EucharisticMiraclesOfTheWorld #StPhilipNeri #Rome #AveVerumCorpus #QuarantOre #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/philip-neri-reel', (_req, res) => res.redirect(302, '/rome-st-philip-neri-1544-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'wartburg-st-elizabeth-of-hungary-1225-eucharistic-miracle-reel',
+  mp4Name: 'wartburg-st-elizabeth-of-hungary-1225-eucharistic-miracle-reel.mp4',
+  posterName: 'wartburg-st-elizabeth-of-hungary-1225-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Wartburg-St-Elizabeth-of-Hungary-1225-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Wartburg-St-Elizabeth-of-Hungary-1225-Cover.jpg',
+  pageTitle: 'Wartburg & Marburg (1225 AD) — St. Elizabeth of Hungary & the Tabernacle | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Wartburg, Germany (1225) — St. Elizabeth of Hungary',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>César Franck’s <em>Panis Angelicus</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling medieval queen and Franciscan Tertiary St. Elizabeth of Hungary, who laid her golden crown on the church floor before the Blessed Sacrament and drew superhuman charity for the poor from daily Mass and adoration.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 46s • 6.2 MB)',
+  ver: 1,
+  caption: `Wartburg & Marburg, Germany (1225 AD) — St. Elizabeth of Hungary & the Crown Laid Before the Altar
+
+Born a Hungarian princess and married at Wartburg Castle in Thuringia, Saint Elizabeth of Hungary astonished medieval Europe by placing the Blessed Sacrament above every royal privilege. Entering church one feast day, she removed her jeweled crown and laid it humbly on the floor before the altar, whispering that no creature should wear gold before the Crucified King.
+
+From dawn Masses and nocturnal adoration before the tabernacle, Elizabeth drew the courage to feed hundreds of starving villagers daily and nurse lepers in Eisenach and Marburg—showing that genuine Eucharistic adoration always blossoms into fearless love for the poor.
+
+Closing Prayer:
+Lord Jesus Christ, King of Kings hidden in the Blessed Sacrament, Who moved Saint Elizabeth of Hungary to lay down her earthly crown at Your altar, strip away our pride and selfishness. Nourish us with the Bread of Life so we may recognize and serve You lovingly in the poor and forgotten. Amen.
+
+Music: César Franck — Panis Angelicus
+
+#EucharisticMiraclesOfTheWorld #StElizabethOfHungary #Wartburg #PanisAngelicus #RealPresence #FranciscanTertiary #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/elizabeth-of-hungary-reel', (_req, res) => res.redirect(302, '/wartburg-st-elizabeth-of-hungary-1225-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'turin-st-dominic-savio-1854-eucharistic-miracle-reel',
+  mp4Name: 'turin-st-dominic-savio-1854-eucharistic-miracle-reel.mp4',
+  posterName: 'turin-st-dominic-savio-1854-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Turin-St-Dominic-Savio-1854-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Turin-St-Dominic-Savio-1854-Cover.jpg',
+  pageTitle: 'Turin, Italy (1854–1857) — St. Dominic Savio & Ecstasy Before the Tabernacle | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Turin, Italy (1854–1857) — St. Dominic Savio',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gabriel Fauré’s <em>Cantique de Jean Racine</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling young disciple of St. John Bosco whose First Communion vow “Death rather than sin” and six-hour Eucharistic ecstasy behind the Valdocco high altar made him the youngest non-martyr saint.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 47s • 6.1 MB)',
+  ver: 1,
+  caption: `Turin, Italy (1854–1857) — St. Dominic Savio & Ecstasies Before the Tabernacle
+
+Born near Turin, Saint Dominic Savio vowed at his First Holy Communion at age seven to take Jesus and Mary as his dearest friends and wrote his immortal motto: “Death rather than sin.” At the Valdocco Oratory under Saint John Bosco’s fatherly care, his devotion to Jesus in the tabernacle grew incandescent.
+
+One morning after Mass, classmates searched everywhere when he missed lessons and midday dinner, until Don Bosco found the fourteen-year-old boy kneeling motionless behind the high altar for six uninterrupted hours—softly asking if Mass had already ended. Strengthened by Viaticum in Mondonio on March 9, 1857, he smiled radiantly and whispered, “Oh, what a beautiful thing I see!”
+
+Closing Prayer:
+Lord Jesus Christ, Who captivated the young heart of Saint Dominic Savio before Your tabernacle, guard our youth and our families in purity and joy. Teach us to choose grace over sin, to treasure Holy Communion as our greatest joy, and to walk cheerfully toward heaven with You. Amen.
+
+Music: Gabriel Fauré — Cantique de Jean Racine, Op. 11
+
+#EucharisticMiraclesOfTheWorld #StDominicSavio #Turin #Valdocco #CantiqueDeJeanRacine #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/dominic-savio-reel', (_req, res) => res.redirect(302, '/turin-st-dominic-savio-1854-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'rome-st-pius-x-1905-eucharistic-miracle-reel',
+  mp4Name: 'rome-st-pius-x-1905-eucharistic-miracle-reel.mp4',
+  posterName: 'rome-st-pius-x-1905-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Rome-Pope-St-Pius-X-1905-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Rome-Pope-St-Pius-X-1905-Cover.jpg',
+  pageTitle: 'Rome, Italy (1905–1910) — Pope St. Pius X, Pope of the Eucharist | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Rome, Italy (1905–1910) — Pope St. Pius X',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong><em>Pange Lingua Gloriosi</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—honoring Pope St. Pius X, the “Pope of the Eucharist,” who issued <em>Sacra Tridentina Synodus</em> (1905) restoring daily Holy Communion and <em>Quam Singulari</em> (1910) welcoming children to First Communion at age seven.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 48s • 6.2 MB)',
+  ver: 1,
+  caption: `Rome, Italy (1905–1910) — Pope St. Pius X, The Pope of the Eucharist
+
+Born to a humble village postman in Riese, Italy, Giuseppe Sarto rose to the Chair of Saint Peter as Pope Saint Pius X in 1903 with the motto “To restore all things in Christ.” To heal centuries of Jansenist rigorism that kept the faithful away from the altar, he issued Sacra Tridentina Synodus (1905), proclaiming that daily Holy Communion is not a prize for the perfect but daily medicine and strength for every soul in grace.
+
+Five years later in Quam Singulari (1910), he lowered the age of First Holy Communion to around age seven—opening the tabernacle to generations of children and reminding the world that “Holy Communion is the shortest and safest way to heaven.”
+
+Closing Prayer:
+Lord Jesus Christ, Who inspired Pope Saint Pius X to welcome both children and adults daily to Your Eucharistic banquet, renew our love for the Holy Sacrifice of the Mass. Grant that every parish and family may find in the Blessed Sacrament the shortest and safest way to heaven. Amen.
+
+Music: Traditional Gregorian Chant — Pange Lingua Gloriosi
+
+#EucharisticMiraclesOfTheWorld #PopeStPiusX #QuamSingulari #PangeLingua #DailyCommunion #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/pius-x-reel', (_req, res) => res.redirect(302, '/rome-st-pius-x-1905-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'niepokalanow-st-maximilian-kolbe-1941-eucharistic-miracle-reel',
+  mp4Name: 'niepokalanow-st-maximilian-kolbe-1941-eucharistic-miracle-reel.mp4',
+  posterName: 'niepokalanow-st-maximilian-kolbe-1941-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Niepokalanow-St-Maximilian-Kolbe-1941-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Niepokalanow-St-Maximilian-Kolbe-1941-Cover.jpg',
+  pageTitle: 'Niepokalanów & Auschwitz (1941) — St. Maximilian Kolbe & Perpetual Adoration | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Niepokalanów & Auschwitz (1941) — St. Maximilian Kolbe',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gregorian Chant <em>O Salutaris Hostia</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling Polish Franciscan martyr St. Maximilian Kolbe, whose Perpetual Adoration chapel at Niepokalanów forged the sacrificial love he offered in the starvation bunker of Auschwitz on August 14, 1941.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 52s • 6.0 MB)',
+  ver: 1,
+  caption: `Niepokalanów & Auschwitz, Poland (1930–1941) — St. Maximilian Kolbe & the Eucharist Lived to the Cross
+
+At Niepokalanów—the City of the Immaculate—Saint Maximilian Maria Kolbe and more than seven hundred Franciscan friars rotated day and night in Perpetual Adoration before the exposed Blessed Sacrament. “If angels could be jealous of men,” Father Kolbe taught, “they would be so for one reason: Holy Communion.”
+
+Arrested in 1941 after sheltering thousands of refugees including two thousand Jewish neighbors, he stepped calmly forward in Auschwitz to take the place of condemned husband and father Franciszek Gajowniczek—“I am a Catholic priest”—turning the dark starvation bunker into a chapel of Eucharistic hymns and self-giving love until the vigil of the Assumption.
+
+Closing Prayer:
+Lord Jesus Christ, Who strengthened Saint Maximilian Kolbe through Perpetual Adoration to lay down his life for his neighbor, make us living tabernacles of Your mercy. Grant that the Bread of Heaven we receive at Mass may conquer hatred with love and bring Your light into every darkness. Amen.
+
+Music: Gregorian Chant — O Salutaris Hostia
+
+#EucharisticMiraclesOfTheWorld #StMaximilianKolbe #Niepokalanow #Auschwitz #OSalutarisHostia #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/maximilian-kolbe-reel', (_req, res) => res.redirect(302, '/niepokalanow-st-maximilian-kolbe-1941-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'milan-assisi-st-carlo-acutis-2006-eucharistic-miracle-reel',
+  mp4Name: 'milan-assisi-st-carlo-acutis-2006-eucharistic-miracle-reel.mp4',
+  posterName: 'milan-assisi-st-carlo-acutis-2006-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Milan-Assisi-St-Carlo-Acutis-2006-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Milan-Assisi-St-Carlo-Acutis-2006-Cover.jpg',
+  pageTitle: 'Milan & Assisi (1991–2006) — St. Carlo Acutis, Highway to Heaven | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Milan & Assisi (1991–2006) — St. Carlo Acutis',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>J. S. Bach’s <em>Air on the G String</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—honoring St. Carlo Acutis, creator of the international Eucharistic Miracles exhibition, daily communicant from age seven, and first millennial saint canonized in September 2025.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 53s • 5.9 MB)',
+  ver: 1,
+  caption: `Milan & Assisi, Italy (1991–2006) — St. Carlo Acutis & “My Highway to Heaven”
+
+Born in 1991 and raised in Milan, teenager Saint Carlo Acutis loved soccer, video games, and computer programming—yet his entire life revolved around Jesus truly present in the Blessed Sacrament. From his First Holy Communion at age seven until his death at fifteen, Carlo never missed daily Mass and knelt quietly before the tabernacle every single day.
+
+Between ages eleven and fifteen, he researched and coded the international exhibition of The Eucharistic Miracles of the World, now displayed across five continents. Resting today in Assisi and canonized in September 2025 as the first millennial saint, his radiant words continue to call our generation home: “The Eucharist is my highway to heaven.”
+
+Closing Prayer:
+Lord Jesus Christ, Living Bread come down from heaven, Who filled young Saint Carlo Acutis with ardent love for Your Real Presence in the tabernacle, awaken our generation to the miracle upon every altar. Make the Holy Eucharist our highway to heaven, until we behold Your face forever in glory. Amen.
+
+Music: Johann Sebastian Bach — Air on the G String
+
+#EucharisticMiraclesOfTheWorld #StCarloAcutis #HighwayToHeaven #Assisi #AirOnTheGString #RealPresence #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/carlo-acutis-reel', (_req, res) => res.redirect(302, '/milan-assisi-st-carlo-acutis-2006-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'antioch-rome-st-ignatius-107-eucharistic-miracle-reel',
+  mp4Name: 'antioch-rome-st-ignatius-107-eucharistic-miracle-reel.mp4',
+  posterName: 'antioch-rome-st-ignatius-107-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Antioch-Rome-St-Ignatius-107-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Antioch-Rome-St-Ignatius-107-Cover.jpg',
+  pageTitle: 'Antioch & Rome (c. 107 AD) — St. Ignatius of Antioch, Medicine of Immortality | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Antioch & Rome (c. 107 AD) — St. Ignatius of Antioch',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>William Byrd’s <em>Ave Verum Corpus</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—tracing St. Ignatius of Antioch, direct disciple of St. John the Apostle, who confessed the Eucharist as the true Flesh of Christ and “the medicine of immortality” on his chained road to martyrdom in Rome.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 38s • 5.9 MB)',
+  ver: 2,
+  caption: `Antioch & Rome (c. 107 AD) — St. Ignatius of Antioch & “The Medicine of Immortality”
+
+Around 107 AD, Saint Ignatius, third Bishop of Antioch and a direct disciple of the Apostle John, was marched in iron chains toward martyrdom in Rome under Emperor Trajan. Along the way, he wrote seven luminous letters to the early churches bearing unbroken apostolic witness to the Real Presence.
+
+To the Ephesians he called the consecrated Host “the medicine of immortality, and the antidote that we should not die, but live forever in Jesus Christ.” To the Smyrnaeans he condemned those who abstained from the Eucharist because they refused to confess it is the very Flesh of our Savior Jesus Christ.
+
+Closing Prayer:
+Lord Jesus Christ, through the fearless witness of Saint Ignatius of Antioch, deepen our faith in Your true Flesh and Blood upon the altar. Feed our souls with this medicine of immortality, unite Your Church around the one Eucharistic Bread, and make our lives a pure offering of love for You. Amen.
+
+Music: William Byrd — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #StIgnatiusOfAntioch #MedicineOfImmortality #ChurchFathers #RealPresence #AveVerumCorpus #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-ignatius-antioch-reel', (_req, res) => res.redirect(302, '/antioch-rome-st-ignatius-107-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'rome-st-justin-martyr-155-eucharistic-miracle-reel',
+  mp4Name: 'rome-st-justin-martyr-155-eucharistic-miracle-reel.mp4',
+  posterName: 'rome-st-justin-martyr-155-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Rome-St-Justin-Martyr-155-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Rome-St-Justin-Martyr-155-Cover.jpg',
+  pageTitle: 'Rome (c. 155 AD) — St. Justin Martyr, First Witness to the Sunday Mass | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Rome (c. 155 AD) — St. Justin Martyr',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>J. S. Bach’s <em>Air on the G String</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting St. Justin Martyr’s <em>First Apology</em> to Emperor Antoninus Pius, the earliest surviving eyewitness description of the Sunday Mass and the Church’s confession of the Real Presence.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 41s • 6.0 MB)',
+  ver: 3,
+  caption: `Rome (c. 155 AD) — St. Justin Martyr & the Earliest Witness to Sunday Mass
+
+Around 155 AD, Christian philosopher Saint Justin Martyr wrote his First Apology to Emperor Antoninus Pius, preserving the earliest detailed eyewitness account of the Sunday Mass outside the New Testament: Scripture readings from the Apostles and Prophets, homily, prayers of the faithful, and the consecration of bread and wine mixed with water.
+
+Justin left no room for mere symbolism: “We do not receive these as common bread nor common drink... we have been taught that the food blessed by the prayer of His word is the Flesh and Blood of that same incarnate Jesus.”
+
+Closing Prayer:
+Lord Jesus Christ, Eternal Word made flesh, through the bold testimony of Saint Justin Martyr, open our eyes whenever we gather on Sunday for the Holy Sacrifice of the Mass. Never let us treat Your altar as common bread, but help us adore You in spirit and truth, and witness fearlessly to Your living presence. Amen.
+
+Music: Johann Sebastian Bach — Air on the G String
+
+#EucharisticMiraclesOfTheWorld #StJustinMartyr #FirstApology #SundayMass #ChurchFathers #RealPresence #AirOnTheGString #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-justin-martyr-reel', (_req, res) => res.redirect(302, '/rome-st-justin-martyr-155-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'constantinople-st-john-chrysostom-398-eucharistic-miracle-reel',
+  mp4Name: 'constantinople-st-john-chrysostom-398-eucharistic-miracle-reel.mp4',
+  posterName: 'constantinople-st-john-chrysostom-398-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Constantinople-St-John-Chrysostom-398-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Constantinople-St-John-Chrysostom-398-Cover.jpg',
+  pageTitle: 'Constantinople (c. 398 AD) — St. John Chrysostom, Doctor of the Eucharist | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Constantinople (c. 398 AD) — St. John Chrysostom',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Wolfgang Amadeus Mozart’s <em>Ave Verum Corpus</em> (K. 618)</strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—honoring St. John Chrysostom, the “Golden-Mouthed” Archbishop of Constantinople and Doctor of the Eucharist, who preached the angelic awe of every Mass and Christ’s presence in the Host and the poor.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 36s • 5.7 MB)',
+  ver: 2,
+  caption: `Constantinople (c. 398 AD) — St. John Chrysostom, Golden-Mouthed Doctor of the Eucharist
+
+Called Chrysostom—“Golden-Mouthed”—for his incandescent preaching, Archbishop Saint John Chrysostom set fourth-century Constantinople ablaze with reverence before the altar. “It is not man who causes the offerings to become the Body and Blood of Christ,” he thundered, “but Christ Himself who was crucified for us.”
+
+He taught that at the hour of consecration the sanctuary is filled with choirs of angels standing in trembling awe before their slain King—and urged the faithful to honor that same living Body of Christ in the poor waiting at the church doors.
+
+Closing Prayer:
+Lord Jesus Christ, High Priest and Victim of the altar, through the intercession of Saint John Chrysostom, awaken our hearts to the awe of every Mass. Grant us the eyes of faith to behold the heavenly liturgy around Your chalice, and the charity to honor Your living Body in every suffering neighbor. Amen.
+
+Music: Wolfgang Amadeus Mozart — Ave Verum Corpus (K. 618)
+
+#EucharisticMiraclesOfTheWorld #StJohnChrysostom #DoctorOfTheEucharist #Constantinople #RealPresence #AveVerumCorpus #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-john-chrysostom-reel', (_req, res) => res.redirect(302, '/constantinople-st-john-chrysostom-398-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'tamanrasset-st-charles-de-foucauld-1916-eucharistic-miracle-reel',
+  mp4Name: 'tamanrasset-st-charles-de-foucauld-1916-eucharistic-miracle-reel.mp4',
+  posterName: 'tamanrasset-st-charles-de-foucauld-1916-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Tamanrasset-St-Charles-de-Foucauld-1916-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Tamanrasset-St-Charles-de-Foucauld-1916-Cover.jpg',
+  pageTitle: 'Beni Abbès & Tamanrasset (1901–1916) — St. Charles de Foucauld, Adoration in the Sahara | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Sahara Desert (1901–1916) — St. Charles de Foucauld',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gabriel Fauré’s <em>Cantique de Jean Racine</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling St. Charles de Foucauld, the French cavalry officer turned Sahara hermit who spent up to twelve hours daily in nocturnal adoration before the Blessed Sacrament and died beside the untouched Host at Tamanrasset.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 36s • 5.7 MB)',
+  ver: 3,
+  caption: `Beni Abbès & Tamanrasset (1901–1916) — St. Charles de Foucauld & Adoration Beneath the Sahara Stars
+
+Once a wealthy French cavalry officer who had lost his faith, Charles de Foucauld was pierced by grace in 1886 and ordained a priest to carry the Blessed Sacrament deep into the Algerian Sahara where Jesus had never yet dwelled.
+
+In his mud-brick chapels at Beni Abbès and among the Tuareg of Tamanrasset, Brother Charles knelt up to twelve hours a day before the exposed Host, calling the tabernacle “the beating heart of the Sahara.” On December 1, 1916, he was martyred beside his chapel—and rescuers found the gilded lunette holding the consecrated Host lying untouched in the sand beside him.
+
+Closing Prayer:
+Lord Jesus, hidden in the silence of the tabernacle, through the witness of Saint Charles de Foucauld, teach us to adore You in quiet trust and total abandonment. Make our hearts a humble dwelling place for Your Real Presence, that we may carry Your gentleness as brothers and sisters to all the world. Amen.
+
+Music: Gabriel Fauré — Cantique de Jean Racine
+
+#EucharisticMiraclesOfTheWorld #StCharlesDeFoucauld #Sahara #Tamanrasset #EucharisticAdoration #RealPresence #CantiqueDeJeanRacine #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-charles-de-foucauld-reel', (_req, res) => res.redirect(302, '/tamanrasset-st-charles-de-foucauld-1916-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'palencia-st-manuel-gonzalez-garcia-1902-eucharistic-miracle-reel',
+  mp4Name: 'palencia-st-manuel-gonzalez-garcia-1902-eucharistic-miracle-reel.mp4',
+  posterName: 'palencia-st-manuel-gonzalez-garcia-1902-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Palencia-St-Manuel-Gonzalez-Garcia-1902-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Palencia-St-Manuel-Gonzalez-Garcia-1902-Cover.jpg',
+  pageTitle: 'Palomares & Palencia (1902–1940) — St. Manuel González García, Bishop of the Abandoned Tabernacle | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Palomares & Palencia (1902) — St. Manuel González García',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>César Franck’s <em>Panis Angelicus</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—telling the deeply moving story of St. Manuel González García, whose encounter with a neglected village tabernacle in Palomares del Río sparked the worldwide Union for Eucharistic Reparation.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 47s • 5.8 MB)',
+  ver: 1,
+  caption: `Palomares del Río & Palencia, Spain (1902–1940) — St. Manuel González García, Bishop of the Abandoned Tabernacle
+
+In February 1902, newly ordained Spanish priest Manuel González García entered the dusty, empty village church of Palomares del Río and found torn linens and a neglected wooden tabernacle—where Jesus waited wholly forgotten. Kneeling in tears, he perceived Christ’s sorrowful gaze asking never to be left alone again.
+
+As Bishop of Málaga and Palencia, Saint Manuel founded the Eucharistic Missionaries of Nazareth and the Union for Eucharistic Reparation. Before dying in 1940, he asked to be buried beside a tabernacle so his very bones might keep saying: “Here is Jesus—do not leave Him alone.”
+
+Closing Prayer:
+Lord Jesus Christ, Prisoner of Love in every tabernacle of the earth, through the intercession of Saint Manuel González García, awaken our gratitude for Your hidden presence. Draw us often to visit You in quiet churches, console You for every indifference, and make our lives a lamp of faithful adoration before Your altar. Amen.
+
+Music: César Franck — Panis Angelicus
+
+#EucharisticMiraclesOfTheWorld #StManuelGonzalezGarcia #AbandonedTabernacle #Palencia #EucharisticReparation #PanisAngelicus #RealPresence #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-manuel-gonzalez-reel', (_req, res) => res.redirect(302, '/palencia-st-manuel-gonzalez-garcia-1902-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'calcutta-st-mother-teresa-1973-eucharistic-miracle-reel',
+  mp4Name: 'calcutta-st-mother-teresa-1973-eucharistic-miracle-reel.mp4',
+  posterName: 'calcutta-st-mother-teresa-1973-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Calcutta-St-Mother-Teresa-1973-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Calcutta-St-Mother-Teresa-1973-Cover.jpg',
+  pageTitle: 'Calcutta, India (1950–1997) — St. Mother Teresa, One Hour Before Jesus Every Day | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Calcutta, India (1950–1997) — St. Mother Teresa',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>J. S. Bach’s <em>Jesu, Joy of Man’s Desiring</em></strong> and illustrated with <strong>bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—illuminating the hidden Eucharistic secret of St. Mother Teresa of Calcutta, whose 1973 mandate of a daily Holy Hour doubled vocations and united adoration of the Host with love for the poorest of the poor.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 40s • 5.8 MB)',
+  ver: 1,
+  caption: `Calcutta, India (1950–1997) — St. Mother Teresa & One Hour Before Jesus Every Day
+
+When asked how the Missionaries of Charity found the strength to lift the dying from the streets of Calcutta day after day, Saint Mother Teresa never wavered: “We could not do this work for a single week without Jesus in the Blessed Sacrament.”
+
+In 1973, despite overwhelming needs at Nirmal Hriday, she instituted a mandatory daily Holy Hour of silent adoration before the exposed Host—and vocations doubled almost immediately. “We touch the same Jesus in the broken bread and in the broken bodies of the poor.”
+
+Closing Prayer:
+Lord Jesus Christ, Bread of Life broken for the world, through the intercession of Saint Mother Teresa of Calcutta, draw us to spend quiet time in Your Eucharistic presence. Fill our hearts with Your tenderness before the altar, and send us forth to love and serve You in every lonely and suffering soul we meet. Amen.
+
+Music: Johann Sebastian Bach — Jesu, Joy of Man’s Desiring
+
+#EucharisticMiraclesOfTheWorld #StMotherTeresa #Calcutta #DailyHolyHour #EucharisticAdoration #RealPresence #JesuJoyOfMansDesiring #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-mother-teresa-reel', (_req, res) => res.redirect(302, '/calcutta-st-mother-teresa-1973-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'te-deum-december-31-plenary-indulgence-reel',
+  mp4Name: 'te-deum-december-31-plenary-indulgence-reel.mp4',
+  posterName: 'te-deum-december-31-plenary-indulgence-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Te-Deum-December-31-Plenary-Indulgence-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Te-Deum-December-31-Plenary-Indulgence-Cover.jpg',
+  pageTitle: 'The Te Deum & December 31 Plenary Indulgence (Grant 26.1.2) | Soul Sanctum',
+  eyebrow: 'Treasury of the Church • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Te Deum & December 31 Plenary Indulgence (Grant 26.1.2)',
+  summaryHtml: 'Contemplative theological documentary underscored by <strong>Gregorian Chant — <em>Te Deum laudamus</em> (Capella Antiqua München)</strong> and illustrated with <strong>five bespoke Caravaggio-and-Rembrandt-style sacred paintings</strong>—explaining what Catholic indulgences truly are (CCC 1471), the meaning and history of the ancient <em>Te Deum laudamus</em> hymn (from the St. Ambrose &amp; St. Augustine legend to St. Nicetas of Remesiana), and how to receive the New Year’s Eve plenary indulgence under <strong>Enchiridion Indulgentiarum, Grant 26 §1, 2°</strong>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 37s • 8.6 MB)',
+  ver: 2,
+  caption: `The Te Deum & the December 31 Plenary Indulgence (Enchiridion Indulgentiarum, Grant 26 §1, 2°)
+
+As the year closes on December 31, the Catholic Church opens her treasury of grace: under Grant 26.1.2 of the Enchiridion Indulgentiarum, a plenary indulgence is granted to the faithful who devoutly assist at the public recitation or singing of the Te Deum in a church or oratory in thanksgiving for all the favors received throughout the year.
+
+• What is an Indulgence? (CCC 1471)
+An indulgence does not forgive the guilt of sin (that belongs to Confession) nor pardon future sin. Rather, drawing from the infinite merits of Christ and the saints, it remits the temporal punishment still due to sins whose guilt has already been forgiven—applicable to oneself or to a soul in Purgatory.
+
+• What is the Te Deum?
+Opening with “Te Deum laudamus” (“You, O God, we praise”), it is one of Christendom’s oldest and grandest hymns of thanksgiving, sung for over sixteen centuries at Sunday Matins, papal elections, canonizations, and New Year’s Eve.
+
+• Who wrote the Te Deum?
+Ancient pious legend credits St. Ambrose of Milan and St. Augustine of Hippo singing it spontaneously at Augustine’s Easter baptism in 387 AD. Modern patristic scholarship (since Dom Germain Morin in 1894) attributes its final 4th-century Latin form to St. Nicetas of Remesiana, missionary bishop of Dacia, weaving together earlier hymns of the early Church.
+
+• How to Receive the Plenary Indulgence on December 31:
+1. Publicly recite or sing the Te Deum in a church or oratory on Dec. 31.
+2. Sacramental Confession (within ~20 days before or after).
+3. Holy Communion.
+4. Prayer for the Pope’s intentions (e.g., 1 Our Father & 1 Hail Mary).
+5. Complete detachment from all sin, even venial sin.
+
+Closing Prayer:
+You, O God, we praise; You, O Lord, we acclaim. In You, Lord, is our hope, and we shall never hope in vain. Amen.
+
+Music: Gregorian Chant — Te Deum laudamus (Capella Antiqua München)
+
+#TeDeum #PlenaryIndulgence #Grant2612 #December31 #NewYearsEve #CatholicIndulgences #StNicetasOfRemesiana #CatholicTheology #SoulSanctum`,
+});
+app.get('/te-deum-reel', (_req, res) => res.redirect(302, '/te-deum-december-31-plenary-indulgence-reel'));
+app.get('/te-deum-indulgence-reel', (_req, res) => res.redirect(302, '/te-deum-december-31-plenary-indulgence-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'jerusalem-st-cyril-350-eucharistic-miracle-reel',
+  mp4Name: 'jerusalem-st-cyril-350-eucharistic-miracle-reel.mp4',
+  posterName: 'jerusalem-st-cyril-350-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Jerusalem-St-Cyril-350-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Jerusalem-St-Cyril-350-Cover.jpg',
+  pageTitle: 'Jerusalem (c. 350 AD) — St. Cyril of Jerusalem, The Miracle of Cana Upon the Altar | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Jerusalem (c. 350 AD) — St. Cyril of Jerusalem',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Wolfgang Amadeus Mozart’s <em>Ave Verum Corpus</em> (K. 618)</strong> and illustrated with <strong>three bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recalling St. Cyril of Jerusalem’s <em>Mystagogical Catecheses</em> beside the Holy Sepulchre, where he taught that Christ who turned water into wine at Cana truly changes wine into His Blood.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 21s • 4.5 MB)',
+  ver: 1,
+  caption: `Jerusalem (c. 350 AD) — St. Cyril of Jerusalem & The Miracle of Cana Upon the Altar
+
+Around 350 AD, inside the newly built Church of the Holy Sepulchre in Jerusalem—steps from Calvary and the Empty Tomb—Archbishop Saint Cyril delivered his celebrated Mystagogical Catecheses to newly baptized Christians.
+
+“Do not look upon the bread and wine as bare elements,” he taught, “for according to the Lord’s own declaration, they are the Body and Blood of Christ. Christ once turned water into wine at Cana of Galilee—is He not worthy of belief when He changes wine into His Blood?”
+
+Closing Prayer to Christ:
+Lord Jesus Christ, who once changed water into wine at Cana, through the witness of Saint Cyril of Jerusalem, strengthen our faith whenever we approach Your holy altar. Where our human senses see only bread and wine, grant us eyes of faith to adore Your true Body and Blood, and hearts worthy to receive You as our King. Amen.
+
+Music: Wolfgang Amadeus Mozart — Ave Verum Corpus (K. 618)
+
+#EucharisticMiraclesOfTheWorld #StCyrilOfJerusalem #Jerusalem #HolySepulchre #ChurchFathers #RealPresence #AveVerumCorpus #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-cyril-jerusalem-reel', (_req, res) => res.redirect(302, '/jerusalem-st-cyril-350-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'hippo-st-augustine-410-eucharistic-miracle-reel',
+  mp4Name: 'hippo-st-augustine-410-eucharistic-miracle-reel.mp4',
+  posterName: 'hippo-st-augustine-410-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Hippo-St-Augustine-410-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Hippo-St-Augustine-410-Cover.jpg',
+  pageTitle: 'Hippo Regius (c. 410 AD) — St. Augustine of Hippo, Adore Before You Receive | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Hippo Regius (c. 410 AD) — St. Augustine of Hippo',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>César Franck’s <em>Panis Angelicus</em></strong> and illustrated with <strong>three bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—proclaiming St. Augustine of Hippo’s timeless Eucharistic teaching on Psalm 99 (“No one eats that Flesh unless he first adores it”) and his Easter Sermon 272 (“Be what you see, and receive what you are”).',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 31s • 5.0 MB)',
+  ver: 1,
+  caption: `Hippo Regius, North Africa (c. 410 AD) — St. Augustine of Hippo & “No One Eats That Flesh Without Adoring It”
+
+In fifth-century North Africa, Saint Augustine, Bishop of Hippo Regius and Doctor of Grace, illuminated the Western Church with unmistakable clarity on Eucharistic adoration: reflecting on Psalm 99, he wrote, “No one eats that flesh unless he first adores it—indeed, we sin if we do not adore.”
+
+And on Easter morning, pointing to the bread and chalice upon the stone altar, he told the newly baptized: “If you are the Body of Christ and His members, it is your own mystery that lies upon the Lord’s table. Be what you see, and receive what you are.”
+
+Closing Prayer to Christ:
+Lord Jesus Christ, Bread of Heaven and Light of every restless heart, through the witness of Saint Augustine of Hippo, deepen our reverence before Your altar. Teach us never to receive You without first adoring You, and transform our lives through Holy Communion until we truly become what we receive—Your living Body in the world. Amen.
+
+Music: César Franck — Panis Angelicus
+
+#EucharisticMiraclesOfTheWorld #StAugustineOfHippo #HippoRegius #EucharisticAdoration #DoctorOfGrace #RealPresence #PanisAngelicus #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-augustine-hippo-reel', (_req, res) => res.redirect(302, '/hippo-st-augustine-410-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'milan-st-ambrose-390-eucharistic-miracle-reel',
+  mp4Name: 'milan-st-ambrose-390-eucharistic-miracle-reel.mp4',
+  posterName: 'milan-st-ambrose-390-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Milan-St-Ambrose-390-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Milan-St-Ambrose-390-Cover.jpg',
+  pageTitle: 'Milan (c. 390 AD) — St. Ambrose of Milan, The Creative Word Upon the Altar | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Milan (c. 390 AD) — St. Ambrose of Milan',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>William Byrd’s <em>Ave Verum Corpus</em></strong> and illustrated with <strong>three bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—presenting St. Ambrose of Milan’s classic treatise <em>De Mysteriis</em>, proclaiming that the same creative Word of Christ who spoke the cosmos out of nothing changes bread and wine into His true Body and Blood.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 18s • 4.6 MB)',
+  ver: 1,
+  caption: `Milan, Italy (c. 390 AD) — St. Ambrose of Milan & The Creative Word Upon the Altar
+
+In fourth-century Milan, Archbishop Saint Ambrose—spiritual father of Saint Augustine and Doctor of the Church—composed De Mysteriis to answer how earthly bread and wine truly become the Body and Blood of Christ.
+
+“If the word of Elijah had power to call down fire from heaven, shall not the word of Christ have power to change the nature of the elements? Shall not the word of Christ, which could make out of nothing what did not exist, be able to change existing things into what they were not?”
+
+Closing Prayer to Christ:
+Lord Jesus Christ, Eternal Word through whom all things were made, through the witness of Saint Ambrose of Milan, deepen our wonder at every consecration. Trusting Your almighty word above our senses, may we adore Your true Flesh and Blood upon the altar and let Your grace transform our lives into a living offering of love. Amen.
+
+Music: William Byrd — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #StAmbroseOfMilan #DeMysteriis #Milan #ChurchFathers #RealPresence #AveVerumCorpus #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-ambrose-milan-reel', (_req, res) => res.redirect(302, '/milan-st-ambrose-390-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'lyons-st-irenaeus-180-eucharistic-miracle-reel',
+  mp4Name: 'lyons-st-irenaeus-180-eucharistic-miracle-reel.mp4',
+  posterName: 'lyons-st-irenaeus-180-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Lyons-St-Irenaeus-180-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Lyons-St-Irenaeus-180-Cover.jpg',
+  pageTitle: 'Lyons (c. 180 AD) — St. Irenaeus of Lyons, Pledge of Resurrection | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Lyons (c. 180 AD) — St. Irenaeus of Lyons',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>J. S. Bach’s <em>Air on the G String</em></strong> and illustrated with <strong>three bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recalling St. Irenaeus of Lyons, disciple of St. Polycarp, who defended the Eucharist in <em>Against Heresies</em> as no longer common bread, uniting earthly and heavenly realities as the pledge of our bodily resurrection.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 20s • 4.5 MB)',
+  ver: 1,
+  caption: `Lyons, Roman Gaul (c. 180 AD) — St. Irenaeus of Lyons & The Pledge of Bodily Resurrection
+
+Around 180 AD, Bishop Saint Irenaeus of Lyons—who learned the faith from Saint Polycarp, disciple of the Apostle John—confronted Gnostic heresies by pointing directly to the Holy Eucharist.
+
+“Bread from the earth, receiving the invocation of God, is no longer common bread, but the Eucharist, consisting of two realities, earthly and heavenly. So also our bodies, when they receive the Eucharist, are no longer corruptible, having the hope of resurrection to eternity.” (Against Heresies, Book IV)
+
+Closing Prayer to Christ:
+Lord Jesus Christ, Resurrection and the Life, through the apostolic witness of Saint Irenaeus of Lyons, keep us steadfast in the faith handed down from Your Apostles. As we receive Your true Body and Blood upon the altar, sow within us the incorruptible seed of eternal life, and raise us up on the last day to behold Your glory. Amen.
+
+Music: Johann Sebastian Bach — Air on the G String
+
+#EucharisticMiraclesOfTheWorld #StIrenaeusOfLyons #AgainstHeresies #ChurchFathers #RealPresence #AirOnTheGString #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-irenaeus-lyons-reel', (_req, res) => res.redirect(302, '/lyons-st-irenaeus-180-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'mar-saba-st-john-of-damascus-730-eucharistic-miracle-reel',
+  mp4Name: 'mar-saba-st-john-of-damascus-730-eucharistic-miracle-reel.mp4',
+  posterName: 'mar-saba-st-john-of-damascus-730-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Mar-Saba-St-John-of-Damascus-730-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Mar-Saba-St-John-of-Damascus-730-Cover.jpg',
+  pageTitle: 'Mar Saba (c. 730 AD) — St. John of Damascus, The Burning Coal of the Living Eucharist | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Mar Saba, Judean Desert (c. 730 AD) — St. John of Damascus',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gabriel Fauré’s <em>Cantique de Jean Racine</em></strong> and illustrated with <strong>three bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recalling St. John of Damascus’s monumental <em>Exposition of the Orthodox Faith</em>, proclaiming that the Eucharist is not a mere figure, but bread united to the fire of the Godhead like Isaiah’s burning coal.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 19s • 4.4 MB)',
+  ver: 1,
+  caption: `Mar Saba, Judean Desert (c. 730 AD) — St. John of Damascus & The Burning Coal of the Eucharist
+
+From the cliffside cells of Mar Saba Monastery in the Judean Desert, Saint John of Damascus—last of the great Greek Church Fathers and Doctor of the Church—wrote with luminous clarity in his Exposition of the Orthodox Faith:
+
+“The bread and wine are not a mere figure of the Body and Blood of Christ—God forbid!—but the very deified Body of the Lord itself. Just as a burning coal is not simple wood, but wood united to fire, so the bread of Communion is not simple bread, but bread united to the Godhead.”
+
+Closing Prayer to Christ:
+Lord Jesus Christ, true God and true Man upon the altar, through the witness of Saint John of Damascus, kindle within our hearts a burning reverence for the Holy Eucharist. As You united divinity to our human flesh, purify our souls with this living coal of grace, and draw us ever closer into union with You. Amen.
+
+Music: Gabriel Fauré — Cantique de Jean Racine
+
+#EucharisticMiraclesOfTheWorld #StJohnOfDamascus #MarSaba #ChurchFathers #RealPresence #CantiqueDeJeanRacine #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-john-of-damascus-reel', (_req, res) => res.redirect(302, '/mar-saba-st-john-of-damascus-730-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'edessa-st-ephrem-360-eucharistic-miracle-reel',
+  mp4Name: 'edessa-st-ephrem-360-eucharistic-miracle-reel.mp4',
+  posterName: 'edessa-st-ephrem-360-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Edessa-St-Ephrem-360-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Edessa-St-Ephrem-360-Cover.jpg',
+  pageTitle: 'Nisibis & Edessa (c. 360 AD) — St. Ephrem the Syrian, Fire and Spirit Upon the Altar | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Nisibis & Edessa (c. 360 AD) — St. Ephrem the Syrian',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>J. S. Bach’s <em>Jesu, Joy of Man’s Desiring</em></strong> and illustrated with <strong>three bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—celebrating St. Ephrem the Syrian, “Harp of the Holy Spirit” and Doctor of the Church, whose <em>Hymns on Faith</em> sang of the Spirit hidden in the Bread and the living Fire dwelling in the Wine.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 14s • 4.2 MB)',
+  ver: 1,
+  caption: `Nisibis & Edessa (c. 360 AD) — St. Ephrem the Syrian, “Harp of the Holy Spirit”
+
+Honored across East and West as the Harp of the Holy Spirit, fourth-century deacon and Doctor of the Church Saint Ephrem the Syrian sang the most incandescent Eucharistic hymns of the early Church:
+
+“In Your Bread there is hidden the Spirit who is not consumed; in Your Wine there dwells the Fire that is not drunk. The Spirit is in Your Bread, the Fire is in Your Wine—a manifest wonder that our lips have received!” (Hymns on Faith, 10)
+
+Closing Prayer to Christ:
+Lord Jesus Christ, living Fire of divine mercy, through the radiant hymns of Saint Ephrem the Syrian, awaken our souls to the majesty of Holy Communion. Whenever we receive the Bread filled with Your Spirit and the Chalice aflame with Your love, consume our sins and set our hearts ablaze with faithful adoration. Amen.
+
+Music: Johann Sebastian Bach — Jesu, Joy of Man’s Desiring
+
+#EucharisticMiraclesOfTheWorld #StEphremTheSyrian #Edessa #ChurchFathers #RealPresence #JesuJoyOfMansDesiring #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-ephrem-syrian-reel', (_req, res) => res.redirect(302, '/edessa-st-ephrem-360-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'molokai-st-damien-1873-eucharistic-miracle-reel',
+  mp4Name: 'molokai-st-damien-1873-eucharistic-miracle-reel.mp4',
+  posterName: 'molokai-st-damien-1873-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Molokai-St-Damien-1873-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Molokai-St-Damien-1873-Cover.jpg',
+  pageTitle: 'Molokai (1873–1889) — St. Damien of Molokai, Strength & Joy Before the Tabernacle | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Kalaupapa, Molokai (1873–1889) — St. Damien of Molokai',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Wolfgang Amadeus Mozart’s <em>Ave Verum Corpus</em> (K. 618)</strong> and illustrated with <strong>three bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling St. Damien de Veuster’s sixteen years serving the quarantined leprosy settlement at Kalaupapa, where pre-dawn adoration before the tabernacle of St. Philomena’s Church sustained his heroic charity and joy.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 20s • 4.3 MB)',
+  ver: 1,
+  caption: `Kalaupapa, Molokai (1873–1889) — St. Damien of Molokai & Strength Before the Tabernacle
+
+In 1873, Belgian missionary priest Father Damien de Veuster voluntarily entered the quarantined leprosy colony of Kalaupapa on Molokai, knowing he would never leave alive. For sixteen years he built homes, bandaged wounds, and served the outcast with unshakable joy.
+
+His secret lay inside the humble wooden church of St. Philomena: “Without the Blessed Sacrament, a position like mine would be intolerable. But having our Lord at my side in the tabernacle, I continue always to be joyful and happy, and in this way I work with courage for the welfare of the suffering.”
+
+Closing Prayer to Christ:
+Lord Jesus Christ, Companion of the lonely and Healer of every wound, through the heroic witness of Saint Damien of Molokai, teach us to draw all our strength from Your presence in the tabernacle. Fill our hearts with quiet joy before Your altar, and send us forth to serve the abandoned with fearless compassion. Amen.
+
+Music: Wolfgang Amadeus Mozart — Ave Verum Corpus (K. 618)
+
+#EucharisticMiraclesOfTheWorld #StDamienOfMolokai #Kalaupapa #EucharisticAdoration #RealPresence #AveVerumCorpus #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-damien-molokai-reel', (_req, res) => res.redirect(302, '/molokai-st-damien-1873-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'cologne-st-edith-stein-1938-eucharistic-miracle-reel',
+  mp4Name: 'cologne-st-edith-stein-1938-eucharistic-miracle-reel.mp4',
+  posterName: 'cologne-st-edith-stein-1938-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Cologne-St-Edith-Stein-1938-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Cologne-St-Edith-Stein-1938-Cover.jpg',
+  pageTitle: 'Cologne & Auschwitz (1922–1942) — St. Teresa Benedicta of the Cross (Edith Stein) | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Cologne (1922–1942) — St. Teresa Benedicta (Edith Stein)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>César Franck’s <em>Panis Angelicus</em></strong> and illustrated with <strong>three bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—illuminating the Eucharistic spirituality of philosopher and Carmelite martyr St. Teresa Benedicta of the Cross (Edith Stein), who watched in the stillness of the night before the tabernacle, teaching that to live Eucharistically is to grow into the vastness of Christ.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 21s • 4.2 MB)',
+  ver: 1,
+  caption: `Cologne & Auschwitz (1922–1942) — St. Teresa Benedicta of the Cross (Edith Stein)
+
+A brilliant German-Jewish philosopher baptized Catholic in 1922, Edith Stein entered the Carmelite cloister of Cologne as Sister Teresa Benedicta of the Cross—finding the center of all truth before the Blessed Sacrament.
+
+“To live a Eucharistic life means to step out of the narrowness of one’s own life and grow into the vastness of the life of Christ.” Even in the gathering darkness before her 1942 martyrdom at Auschwitz, she kept night vigils before the sanctuary lamp: “He is there in the tabernacle, day and night, waiting for us—He who is Eternal Truth and Love itself.”
+
+Closing Prayer to Christ:
+Lord Jesus Christ, Eternal Truth hidden upon the altar, through the luminous witness of Saint Teresa Benedicta of the Cross, draw us to linger beside Your tabernacle in silent trust. Lift us out of the narrowness of our fears into the vastness of Your love, and strengthen us to follow You faithfully to the Cross and into glory. Amen.
+
+Music: César Franck — Panis Angelicus
+
+#EucharisticMiraclesOfTheWorld #StEdithStein #StTeresaBenedictaOfTheCross #Carmelite #EucharisticAdoration #RealPresence #PanisAngelicus #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-edith-stein-reel', (_req, res) => res.redirect(302, '/cologne-st-edith-stein-1938-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'rome-st-john-paul-ii-2003-eucharistic-miracle-reel',
+  mp4Name: 'rome-st-john-paul-ii-2003-eucharistic-miracle-reel.mp4',
+  posterName: 'rome-st-john-paul-ii-2003-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Rome-St-John-Paul-II-2003-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Rome-St-John-Paul-II-2003-Cover.jpg',
+  pageTitle: 'Vatican City (1978–2005) — St. John Paul II & Ecclesia de Eucharistia | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Vatican City (1978–2005) — St. John Paul II',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gabriel Fauré’s <em>Cantique de Jean Racine</em></strong> and illustrated with <strong>three bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling Pope St. John Paul II’s silent dawn vigils before the Blessed Sacrament, his landmark 2003 encyclical <em>Ecclesia de Eucharistia</em>, and the Year of the Eucharist (2004–2005).',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 45s • 5.6 MB)',
+  ver: 1,
+  caption: `Vatican City (1978–2005) — Pope St. John Paul II: “The Eucharist Is the Secret of My Day”
+
+Before the world ever saw Pope St. John Paul II step onto a balcony or cross an ocean, he was already kneeling in the dark of his private Vatican chapel before the Blessed Sacrament. “The Eucharist is the secret of my day,” he confessed. “It gives strength and meaning to all my activities.”
+
+On Holy Thursday in 2003, he gave the universal Church his luminous encyclical Ecclesia de Eucharistia—“The Church draws her life from the Eucharist”—and ushered in the Year of the Eucharist (2004–2005), reminding a restless world that Christ remains truly present, Body, Blood, Soul, and Divinity, waiting to be loved.
+
+Closing Prayer to Christ:
+Lord Jesus Christ, Living Bread come down from heaven, through the witness of Pope Saint John Paul II, make the Eucharist the secret of our days. Strip away our fear, draw us to linger in silent adoration before Your tabernacle, and unite our lives to Your saving sacrifice. Amen.
+
+Music: Gabriel Fauré — Cantique de Jean Racine
+
+#EucharisticMiraclesOfTheWorld #StJohnPaulII #EcclesiaDeEucharistia #EucharisticAdoration #RealPresence #CantiqueDeJeanRacine #Vatican #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-john-paul-ii-reel', (_req, res) => res.redirect(302, '/rome-st-john-paul-ii-2003-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'schio-st-josephine-bakhita-1890-eucharistic-miracle-reel',
+  mp4Name: 'schio-st-josephine-bakhita-1890-eucharistic-miracle-reel.mp4',
+  posterName: 'schio-st-josephine-bakhita-1890-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Schio-St-Josephine-Bakhita-1890-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Schio-St-Josephine-Bakhita-1890-Cover.jpg',
+  pageTitle: 'Darfur & Schio (1890–1947) — St. Josephine Bakhita & the Good Master | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Darfur & Schio (1890–1947) — St. Josephine Bakhita',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Johann Sebastian Bach’s <em>Air on the G String</em></strong> and illustrated with <strong>three bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting St. Josephine Bakhita’s journey from childhood slavery in Darfur, Sudan, to her radiant 1890 First Holy Communion in Venice and fifty years of joyful Eucharistic devotion among the Canossian Sisters in Schio, Italy.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 45s • 5.6 MB)',
+  ver: 1,
+  caption: `Darfur, Sudan & Schio, Italy (1890–1947) — St. Josephine Bakhita: From Chains to the Tabernacle
+
+Kidnapped in Darfur, Sudan, at only seven years old, Josephine Bakhita endured years of brutal slavery and over a hundred scars. Yet in Venice she discovered a Master who did not strike her—He had been wounded for her. On January 9, 1890, she was baptized and received First Holy Communion with tears of radiant joy, knowing she was free forever.
+
+Entering the Canossian Sisters in Schio, Italy, she spent fifty humble years radiating quiet peace before the tabernacle of Jesus, whom she tenderly called “el Paron”—the Good Master—forgiving even her captors through the healing fire of Eucharistic love.
+
+Closing Prayer to Christ:
+Lord Jesus Christ, Good Master Who broke the chains of Saint Josephine Bakhita and filled her wounded heart with mercy, free us from every hidden bondage. Teach us to forgive as she forgave, to adore You with childlike joy in the Blessed Sacrament, and to rest forever in Your love. Amen.
+
+Music: Johann Sebastian Bach — Air on the G String
+
+#EucharisticMiraclesOfTheWorld #StJosephineBakhita #Schio #Sudan #FirstCommunion #EucharisticAdoration #RealPresence #AirOnTheGString #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-josephine-bakhita-reel', (_req, res) => res.redirect(302, '/schio-st-josephine-bakhita-1890-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'turin-st-pier-giorgio-frassati-1925-eucharistic-miracle-reel',
+  mp4Name: 'turin-st-pier-giorgio-frassati-1925-eucharistic-miracle-reel.mp4',
+  posterName: 'turin-st-pier-giorgio-frassati-1925-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Turin-St-Pier-Giorgio-Frassati-1925-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Turin-St-Pier-Giorgio-Frassati-1925-Cover.jpg',
+  pageTitle: 'Turin, Italy (1901–1925) — St. Pier Giorgio Frassati & Nocturnal Adoration | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Turin, Italy (1901–1925) — St. Pier Giorgio Frassati',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>William Byrd’s <em>Ave Verum Corpus</em></strong> and illustrated with <strong>three bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling St. Pier Giorgio Frassati of Turin, who drew strength from daily Mass and nocturnal Eucharistic Adoration before walking straight from the altar into the poorest tenements to serve Christ in the forgotten.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 36s • 5.4 MB)',
+  ver: 1,
+  caption: `Turin, Italy (1901–1925) — St. Pier Giorgio Frassati: Verso l’Alto (“To the Heights”)
+
+Born into wealth in Turin, Italy, St. Pier Giorgio Frassati climbed Alpine peaks, laughed with friends, and knelt long before dawn in nocturnal Eucharistic Adoration: “With all the strength of my soul, I urge you, approach the Communion table as often as you can. Feed on this Bread of Angels, whence you will draw all the energy you need to fight your inner battles.”
+
+Straight from the altar rail, he carried bread, coal, and medicine into Turin’s poorest tenements—even contracting polio while tending the sick at twenty-four. When thousands of Turin’s poor lined the streets at his funeral, his stunned family finally saw the saint who had lived quietly under their roof.
+
+Closing Prayer to Christ:
+Lord Jesus Christ, Bread of Angels and strength of the young, through the radiant witness of Saint Pier Giorgio Frassati, draw us daily to Your altar. Send us from Your tabernacle with joyful hearts to serve the poor, and lead us ever upward to the heights of heaven. Amen.
+
+Music: William Byrd — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #StPierGiorgioFrassati #VersoLAlto #Turin #EucharisticAdoration #RealPresence #AveVerumCorpus #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-pier-giorgio-frassati-reel', (_req, res) => res.redirect(302, '/turin-st-pier-giorgio-frassati-1925-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'emmitsburg-st-elizabeth-ann-seton-1805-eucharistic-miracle-reel',
+  mp4Name: 'emmitsburg-st-elizabeth-ann-seton-1805-eucharistic-miracle-reel.mp4',
+  posterName: 'emmitsburg-st-elizabeth-ann-seton-1805-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Emmitsburg-St-Elizabeth-Ann-Seton-1805-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Emmitsburg-St-Elizabeth-Ann-Seton-1805-Cover.jpg',
+  pageTitle: 'New York & Emmitsburg (1805–1821) — St. Elizabeth Ann Seton & the Real Presence | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'New York & Emmitsburg (1805–1821) — St. Elizabeth Ann Seton',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Wolfgang Amadeus Mozart’s <em>Ave Verum Corpus</em></strong> and illustrated with <strong>three bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting St. Elizabeth Ann Seton, drawn into the Catholic Church by her burning conviction in the Real Presence, whispering at her 1805 First Communion, “At last—God is mine, and I am His!” before founding the Sisters of Charity in Emmitsburg, Maryland.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 42s • 5.2 MB)',
+  ver: 1,
+  caption: `New York & Emmitsburg, Maryland (1805–1821) — St. Elizabeth Ann Seton: “At Last—God Is Mine, and I Am His!”
+
+Widowed in Livorno, Italy, in 1803, the devout Episcopalian mother of five knelt in quiet Italian churches and felt her heart pierced by the Catholic faith in the Real Presence: “How happy would we be if we believed what these dear souls believe—that they possess God in the Sacrament!” Returning to New York, Elizabeth Ann Seton entered the Catholic Church in March 1805 despite losing fortune and family support, whispering on the morning of her First Holy Communion: “At last—God is mine, and I am His!”
+
+In Emmitsburg, Maryland, she founded the Sisters of Charity and laid the cornerstone of American Catholic schools—anchoring every sorrow and every breath before the convent tabernacle.
+
+Closing Prayer to Christ:
+Lord Jesus Christ, truly present upon our altars, through the courageous faith of Saint Elizabeth Ann Seton, deepen our love for Your Real Presence. Comfort every grieving heart before Your tabernacle, strengthen our families in fidelity, and let us say with her at every Communion: God is mine, and I am His. Amen.
+
+Music: Wolfgang Amadeus Mozart — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #StElizabethAnnSeton #Emmitsburg #FirstCommunion #RealPresence #AveVerumCorpus #SistersOfCharity #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-elizabeth-ann-seton-reel', (_req, res) => res.redirect(302, '/emmitsburg-st-elizabeth-ann-seton-1805-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'sahuayo-st-jose-sanchez-del-rio-1928-eucharistic-miracle-reel',
+  mp4Name: 'sahuayo-st-jose-sanchez-del-rio-1928-eucharistic-miracle-reel.mp4',
+  posterName: 'sahuayo-st-jose-sanchez-del-rio-1928-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Sahuayo-St-Jose-Sanchez-del-Rio-1928-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Sahuayo-St-Jose-Sanchez-del-Rio-1928-Cover.jpg',
+  pageTitle: 'Sahuayo, Mexico (1928) — St. José Sánchez del Río & His Final Viaticum | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Sahuayo, Mexico (1928) — St. José Sánchez del Río',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>César Franck’s <em>Panis Angelicus</em></strong> and illustrated with <strong>three bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting fourteen-year-old Cristero martyr St. José Sánchez del Río, who received a smuggled consecrated Host as his final Viaticum inside his imprisoned parish church in Sahuayo before giving his life crying, “¡Viva Cristo Rey!”',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 35s • 5.2 MB)',
+  ver: 1,
+  caption: `Sahuayo, Mexico (February 10, 1928) — St. José Sánchez del Río: The Smuggled Host & “¡Viva Cristo Rey!”
+
+During Mexico’s brutal Cristero persecution, when churches were padlocked and Mass was outlawed, fourteen-year-old St. José Sánchez del Río was imprisoned inside his own desecrated parish church in Sahuayo. On the eve of his execution, his aunt secretly smuggled a consecrated Host inside a basket of food—his radiant final Viaticum that turned a dark prison into a sanctuary.
+
+The next evening, strengthened by the Bread of Angels, the boy walked barefoot on cut soles to the cemetery, refused every offer to renounce Christ, forgave his executioners, and cried with his final breath: “¡Viva Cristo Rey! Long live Christ the King!”
+
+Closing Prayer to Christ:
+Lord Jesus Christ, Eternal King Who strengthened fourteen-year-old Saint José Sánchez del Río with the Bread of Angels before his martyrdom, give us fearless hearts. Never let us take the gift of Mass for granted, and make every Holy Communion our courage to proclaim You as Lord and King forever. Amen.
+
+Music: César Franck — Panis Angelicus
+
+#EucharisticMiraclesOfTheWorld #StJoseSanchezDelRio #VivaCristoRey #Sahuayo #Cristeros #Viaticum #RealPresence #PanisAngelicus #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-jose-sanchez-del-rio-reel', (_req, res) => res.redirect(302, '/sahuayo-st-jose-sanchez-del-rio-1928-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'bensalem-st-katharine-drexel-1891-eucharistic-miracle-reel',
+  mp4Name: 'bensalem-st-katharine-drexel-1891-eucharistic-miracle-reel.mp4',
+  posterName: 'bensalem-st-katharine-drexel-1891-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Bensalem-St-Katharine-Drexel-1891-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Bensalem-St-Katharine-Drexel-1891-Cover.jpg',
+  pageTitle: 'Philadelphia & Bensalem (1891–1955) — St. Katharine Drexel & the Blessed Sacrament | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Philadelphia & Bensalem (1891–1955) — St. Katharine Drexel',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Johann Sebastian Bach’s <em>Jesu, Joy of Man’s Desiring</em></strong> and illustrated with <strong>three bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—illuminating St. Katharine Drexel, the Philadelphia heiress who renounced luxury to found the Sisters of the Blessed Sacrament in Bensalem, Pennsylvania, pouring twenty million dollars into sixty missions and Xavier University of Louisiana from the fire of Eucharistic Adoration.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 34s • 5.0 MB)',
+  ver: 1,
+  caption: `Philadelphia & Bensalem, Pennsylvania (1891–1955) — St. Katharine Drexel: The Heiress Who Chose the Blessed Sacrament
+
+Born into one of America’s wealthiest banking families in Philadelphia, Katharine Drexel traveled to Rome to beg Pope Leo XIII for missionaries to serve Native American and Black communities—and heard him ask: “Why not, my child, yourself become a missionary?”
+
+In 1891 she laid aside wealth and privilege to found the Sisters of the Blessed Sacrament, kneeling for hours before the golden monstrance and pouring twenty million dollars of her inheritance into over sixty schools and missions—including Xavier University of Louisiana.
+
+Closing Prayer to Christ:
+Lord Jesus Christ, truly present in the Blessed Sacrament, through the generous heart of Saint Katharine Drexel, detach us from earthly treasure. Draw us into silent adoration before Your altar, and send us forth to honor Your image in every neighbor with joyful, selfless love. Amen.
+
+Music: Johann Sebastian Bach — Jesu, Joy of Man’s Desiring
+
+#EucharisticMiraclesOfTheWorld #StKatharineDrexel #SistersOfTheBlessedSacrament #EucharisticAdoration #RealPresence #Bensalem #XavierUniversity #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-katharine-drexel-reel', (_req, res) => res.redirect(302, '/bensalem-st-katharine-drexel-1891-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'annecy-st-francis-de-sales-1609-eucharistic-miracle-reel',
+  mp4Name: 'annecy-st-francis-de-sales-1609-eucharistic-miracle-reel.mp4',
+  posterName: 'annecy-st-francis-de-sales-1609-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Annecy-St-Francis-de-Sales-1609-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Annecy-St-Francis-de-Sales-1609-Cover.jpg',
+  pageTitle: 'Annecy & Chablais (1609) — St. Francis de Sales & Frequent Communion | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Annecy & Chablais (1609) — St. Francis de Sales',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gabriel Fauré’s <em>Cantique de Jean Racine</em></strong> and illustrated with <strong>three bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—illuminating St. Francis de Sales, Bishop of Geneva and author of <em>Introduction to the Devout Life</em> (1609), who invited ordinary laypeople back to frequent Holy Communion as the daily medicine of the weak.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 34s • 5.0 MB)',
+  ver: 1,
+  caption: `Annecy & Chablais, France (1609) — St. Francis de Sales: Doctor of Frequent Holy Communion
+
+In an era when harsh fear drove ordinary believers away from the altar, St. Francis de Sales, Bishop of Geneva, walked across the frozen mountains of the Chablais teaching that the Eucharist is not a prize for the perfect—it is the daily medicine of the weak: “Two sorts of people should communicate often: the perfect, lest they cease to be so; and the imperfect, so that they may strive to become perfect.”
+
+Writing by candlelight in Annecy with the snowy Alps outside his window, he taught that just as mountain hares turn white in winter by seeing and eating only snow, so by adoring and receiving Beauty, Goodness, and Purity Himself in the Blessed Sacrament, the soul becomes wholly beautiful, wholly good, and wholly pure.
+
+Closing Prayer to Christ:
+Lord Jesus Christ, Beauty, Goodness, and Purity hidden beneath the veil of bread, through the gentle wisdom of Saint Francis de Sales, draw us often to Your altar. Heal our fear with Your mercy, transform our weakness in silent adoration, and make our hearts wholly Yours. Amen.
+
+Music: Gabriel Fauré — Cantique de Jean Racine
+
+#EucharisticMiraclesOfTheWorld #StFrancisDeSales #IntroductionToTheDevoutLife #FrequentCommunion #Annecy #RealPresence #CantiqueDeJeanRacine #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-francis-de-sales-reel', (_req, res) => res.redirect(302, '/annecy-st-francis-de-sales-1609-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'lima-st-rose-of-lima-1617-eucharistic-miracle-reel',
+  mp4Name: 'lima-st-rose-of-lima-1617-eucharistic-miracle-reel.mp4',
+  posterName: 'lima-st-rose-of-lima-1617-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Lima-St-Rose-of-Lima-1617-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Lima-St-Rose-of-Lima-1617-Cover.jpg',
+  pageTitle: 'Lima, Peru (1586–1617) — St. Rose of Lima & the Altar Vigil | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Lima, Peru (1586–1617) — St. Rose of Lima',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Johann Sebastian Bach’s <em>Air on the G String</em></strong> and illustrated with <strong>three bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—recounting St. Rose of Lima, first saint of the Americas, who knelt fearlessly on the altar steps of Santo Domingo in 1615 to defend the Blessed Sacrament against approaching raiders and poured her Eucharistic love into serving Lima’s sick and forgotten.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 34s • 5.1 MB)',
+  ver: 1,
+  caption: `Lima, Peru (1586–1617) — St. Rose of Lima: Fearless Guardian of the Tabernacle
+
+Born Isabel Flores de Oliva in Lima, Peru—the first saint of the Americas—St. Rose of Lima gave her whole heart to Jesus in the Blessed Sacrament. In 1615, when Dutch raiders sailed toward Lima threatening to profane the churches and Sacred Hosts, Rose hurried into Santo Domingo church and knelt on the steps of the high altar, ready to give her life to shield the tabernacle—until the enemy fleet inexplicably turned away from the coast.
+
+Living as a Dominican tertiary in her family’s garden hermitage, she poured her Eucharistic vigil into fierce compassion for the sick and abandoned: “When we serve the poor and the sick, we serve Jesus.”
+
+Closing Prayer to Christ:
+Lord Jesus Christ, Beloved of Saint Rose of Lima, kindle in us her fearless devotion before every tabernacle. Guard Your Church in times of trial, open our hands to serve You in the sick and forgotten, and let our lives bloom with silent love for You. Amen.
+
+Music: Johann Sebastian Bach — Air on the G String
+
+#EucharisticMiraclesOfTheWorld #StRoseOfLima #LimaPeru #EucharisticAdoration #RealPresence #AirOnTheGString #DominicanSaints #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-rose-of-lima-reel', (_req, res) => res.redirect(302, '/lima-st-rose-of-lima-1617-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'lima-st-martin-de-porres-1639-eucharistic-miracle-reel',
+  mp4Name: 'lima-st-martin-de-porres-1639-eucharistic-miracle-reel.mp4',
+  posterName: 'lima-st-martin-de-porres-1639-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Lima-St-Martin-de-Porres-1639-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Lima-St-Martin-de-Porres-1639-Cover.jpg',
+  pageTitle: 'Lima, Peru (1579–1639) — St. Martin de Porres & Midnight Adoration | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Lima, Peru (1579–1639) — St. Martin de Porres',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>William Byrd’s <em>Ave Verum Corpus</em></strong> and illustrated with <strong>three bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling Dominican lay brother St. Martin de Porres in Lima, Peru, who swept stone corridors by day, kept radiant midnight vigils lifted in ecstasy before the tabernacle by night, and carried Eucharistic mercy to hundreds of Lima’s hungry and forgotten.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 35s • 5.1 MB)',
+  ver: 1,
+  caption: `Lima, Peru (1579–1639) — St. Martin de Porres: The Brother of the Broom & Midnight Adorer
+
+Born in poverty in Lima, Peru, to a Spanish nobleman and a freed Panamanian mother of African descent, St. Martin de Porres entered the Dominican Priory of the Rosary as a humble lay brother. By day he swept corridors, tended the sick, and bore quiet scorn with unshakeable gentleness; at midnight, astonished friars found him bathed in heavenly light, lifted in ecstasy before the glowing tabernacle.
+
+From those silent hours before the Blessed Sacrament flowed an astonishing river of mercy—feeding hundreds of the hungry each day, founding an orphanage, and binding the wounds of beggars no one else would touch.
+
+Closing Prayer to Christ:
+Lord Jesus Christ, Who filled the humble heart of Saint Martin de Porres with radiant fire before the tabernacle, teach us the greatness of hidden service. Heal every wound of division among us, let us recognize Your face in the poor and forgotten, and draw us ever deeper into Your Eucharistic love. Amen.
+
+Music: William Byrd — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #StMartinDePorres #LimaPeru #EucharisticAdoration #RealPresence #AveVerumCorpus #DominicanSaints #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-martin-de-porres-reel', (_req, res) => res.redirect(302, '/lima-st-martin-de-porres-1639-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'kahnawake-st-kateri-tekakwitha-1680-eucharistic-miracle-reel',
+  mp4Name: 'kahnawake-st-kateri-tekakwitha-1680-eucharistic-miracle-reel.mp4',
+  posterName: 'kahnawake-st-kateri-tekakwitha-1680-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Kahnawake-St-Kateri-Tekakwitha-1680-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Kahnawake-St-Kateri-Tekakwitha-1680-Cover.jpg',
+  pageTitle: 'Kahnawake (1656–1680) — St. Kateri Tekakwitha & Christmas Communion | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Kahnawake (1656–1680) — St. Kateri Tekakwitha',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Wolfgang Amadeus Mozart’s <em>Ave Verum Corpus</em></strong> and illustrated with <strong>three bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—illuminating St. Kateri Tekakwitha, Lily of the Mohawks and first Native American saint, who received her joyous First Holy Communion on Christmas morning 1677 in Kahnawake and waited shivering in winter snow before dawn to kneel near the tabernacle.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 40s • 5.2 MB)',
+  ver: 1,
+  caption: `Kahnawake, near Montreal (1656–1680) — St. Kateri Tekakwitha: Lily of the Mohawks & Christmas Communion
+
+Orphaned by smallpox at age four—left scarred and nearly blind—Mohawk maiden St. Kateri Tekakwitha escaped two hundred miles through the wilderness to the Christian mission village of Kahnawake. On Christmas morning in 1677, inside a candlelit timber chapel, she received her First Holy Communion—the overflowing joy of her brief, radiant life.
+
+Even in bitter northern winters she walked through snow before sunrise to wait outside the chapel door until Mass began. When she died at twenty-four whispering “Jesus, Mary, I love you,” the smallpox scars vanished from her face before astonished witnesses.
+
+Closing Prayer to Christ:
+Lord Jesus Christ, Beloved of Saint Kateri Tekakwitha, awaken in our hearts her fierce tenderness for Holy Communion. Give us courage to follow You when the path is steep, draw us through every cold season to kneel before Your altar, and let our final breath whisper only our love for You. Amen.
+
+Music: Wolfgang Amadeus Mozart — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #StKateriTekakwitha #LilyOfTheMohawks #Kahnawake #FirstCommunion #RealPresence #AveVerumCorpus #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-kateri-tekakwitha-reel', (_req, res) => res.redirect(302, '/kahnawake-st-kateri-tekakwitha-1680-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'san-salvador-st-oscar-romero-1980-eucharistic-miracle-reel',
+  mp4Name: 'san-salvador-st-oscar-romero-1980-eucharistic-miracle-reel.mp4',
+  posterName: 'san-salvador-st-oscar-romero-1980-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-San-Salvador-St-Oscar-Romero-1980-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-San-Salvador-St-Oscar-Romero-1980-Cover.jpg',
+  pageTitle: 'San Salvador (1980) — St. Oscar Romero & Martyrdom at the Altar | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'San Salvador (1980) — St. Oscar Romero',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>César Franck’s <em>Panis Angelicus</em></strong> and illustrated with <strong>three bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—chronicling Archbishop St. Oscar Romero of San Salvador, who drew fearless courage from nightly Eucharistic Adoration before pouring out his life beside the chalice at Mass on March 24, 1980.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 43s • 5.4 MB)',
+  ver: 1,
+  caption: `San Salvador, El Salvador (March 24, 1980) — St. Oscar Romero: Martyred at the Altar of the Eucharist
+
+On the evening of March 24, 1980, Archbishop St. Oscar Romero celebrated Mass at the Hospital of Divine Providence in San Salvador. Finishing his homily on the grain of wheat that falls to the earth to bear fruit, he prayed: “May this body immolated and this blood sacrificed for humanity nourish us also, so that we may give our body and our blood like Christ.” Seconds later, as he stepped to the center of the altar to lift the chalice and Host, an assassin’s bullet struck his heart—mingling a shepherd’s blood with the sacrifice of the Mass.
+
+Every fearless word he preached for the poor and disappeared was forged during quiet midnight vigils before the Blessed Sacrament.
+
+Closing Prayer to Christ:
+Lord Jesus Christ, Good Shepherd Who poured out Your Blood for the life of the world, through the courageous martyrdom of Saint Oscar Romero at the altar, awaken in us a love stronger than fear. Nourish us with Your Body and Blood, and send us forth as instruments of Your justice, mercy, and peace. Amen.
+
+Music: César Franck — Panis Angelicus
+
+#EucharisticMiraclesOfTheWorld #StOscarRomero #SanSalvador #EucharisticAdoration #RealPresence #PanisAngelicus #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-oscar-romero-reel', (_req, res) => res.redirect(302, '/san-salvador-st-oscar-romero-1980-eucharistic-miracle-reel'));
+
+registerStandaloneReelRoutes({
+  slug: 'magenta-st-gianna-beretta-molla-1962-eucharistic-miracle-reel',
+  mp4Name: 'magenta-st-gianna-beretta-molla-1962-eucharistic-miracle-reel.mp4',
+  posterName: 'magenta-st-gianna-beretta-molla-1962-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Magenta-St-Gianna-Beretta-Molla-1962-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Magenta-St-Gianna-Beretta-Molla-1962-Cover.jpg',
+  pageTitle: 'Magenta, Italy (1922–1962) — St. Gianna Beretta Molla & Daily Communion | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'Magenta, Italy (1922–1962) — St. Gianna Beretta Molla',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Johann Sebastian Bach’s <em>Jesu, Joy of Man’s Desiring</em></strong> and illustrated with <strong>three bespoke Caravaggio-and-Rembrandt-style story paintings</strong>—illuminating Italian pediatrician, wife, and mother St. Gianna Beretta Molla, sustained daily by Mass and Holy Communion as she gave her life so her unborn daughter Gianna Emanuela might live.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 42s • 5.2 MB)',
+  ver: 2,
+  caption: `Magenta, Italy (1922–1962) — St. Gianna Beretta Molla: Daily Mass & Heroic Maternal Sacrifice
+
+In Magenta, Italy, pediatrician, joyful wife, and mother St. Gianna Beretta Molla began every day at the altar rail for daily Mass and Holy Communion. When a life-threatening tumor appeared during her fourth pregnancy in 1961, she refused any treatment that would harm her unborn child, pleading: “If you must decide between me and the child, do not hesitate—choose the child. I insist on it. Save her.”
+
+Sustained by the Bread of Angels, she gave birth to Gianna Emanuela on Holy Saturday 1962 and died one week later whispering, “Jesus, I love You”—her daughter standing joyfully in St. Peter’s Square forty-two years later as her mother was canonized a Saint.
+
+Closing Prayer to Christ:
+Lord Jesus Christ, Author of every human life, through the heroic sacrifice of Saint Gianna Beretta Molla, bless mothers, fathers, and unborn children throughout the world. Draw our families daily to Your altar, fill our homes with selfless love, and let our final whisper be hers: Jesus, I love You. Amen.
+
+Music: Johann Sebastian Bach — Jesu, Joy of Man’s Desiring
+
+#EucharisticMiraclesOfTheWorld #StGiannaBerettaMolla #MagentaItaly #DailyMass #RealPresence #FamilyLife #CatholicDocumentary #SoulSanctum`,
+});
+app.get('/st-gianna-beretta-molla-reel', (_req, res) => res.redirect(302, '/magenta-st-gianna-beretta-molla-1962-eucharistic-miracle-reel'));
+
 app.get('/eucharistic-miracles-reels', (_req, res) => {
   const allItems = [
+    { slug: 'magenta-st-gianna-beretta-molla-1962-eucharistic-miracle-reel', title: 'Magenta, Italy (1922–1962)', sub: 'St. Gianna Beretta Molla • Bach Jesu, Joy of Man’s Desiring', poster: '/downloads/magenta-st-gianna-beretta-molla-1962-eucharistic-miracle-poster.jpg?v=2', mp4File: 'magenta-st-gianna-beretta-molla-1962-eucharistic-miracle-reel.mp4', meta: '1m 42s • 5.2 MB' },
+    { slug: 'san-salvador-st-oscar-romero-1980-eucharistic-miracle-reel', title: 'San Salvador (1980)', sub: 'St. Oscar Romero • Franck Panis Angelicus', poster: '/downloads/san-salvador-st-oscar-romero-1980-eucharistic-miracle-poster.jpg?v=1', mp4File: 'san-salvador-st-oscar-romero-1980-eucharistic-miracle-reel.mp4', meta: '1m 43s • 5.4 MB' },
+    { slug: 'kahnawake-st-kateri-tekakwitha-1680-eucharistic-miracle-reel', title: 'Kahnawake (1656–1680)', sub: 'St. Kateri Tekakwitha • Mozart Ave Verum Corpus', poster: '/downloads/kahnawake-st-kateri-tekakwitha-1680-eucharistic-miracle-poster.jpg?v=1', mp4File: 'kahnawake-st-kateri-tekakwitha-1680-eucharistic-miracle-reel.mp4', meta: '1m 40s • 5.2 MB' },
+    { slug: 'lima-st-martin-de-porres-1639-eucharistic-miracle-reel', title: 'Lima, Peru (1579–1639)', sub: 'St. Martin de Porres • Byrd Ave Verum Corpus', poster: '/downloads/lima-st-martin-de-porres-1639-eucharistic-miracle-poster.jpg?v=1', mp4File: 'lima-st-martin-de-porres-1639-eucharistic-miracle-reel.mp4', meta: '1m 35s • 5.1 MB' },
+    { slug: 'lima-st-rose-of-lima-1617-eucharistic-miracle-reel', title: 'Lima, Peru (1586–1617)', sub: 'St. Rose of Lima • Bach Air on the G String', poster: '/downloads/lima-st-rose-of-lima-1617-eucharistic-miracle-poster.jpg?v=1', mp4File: 'lima-st-rose-of-lima-1617-eucharistic-miracle-reel.mp4', meta: '1m 34s • 5.1 MB' },
+    { slug: 'annecy-st-francis-de-sales-1609-eucharistic-miracle-reel', title: 'Annecy & Chablais (1609)', sub: 'St. Francis de Sales • Fauré Cantique de Jean Racine', poster: '/downloads/annecy-st-francis-de-sales-1609-eucharistic-miracle-poster.jpg?v=1', mp4File: 'annecy-st-francis-de-sales-1609-eucharistic-miracle-reel.mp4', meta: '1m 34s • 5.0 MB' },
+    { slug: 'bensalem-st-katharine-drexel-1891-eucharistic-miracle-reel', title: 'Philadelphia & Bensalem (1891–1955)', sub: 'St. Katharine Drexel • Bach Jesu, Joy of Man’s Desiring', poster: '/downloads/bensalem-st-katharine-drexel-1891-eucharistic-miracle-poster.jpg?v=1', mp4File: 'bensalem-st-katharine-drexel-1891-eucharistic-miracle-reel.mp4', meta: '1m 34s • 5.0 MB' },
+    { slug: 'sahuayo-st-jose-sanchez-del-rio-1928-eucharistic-miracle-reel', title: 'Sahuayo, Mexico (1928)', sub: 'St. José Sánchez del Río • Franck Panis Angelicus', poster: '/downloads/sahuayo-st-jose-sanchez-del-rio-1928-eucharistic-miracle-poster.jpg?v=1', mp4File: 'sahuayo-st-jose-sanchez-del-rio-1928-eucharistic-miracle-reel.mp4', meta: '1m 35s • 5.2 MB' },
+    { slug: 'emmitsburg-st-elizabeth-ann-seton-1805-eucharistic-miracle-reel', title: 'New York & Emmitsburg (1805–1821)', sub: 'St. Elizabeth Ann Seton • Mozart Ave Verum Corpus', poster: '/downloads/emmitsburg-st-elizabeth-ann-seton-1805-eucharistic-miracle-poster.jpg?v=1', mp4File: 'emmitsburg-st-elizabeth-ann-seton-1805-eucharistic-miracle-reel.mp4', meta: '1m 42s • 5.2 MB' },
+    { slug: 'turin-st-pier-giorgio-frassati-1925-eucharistic-miracle-reel', title: 'Turin, Italy (1901–1925)', sub: 'St. Pier Giorgio Frassati • Byrd Ave Verum Corpus', poster: '/downloads/turin-st-pier-giorgio-frassati-1925-eucharistic-miracle-poster.jpg?v=1', mp4File: 'turin-st-pier-giorgio-frassati-1925-eucharistic-miracle-reel.mp4', meta: '1m 36s • 5.4 MB' },
+    { slug: 'schio-st-josephine-bakhita-1890-eucharistic-miracle-reel', title: 'Darfur & Schio (1890–1947)', sub: 'St. Josephine Bakhita • Bach Air on the G String', poster: '/downloads/schio-st-josephine-bakhita-1890-eucharistic-miracle-poster.jpg?v=1', mp4File: 'schio-st-josephine-bakhita-1890-eucharistic-miracle-reel.mp4', meta: '1m 45s • 5.6 MB' },
+    { slug: 'rome-st-john-paul-ii-2003-eucharistic-miracle-reel', title: 'Vatican City (1978–2005)', sub: 'St. John Paul II • Fauré Cantique de Jean Racine', poster: '/downloads/rome-st-john-paul-ii-2003-eucharistic-miracle-poster.jpg?v=1', mp4File: 'rome-st-john-paul-ii-2003-eucharistic-miracle-reel.mp4', meta: '1m 45s • 5.6 MB' },
+    { slug: 'cologne-st-edith-stein-1938-eucharistic-miracle-reel', title: 'Cologne & Auschwitz (1922–1942)', sub: 'St. Teresa Benedicta (Edith Stein) • Franck Panis Angelicus', poster: '/downloads/cologne-st-edith-stein-1938-eucharistic-miracle-poster.jpg?v=1', mp4File: 'cologne-st-edith-stein-1938-eucharistic-miracle-reel.mp4', meta: '1m 21s • 4.2 MB' },
+    { slug: 'molokai-st-damien-1873-eucharistic-miracle-reel', title: 'Kalaupapa, Molokai (1873–1889)', sub: 'St. Damien of Molokai • Mozart Ave Verum Corpus', poster: '/downloads/molokai-st-damien-1873-eucharistic-miracle-poster.jpg?v=1', mp4File: 'molokai-st-damien-1873-eucharistic-miracle-reel.mp4', meta: '1m 20s • 4.3 MB' },
+    { slug: 'edessa-st-ephrem-360-eucharistic-miracle-reel', title: 'Nisibis & Edessa (c. 360 AD)', sub: 'St. Ephrem the Syrian • Bach Jesu, Joy of Man’s Desiring', poster: '/downloads/edessa-st-ephrem-360-eucharistic-miracle-poster.jpg?v=1', mp4File: 'edessa-st-ephrem-360-eucharistic-miracle-reel.mp4', meta: '1m 14s • 4.2 MB' },
+    { slug: 'mar-saba-st-john-of-damascus-730-eucharistic-miracle-reel', title: 'Mar Saba, Judean Desert (c. 730 AD)', sub: 'St. John of Damascus • Fauré Cantique de Jean Racine', poster: '/downloads/mar-saba-st-john-of-damascus-730-eucharistic-miracle-poster.jpg?v=1', mp4File: 'mar-saba-st-john-of-damascus-730-eucharistic-miracle-reel.mp4', meta: '1m 19s • 4.4 MB' },
+    { slug: 'lyons-st-irenaeus-180-eucharistic-miracle-reel', title: 'Lyons, Roman Gaul (c. 180 AD)', sub: 'St. Irenaeus of Lyons • Bach Air on the G String', poster: '/downloads/lyons-st-irenaeus-180-eucharistic-miracle-poster.jpg?v=1', mp4File: 'lyons-st-irenaeus-180-eucharistic-miracle-reel.mp4', meta: '1m 20s • 4.5 MB' },
+    { slug: 'milan-st-ambrose-390-eucharistic-miracle-reel', title: 'Milan, Italy (c. 390 AD)', sub: 'St. Ambrose of Milan • Byrd Ave Verum Corpus', poster: '/downloads/milan-st-ambrose-390-eucharistic-miracle-poster.jpg?v=1', mp4File: 'milan-st-ambrose-390-eucharistic-miracle-reel.mp4', meta: '1m 18s • 4.6 MB' },
+    { slug: 'hippo-st-augustine-410-eucharistic-miracle-reel', title: 'Hippo Regius, North Africa (c. 410 AD)', sub: 'St. Augustine of Hippo • Franck Panis Angelicus', poster: '/downloads/hippo-st-augustine-410-eucharistic-miracle-poster.jpg?v=1', mp4File: 'hippo-st-augustine-410-eucharistic-miracle-reel.mp4', meta: '1m 31s • 5.0 MB' },
+    { slug: 'jerusalem-st-cyril-350-eucharistic-miracle-reel', title: 'Jerusalem, Holy Land (c. 350 AD)', sub: 'St. Cyril of Jerusalem • Mozart Ave Verum Corpus', poster: '/downloads/jerusalem-st-cyril-350-eucharistic-miracle-poster.jpg?v=1', mp4File: 'jerusalem-st-cyril-350-eucharistic-miracle-reel.mp4', meta: '1m 21s • 4.5 MB' },
+    { slug: 'calcutta-st-mother-teresa-1973-eucharistic-miracle-reel', title: 'Calcutta, India (1950–1997)', sub: 'St. Mother Teresa • Bach Jesu, Joy of Man’s Desiring', poster: '/downloads/calcutta-st-mother-teresa-1973-eucharistic-miracle-poster.jpg?v=1', mp4File: 'calcutta-st-mother-teresa-1973-eucharistic-miracle-reel.mp4', meta: '1m 40s • 5.8 MB' },
+    { slug: 'palencia-st-manuel-gonzalez-garcia-1902-eucharistic-miracle-reel', title: 'Palomares & Palencia (1902 AD)', sub: 'St. Manuel González García • Franck Panis Angelicus', poster: '/downloads/palencia-st-manuel-gonzalez-garcia-1902-eucharistic-miracle-poster.jpg?v=1', mp4File: 'palencia-st-manuel-gonzalez-garcia-1902-eucharistic-miracle-reel.mp4', meta: '1m 47s • 5.8 MB' },
+    { slug: 'tamanrasset-st-charles-de-foucauld-1916-eucharistic-miracle-reel', title: 'Sahara Desert (1901–1916)', sub: 'St. Charles de Foucauld • Fauré Cantique de Jean Racine', poster: '/downloads/tamanrasset-st-charles-de-foucauld-1916-eucharistic-miracle-poster.jpg?v=3', mp4File: 'tamanrasset-st-charles-de-foucauld-1916-eucharistic-miracle-reel.mp4', meta: '1m 36s • 5.7 MB' },
+    { slug: 'constantinople-st-john-chrysostom-398-eucharistic-miracle-reel', title: 'Constantinople (c. 398 AD)', sub: 'St. John Chrysostom • Mozart Ave Verum Corpus', poster: '/downloads/constantinople-st-john-chrysostom-398-eucharistic-miracle-poster.jpg?v=2', mp4File: 'constantinople-st-john-chrysostom-398-eucharistic-miracle-reel.mp4', meta: '1m 36s • 5.7 MB' },
+    { slug: 'rome-st-justin-martyr-155-eucharistic-miracle-reel', title: 'Rome, Italy (c. 155 AD)', sub: 'St. Justin Martyr • Bach Air on the G String', poster: '/downloads/rome-st-justin-martyr-155-eucharistic-miracle-poster.jpg?v=2', mp4File: 'rome-st-justin-martyr-155-eucharistic-miracle-reel.mp4', meta: '1m 41s • 6.0 MB' },
+    { slug: 'antioch-rome-st-ignatius-107-eucharistic-miracle-reel', title: 'Antioch & Rome (c. 107 AD)', sub: 'St. Ignatius of Antioch • Byrd Ave Verum Corpus', poster: '/downloads/antioch-rome-st-ignatius-107-eucharistic-miracle-poster.jpg?v=2', mp4File: 'antioch-rome-st-ignatius-107-eucharistic-miracle-reel.mp4', meta: '1m 38s • 5.9 MB' },
+    { slug: 'milan-assisi-st-carlo-acutis-2006-eucharistic-miracle-reel', title: 'Milan & Assisi, Italy (1991–2006)', sub: 'St. Carlo Acutis • Bach Air on the G String', poster: '/downloads/milan-assisi-st-carlo-acutis-2006-eucharistic-miracle-poster.jpg?v=1', mp4File: 'milan-assisi-st-carlo-acutis-2006-eucharistic-miracle-reel.mp4', meta: '1m 53s • 5.9 MB' },
+    { slug: 'niepokalanow-st-maximilian-kolbe-1941-eucharistic-miracle-reel', title: 'Niepokalanów & Auschwitz (1941 AD)', sub: 'St. Maximilian Kolbe • O Salutaris Hostia', poster: '/downloads/niepokalanow-st-maximilian-kolbe-1941-eucharistic-miracle-poster.jpg?v=1', mp4File: 'niepokalanow-st-maximilian-kolbe-1941-eucharistic-miracle-reel.mp4', meta: '1m 52s • 6.0 MB' },
+    { slug: 'rome-st-pius-x-1905-eucharistic-miracle-reel', title: 'Rome, Italy (1905–1910)', sub: 'Pope St. Pius X • Pange Lingua Gloriosi', poster: '/downloads/rome-st-pius-x-1905-eucharistic-miracle-poster.jpg?v=1', mp4File: 'rome-st-pius-x-1905-eucharistic-miracle-reel.mp4', meta: '1m 48s • 6.2 MB' },
+    { slug: 'turin-st-dominic-savio-1854-eucharistic-miracle-reel', title: 'Turin, Italy (1854–1857)', sub: 'St. Dominic Savio • Fauré Cantique de Jean Racine', poster: '/downloads/turin-st-dominic-savio-1854-eucharistic-miracle-poster.jpg?v=1', mp4File: 'turin-st-dominic-savio-1854-eucharistic-miracle-reel.mp4', meta: '1m 47s • 6.1 MB' },
+    { slug: 'wartburg-st-elizabeth-of-hungary-1225-eucharistic-miracle-reel', title: 'Wartburg & Marburg (1225 AD)', sub: 'St. Elizabeth of Hungary • Franck Panis Angelicus', poster: '/downloads/wartburg-st-elizabeth-of-hungary-1225-eucharistic-miracle-poster.jpg?v=1', mp4File: 'wartburg-st-elizabeth-of-hungary-1225-eucharistic-miracle-reel.mp4', meta: '1m 46s • 6.2 MB' },
+    { slug: 'rome-st-philip-neri-1544-eucharistic-miracle-reel', title: 'Rome, Italy (1544–1595)', sub: 'St. Philip Neri • Mozart Ave Verum Corpus', poster: '/downloads/rome-st-philip-neri-1544-eucharistic-miracle-poster.jpg?v=1', mp4File: 'rome-st-philip-neri-1544-eucharistic-miracle-reel.mp4', meta: '1m 47s • 5.9 MB' },
+    { slug: 'citta-di-castello-st-veronica-giuliani-1697-eucharistic-miracle-reel', title: 'Città di Castello, Italy (1697 AD)', sub: 'St. Veronica Giuliani • Bach Air on the G String', poster: '/downloads/citta-di-castello-st-veronica-giuliani-1697-eucharistic-miracle-poster.jpg?v=1', mp4File: 'citta-di-castello-st-veronica-giuliani-1697-eucharistic-miracle-reel.mp4', meta: '2m 10s • 6.9 MB' },
+    { slug: 'lisieux-st-therese-1884-eucharistic-miracle-reel', title: 'Lisieux, France (1884 AD)', sub: 'St. Thérèse of Lisieux • Bach Jesu, Joy of Man’s Desiring', poster: '/downloads/lisieux-st-therese-1884-eucharistic-miracle-poster.jpg?v=1', mp4File: 'lisieux-st-therese-1884-eucharistic-miracle-reel.mp4', meta: '1m 54s • 6.0 MB' },
+    { slug: 'florence-st-mary-magdalene-pazzi-1585-eucharistic-miracle-reel', title: 'Florence, Italy (1585 AD)', sub: 'St. Mary Magdalene de’ Pazzi • O Salutaris Hostia', poster: '/downloads/florence-st-mary-magdalene-pazzi-1585-eucharistic-miracle-poster.jpg?v=1', mp4File: 'florence-st-mary-magdalene-pazzi-1585-eucharistic-miracle-reel.mp4', meta: '1m 55s • 6.4 MB' },
+    { slug: 'foligno-st-angela-1291-eucharistic-miracle-reel', title: 'Foligno, Italy (1291 AD)', sub: 'St. Angela of Foligno • Fauré Cantique de Jean Racine', poster: '/downloads/foligno-st-angela-1291-eucharistic-miracle-poster.jpg?v=1', mp4File: 'foligno-st-angela-1291-eucharistic-miracle-reel.mp4', meta: '1m 57s • 6.2 MB' },
+    { slug: 'pagani-st-alphonsus-liguori-1745-eucharistic-miracle-reel', title: 'Pagani, Italy (1745 AD)', sub: 'St. Alphonsus Liguori • Franck Panis Angelicus', poster: '/downloads/pagani-st-alphonsus-liguori-1745-eucharistic-miracle-poster.jpg?v=1', mp4File: 'pagani-st-alphonsus-liguori-1745-eucharistic-miracle-reel.mp4', meta: '1m 54s • 6.2 MB' },
+    { slug: 'san-giovanni-rotondo-st-padre-pio-1918-eucharistic-miracle-reel', title: 'San Giovanni Rotondo (1918–1968)', sub: 'St. Padre Pio • Mozart Ave Verum Corpus', poster: '/downloads/san-giovanni-rotondo-st-padre-pio-1918-eucharistic-miracle-poster.jpg?v=1', mp4File: 'san-giovanni-rotondo-st-padre-pio-1918-eucharistic-miracle-reel.mp4', meta: '2m 07s • 6.6 MB' },
     { slug: 'lucca-st-gemma-galgani-1900-eucharistic-miracle-reel', title: 'Lucca, Italy (1900 AD)', sub: 'St. Gemma Galgani • Bach Air on the G String', poster: '/downloads/lucca-st-gemma-galgani-1900-eucharistic-miracle-poster.jpg?v=1', mp4File: 'lucca-st-gemma-galgani-1900-eucharistic-miracle-reel.mp4', meta: '2m 03s • 6.3 MB' },
     { slug: 'ars-st-john-vianney-1824-eucharistic-miracle-reel', title: 'Ars, France (1824–1859)', sub: 'St. John Vianney • Bach Jesu, Joy of Man’s Desiring', poster: '/downloads/ars-st-john-vianney-1824-eucharistic-miracle-poster.jpg?v=1', mp4File: 'ars-st-john-vianney-1824-eucharistic-miracle-reel.mp4', meta: '1m 57s • 6.6 MB' },
     { slug: 'avila-st-teresa-1562-eucharistic-miracle-reel', title: 'Ávila, Spain (1562 AD)', sub: 'St. Teresa of Ávila • Fauré Cantique de Jean Racine', poster: '/downloads/avila-st-teresa-1562-eucharistic-miracle-poster.jpg?v=1', mp4File: 'avila-st-teresa-1562-eucharistic-miracle-reel.mp4', meta: '1m 56s • 6.2 MB' },
@@ -6119,7 +7367,7 @@ app.get('/eucharistic-miracles-reels', (_req, res) => {
     { slug: 'villarreal-st-paschal-baylon-1592-eucharistic-miracle-reel', title: 'Villarreal, Spain (1592 AD)', sub: 'St. Paschal Baylón • Fauré Cantique de Jean Racine', poster: '/downloads/villarreal-st-paschal-baylon-1592-eucharistic-miracle-poster.jpg?v=1', mp4File: 'villarreal-st-paschal-baylon-1592-eucharistic-miracle-reel.mp4', meta: '2m 05s • 7.0 MB' },
     { slug: 'muro-lucano-st-gerard-majella-1733-eucharistic-miracle-reel', title: 'Muro Lucano, Italy (1733 AD)', sub: 'St. Gerard Majella • Bach Jesu, Joy of Man’s Desiring', poster: '/downloads/muro-lucano-st-gerard-majella-1733-eucharistic-miracle-poster.jpg?v=2', mp4File: 'muro-lucano-st-gerard-majella-1733-eucharistic-miracle-reel.mp4', meta: '1m 54s • 6.2 MB' },
     { slug: 'florence-st-juliana-falconieri-1341-eucharistic-miracle-reel', title: 'Florence, Italy (1341 AD)', sub: 'St. Juliana Falconieri • Franck Panis Angelicus', poster: '/downloads/florence-st-juliana-falconieri-1341-eucharistic-miracle-poster.jpg?v=1', mp4File: 'florence-st-juliana-falconieri-1341-eucharistic-miracle-reel.mp4', meta: '2m 09s • 7.1 MB' },
-    { slug: 'bologna-bl-imelda-lambertini-1333-eucharistic-miracle-reel', title: 'Bologna, Italy (1333 AD)', sub: 'Bl. Imelda Lambertini • Mozart Ave Verum Corpus', poster: '/downloads/bologna-bl-imelda-lambertini-1333-eucharistic-miracle-poster.jpg?v=2', mp4File: 'bologna-bl-imelda-lambertini-1333-eucharistic-miracle-reel.mp4', meta: '3m 03s • 9.2 MB' },
+    { slug: 'bologna-bl-imelda-lambertini-1333-eucharistic-miracle-reel', title: 'Bologna, Italy (1333 AD)', sub: 'Bl. Imelda Lambertini • Mozart Ave Verum Corpus', poster: '/downloads/bologna-bl-imelda-lambertini-1333-eucharistic-miracle-poster.jpg?v=3', mp4File: 'bologna-bl-imelda-lambertini-1333-eucharistic-miracle-reel.mp4', meta: '2m 35s • 7.9 MB' },
     { slug: 'fatima-part-3-miracle-of-the-sun-1917-eucharistic-miracle-reel', title: 'Fátima, Portugal (Part III, 1917)', sub: 'Miracle of the Sun • Bach Air on the G String', poster: '/downloads/fatima-part-3-miracle-of-the-sun-1917-eucharistic-miracle-poster.jpg?v=1', mp4File: 'fatima-part-3-miracle-of-the-sun-1917-eucharistic-miracle-reel.mp4', meta: '1m 47s • 6.7 MB' },
     { slug: 'fatima-part-1-angel-reparation-1916-eucharistic-miracle-reel', title: 'Fátima, Portugal (Part I, 1916)', sub: 'Angel Teaches Reparation • Bruckner Locus Iste', poster: '/downloads/fatima-part-1-angel-reparation-1916-eucharistic-miracle-poster.jpg?v=1', mp4File: 'fatima-part-1-angel-reparation-1916-eucharistic-miracle-reel.mp4', meta: '1m 43s • 6.9 MB' },
     { slug: 'st-peter-damian-11th-century-eucharistic-miracle-reel', title: 'St. Peter Damian, Italy (11th Century)', sub: 'Divided Host of Flesh & Bread • Mozart Ave Verum Corpus', poster: '/downloads/st-peter-damian-11th-century-eucharistic-miracle-poster.jpg?v=1', mp4File: 'st-peter-damian-11th-century-eucharistic-miracle-reel.mp4', meta: '1m 40s • 5.9 MB' },
@@ -6263,18 +7511,19 @@ app.get('/eucharistic-miracles-reels', (_req, res) => {
   const cardsHtml = items.map((it) => `
     <article class="card">
       <a href="/${it.slug}" class="poster-wrap">
-        <img src="${it.poster}" alt="${it.title}" loading="lazy" />
+        <img src="${it.poster}" alt="${it.title.toUpperCase()}" loading="lazy" />
       </a>
       <div class="meta">
-        <h2>${it.title}</h2>
+        <h2>${it.title.toUpperCase()}</h2>
         <p>${it.sub}</p>
         <div class="actions">
           <a class="btn primary" href="/${it.slug}">Preview &amp; Caption</a>
-          <a class="btn" href="/downloads/${it.mp4File}?download=1&amp;v=2" download="${it.mp4File}">Download MP4 (${it.meta})</a>
+          <a class="btn" href="/downloads/${it.mp4File}?download=1&amp;v=6" download="${it.mp4File}">Download MP4 (${it.meta})</a>
         </div>
       </div>
     </article>`).join('');
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
   res.send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Eucharistic Miracles of the World — Documentary Reels | Soul Sanctum</title>
 <style>
@@ -7984,10 +9233,10 @@ app.get('/saint-quotes-reels', (_req, res) => {
   const cardsHtml = items.map((it) => `
     <article class="card">
       <a href="/${it.slug}" class="poster-wrap">
-        <img src="${it.poster}" alt="${it.title}" loading="lazy" />
+        <img src="${it.poster}" alt="${it.title.toUpperCase()}" loading="lazy" />
       </a>
       <div class="meta">
-        <h2>${it.title}</h2>
+        <h2>${it.title.toUpperCase()}</h2>
         <p class="quote">${it.quote}</p>
         <p class="sub">${it.sub}</p>
         <div class="actions">
@@ -8567,7 +9816,7 @@ app.get('/saint-of-the-day-reels', (req, res) => {
       </div>
       <div class="meta">
         <div class="badge-row">${statusBadge}</div>
-        <h2>${esc(item.name)}</h2>
+        <h2>${esc(item.name.toUpperCase())}</h2>
         <p class="title-line">${esc(item.title)}</p>
         <p class="patron-line"><strong>Patronage:</strong> ${esc(item.patronage.join(', '))}</p>
         <p class="quote">${esc(item.beats.quote)}</p>
@@ -8707,7 +9956,55 @@ app.get('/this-day-in-catholic-history-reels', (req, res) => {
     meta: string;
     music: string;
   }> = {
-    // Register rendered daily Catholic History MP4 reels here by MM-DD key (e.g., '01-01', '12-27')
+    '01-01': {
+      slug: 'catholic-chronicles-01-01-world-day-of-peace-1968-reel',
+      mp4File: 'catholic-chronicles-01-01-world-day-of-peace-1968-reel.mp4',
+      poster: '/downloads/catholic-chronicles-01-01-world-day-of-peace-1968-poster.jpg?v=2',
+      meta: '1m 06s • 11.8 MB',
+      music: 'J. S. Bach — Air on the G String',
+    },
+    '01-02': {
+      slug: 'catholic-chronicles-01-02-st-basil-the-great-379-reel',
+      mp4File: 'catholic-chronicles-01-02-st-basil-the-great-379-reel.mp4',
+      poster: '/downloads/catholic-chronicles-01-02-st-basil-the-great-379-poster.jpg?v=2',
+      meta: '1m 11s • 12.9 MB',
+      music: 'Ancient Sacred Chant — Te Deum',
+    },
+    '01-03': {
+      slug: 'catholic-chronicles-01-03-decet-romanum-pontificem-1521-reel',
+      mp4File: 'catholic-chronicles-01-03-decet-romanum-pontificem-1521-reel.mp4',
+      poster: '/downloads/catholic-chronicles-01-03-decet-romanum-pontificem-1521-poster.jpg?v=2',
+      meta: '1m 08s • 11.4 MB',
+      music: 'William Byrd — Ave Verum Corpus',
+    },
+    '01-04': {
+      slug: 'catholic-chronicles-01-04-st-elizabeth-ann-seton-1821-reel',
+      mp4File: 'catholic-chronicles-01-04-st-elizabeth-ann-seton-1821-reel.mp4',
+      poster: '/downloads/catholic-chronicles-01-04-st-elizabeth-ann-seton-1821-poster.jpg?v=2',
+      meta: '1m 10s • 9.8 MB',
+      music: 'Gabriel Fauré — Cantique de Jean Racine',
+    },
+    '01-05': {
+      slug: 'catholic-chronicles-01-05-st-edward-the-confessor-1066-reel',
+      mp4File: 'catholic-chronicles-01-05-st-edward-the-confessor-1066-reel.mp4',
+      poster: '/downloads/catholic-chronicles-01-05-st-edward-the-confessor-1066-poster.jpg?v=2',
+      meta: '1m 07s • 13.7 MB',
+      music: 'W. A. Mozart — Ave Verum Corpus',
+    },
+    '01-06': {
+      slug: 'catholic-chronicles-01-06-st-joan-of-arc-1412-reel',
+      mp4File: 'catholic-chronicles-01-06-st-joan-of-arc-1412-reel.mp4',
+      poster: '/downloads/catholic-chronicles-01-06-st-joan-of-arc-1412-poster.jpg?v=2',
+      meta: '1m 10s • 10.7 MB',
+      music: 'César Franck — Panis Angelicus',
+    },
+    '01-07': {
+      slug: 'catholic-chronicles-01-07-st-raymond-of-penafort-1275-reel',
+      mp4File: 'catholic-chronicles-01-07-st-raymond-of-penafort-1275-reel.mp4',
+      poster: '/downloads/catholic-chronicles-01-07-st-raymond-of-penafort-1275-poster.jpg?v=2',
+      meta: '1m 10s • 12.0 MB',
+      music: 'Sacred Choral — Pange Lingua Gloriosi',
+    },
   };
 
   const now = new Date();
@@ -8854,7 +10151,7 @@ app.get('/this-day-in-catholic-history-reels', (req, res) => {
           ${mediaHeader}
           <div class="meta">
             <div class="badge-row">${todayBadge}${statusBadge}</div>
-            <h2>${esc(entry.title)}</h2>
+            <h2>${esc(entry.title.toUpperCase())}</h2>
             <p class="figures-line"><strong>Key Figures:</strong> ${esc(entry.keyFigures.join(', '))}</p>
             <p class="quote">${esc(entry.summary)}</p>
             <div class="script-drawer" ${hasMp4 || isToday ? '' : 'hidden'}>
@@ -9049,6 +10346,327 @@ app.get('/this-day-in-catholic-history-reels', (req, res) => {
 app.get('/catholic-history-reels', (_req, res) => res.redirect(302, '/this-day-in-catholic-history-reels'));
 app.get('/this-day-history-reels', (_req, res) => res.redirect(302, '/this-day-in-catholic-history-reels'));
 app.get('/this-day-in-catholic-history', (_req, res) => res.redirect(302, '/this-day-in-catholic-history-reels'));
+
+// ============================================================================
+// CATHOLIC CHRONICLES — WEEK 1 (JANUARY 1–7) ARCHIVAL DOCUMENTARY REELS
+// Distinct Editorial Museum-Broadsheet Style (Warm Vellum + Vatican Crimson)
+// ============================================================================
+const CATHOLIC_CHRONICLES_WEEK1 = [
+  {
+    ep: '01',
+    dateLabel: 'January 1',
+    year: '1968',
+    location: 'Vatican City',
+    category: 'Popes & Magisterium',
+    slug: 'catholic-chronicles-01-01-world-day-of-peace-1968-reel',
+    mp4Name: 'catholic-chronicles-01-01-world-day-of-peace-1968-reel.mp4',
+    posterName: 'catholic-chronicles-01-01-world-day-of-peace-1968-poster.jpg',
+    downloadFilename: 'Soul-Sanctum-Catholic-Chronicles-01-01-World-Day-of-Peace-1968.mp4',
+    posterDownloadFilename: 'Soul-Sanctum-Catholic-Chronicles-01-01-World-Day-of-Peace-1968-Cover.jpg',
+    heading: 'FIRST WORLD DAY OF PEACE OBSERVED ACROSS THE CHURCH',
+    meta: '1m 06s • 11.8 MB',
+    music: 'J. S. Bach — Air on the G String',
+    placesObjects: 'St. Peter’s Central Loggia · St. Peter’s Square & Bernini Colonnade · Basilica Interior Nave',
+    summaryHtml: '<strong>Catholic Chronicles · Episode 01 (January 1, 1968)</strong> — Amid Cold War nuclear brinkmanship and the Vietnam War, <strong>Pope St. Paul VI</strong> inaugurated the annual <strong>World Day of Peace</strong> on the Solemnity of Mary, Mother of God, grounding every New Year in truth, justice, and the Prince of Peace. Illustrated with archival plates and real Vatican landmarks.',
+    caption: `FIRST WORLD DAY OF PEACE OBSERVED ACROSS THE CHURCH (JANUARY 1, 1968)
+
+On January 1, 1968, as Cold War missiles stood poised and the Vietnam War escalated, bells rang across St. Peter’s Square for an unprecedented global observance: the first World Day of Peace.
+
+Weeks earlier, Pope St. Paul VI proposed dedicating every January 1—the ancient Solemnity of Mary, Mother of God—to prayer and diplomatic reflection for peace, reminding nations that authentic peace is built on truth, justice, and charity rather than fear.
+
+Nearly six decades later, every New Year’s Day papal peace message still confronts the defining moral crises of our era—from modern armed conflicts to artificial intelligence—calling Christians to begin the calendar year as peacemakers.
+
+Featured Historical Sites: St. Peter’s Central Loggia, St. Peter’s Square & Bernini Colonnade, and the Interior Nave of St. Peter’s Basilica, Vatican City.
+Music: J. S. Bach — Air on the G String
+
+#CatholicChronicles #CatholicHistory #WorldDayOfPeace #PopePaulVI #VaticanCity #StPetersSquare #January1 #ChurchHistory #SoulSanctum`,
+  },
+  {
+    ep: '02',
+    dateLabel: 'January 2',
+    year: '379 AD',
+    location: 'Caesarea, Cappadocia',
+    category: 'Saints & Martyrs',
+    slug: 'catholic-chronicles-01-02-st-basil-the-great-379-reel',
+    mp4Name: 'catholic-chronicles-01-02-st-basil-the-great-379-reel.mp4',
+    posterName: 'catholic-chronicles-01-02-st-basil-the-great-379-poster.jpg',
+    downloadFilename: 'Soul-Sanctum-Catholic-Chronicles-01-02-St-Basil-the-Great-379.mp4',
+    posterDownloadFilename: 'Soul-Sanctum-Catholic-Chronicles-01-02-St-Basil-the-Great-379-Cover.jpg',
+    heading: 'DEATH OF ST. BASIL THE GREAT, ARCHITECT OF EASTERN MONASTICISM',
+    meta: '1m 11s • 12.9 MB',
+    music: 'Ancient Sacred Chant — Te Deum',
+    placesObjects: 'Basiliad Stone Infirmary Courtyard · Mount Erciyes · Terracotta Apothecary Vessels & Greek Monastic Codex',
+    summaryHtml: '<strong>Catholic Chronicles · Episode 02 (January 2, 379 AD)</strong> — Archbishop <strong>St. Basil the Great</strong> died in Caesarea of Cappadocia after forging the Nicene language of the Holy Trinity, authoring the foundational Eastern Monastic Rules, and building the <strong>Basiliad</strong>—history’s first great Christian hospital complex.',
+    caption: `DEATH OF ST. BASIL THE GREAT, ARCHITECT OF EASTERN MONASTICISM (JANUARY 2, 379 AD)
+
+On January 2, 379 AD, mourners filled the streets of Caesarea in Cappadocia as Archbishop St. Basil the Great died—leaving behind a blueprint that reshaped both Christian theology and Western medicine.
+
+During the fourth-century Arian crisis, Basil forged the theological language defending the Holy Trinity while writing the Monastic Rules of the East. Outside Caesarea, beneath snow-capped Mount Erciyes, he built the Basiliad—history’s first great Christian hospital complex, complete with stone infirmaries, apothecaries, and hospices for the sick and poor.
+
+Basil shattered the false divide between uncompromising doctrine and radical charity: loving the Triune God naturally builds hospitals for the forgotten.
+
+Featured Places & Artifacts: The Basiliad Infirmary Courtyard in Caesarea, terracotta apothecary vessels, and the Greek Monastic Rules codex.
+Music: Ancient Sacred Chant — Te Deum
+
+#CatholicChronicles #CatholicHistory #StBasilTheGreat #Basiliad #Cappadocia #ChurchFathers #EasternMonasticism #January2 #SoulSanctum`,
+  },
+  {
+    ep: '03',
+    dateLabel: 'January 3',
+    year: '1521',
+    location: 'Rome, Italy',
+    category: 'Councils & Doctrine',
+    slug: 'catholic-chronicles-01-03-decet-romanum-pontificem-1521-reel',
+    mp4Name: 'catholic-chronicles-01-03-decet-romanum-pontificem-1521-reel.mp4',
+    posterName: 'catholic-chronicles-01-03-decet-romanum-pontificem-1521-poster.jpg',
+    downloadFilename: 'Soul-Sanctum-Catholic-Chronicles-01-03-Decet-Romanum-Pontificem-1521.mp4',
+    posterDownloadFilename: 'Soul-Sanctum-Catholic-Chronicles-01-03-Decet-Romanum-Pontificem-1521-Cover.jpg',
+    heading: 'PROMULGATION OF DECET ROMANUM PONTIFICEM',
+    meta: '1m 08s • 11.4 MB',
+    music: 'William Byrd — Ave Verum Corpus',
+    placesObjects: '1521 Papal Bull & Crimson Wax Seal · Wittenberg Elster Gate & Castle Church · St. Peter’s Basilica, Rome',
+    summaryHtml: '<strong>Catholic Chronicles · Episode 03 (January 3, 1521)</strong> — <strong>Pope Leo X</strong> promulgated the bull <em>Decet Romanum Pontificem</em> after Martin Luther’s public burning of <em>Exsurge Domine</em> and canon law volumes at Wittenberg’s Elster Gate—a watershed rupture that sparked the Catholic renewal of the Council of Trent.',
+    caption: `PROMULGATION OF DECET ROMANUM PONTIFICEM (JANUARY 3, 1521)
+
+On January 3, 1521, a crimson wax seal pressed into vellum in Rome changed the map of Western Christendom. Pope Leo X promulgated Decet Romanum Pontificem, formally excommunicating Martin Luther.
+
+Following the sixty-day grace period of Exsurge Domine and Luther’s public burning of the papal bull and canon law volumes outside Wittenberg’s Elster Gate in December 1520, the rupture became unmistakable—awakening urgent Catholic calls for authentic reform from within, later realized at the Council of Trent.
+
+Remembering 1521 teaches both fidelity to Catholic truth and earnest prayer for the visible unity of all Christ’s disciples.
+
+Featured Places & Artifacts: The 1521 Papal Bull & Wax Seal in the Vatican Chancery, Wittenberg’s Elster Gate & Castle Church, and St. Peter’s Basilica, Rome.
+Music: William Byrd — Ave Verum Corpus
+
+#CatholicChronicles #CatholicHistory #DecetRomanumPontificem #PopeLeoX #CouncilOfTrent #ChurchHistory #January3 #SoulSanctum`,
+  },
+  {
+    ep: '04',
+    dateLabel: 'January 4',
+    year: '1821',
+    location: 'Emmitsburg, Maryland',
+    category: 'Missions & Orders',
+    slug: 'catholic-chronicles-01-04-st-elizabeth-ann-seton-1821-reel',
+    mp4Name: 'catholic-chronicles-01-04-st-elizabeth-ann-seton-1821-reel.mp4',
+    posterName: 'catholic-chronicles-01-04-st-elizabeth-ann-seton-1821-poster.jpg',
+    downloadFilename: 'Soul-Sanctum-Catholic-Chronicles-01-04-St-Elizabeth-Ann-Seton-1821.mp4',
+    posterDownloadFilename: 'Soul-Sanctum-Catholic-Chronicles-01-04-St-Elizabeth-Ann-Seton-1821-Cover.jpg',
+    heading: 'DEATH OF ST. ELIZABETH ANN SETON, FOUNDER OF AMERICAN CATHOLIC SCHOOLS',
+    meta: '1m 10s • 9.8 MB',
+    music: 'Gabriel Fauré — Cantique de Jean Racine',
+    placesObjects: '1809 Emmitsburg Stone House & White House Schoolhouse · Slate Tablet & Brass Bell · Sisters of Charity Chapel',
+    summaryHtml: '<strong>Catholic Chronicles · Episode 04 (January 4, 1821)</strong> — Widow, convert, and mother of five <strong>St. Elizabeth Ann Seton</strong> died in Emmitsburg, Maryland after founding the Sisters of Charity and St. Joseph’s Academy (1809)—launching the American Catholic parochial school system.',
+    caption: `DEATH OF ST. ELIZABETH ANN SETON, FOUNDER OF AMERICAN CATHOLIC SCHOOLS (JANUARY 4, 1821)
+
+On January 4, 1821, inside her modest fieldstone and white timber houses in St. Joseph’s Valley, Emmitsburg, Maryland, St. Elizabeth Ann Seton died at age forty-six—leaving behind a schoolroom that would educate millions across North America.
+
+Widowed with five children and ostracized by New York society after entering the Catholic Church in 1805, Elizabeth answered Bishop John Carroll’s invitation, founding the Sisters of Charity and St. Joseph’s Academy in 1809 to educate both poor and tuition-paying students.
+
+From those snow-dusted Maryland classrooms of slate tablets and simple prayers rose the American Catholic school network.
+
+Featured Places & Artifacts: The 1809 Stone House & White House Schoolhouse in Emmitsburg, vintage slate tablet & brass bell, and the Sisters of Charity Chapel.
+Music: Gabriel Fauré — Cantique de Jean Racine
+
+#CatholicChronicles #CatholicHistory #StElizabethAnnSeton #MotherSeton #Emmitsburg #CatholicSchools #SistersOfCharity #January4 #SoulSanctum`,
+  },
+  {
+    ep: '05',
+    dateLabel: 'January 5',
+    year: '1066',
+    location: 'Westminster, England',
+    category: 'Saints & Martyrs',
+    slug: 'catholic-chronicles-01-05-st-edward-the-confessor-1066-reel',
+    mp4Name: 'catholic-chronicles-01-05-st-edward-the-confessor-1066-reel.mp4',
+    posterName: 'catholic-chronicles-01-05-st-edward-the-confessor-1066-poster.jpg',
+    downloadFilename: 'Soul-Sanctum-Catholic-Chronicles-01-05-St-Edward-the-Confessor-1066.mp4',
+    posterDownloadFilename: 'Soul-Sanctum-Catholic-Chronicles-01-05-St-Edward-the-Confessor-1066-Cover.jpg',
+    heading: 'DEATH OF ST. EDWARD THE CONFESSOR, BUILDER OF WESTMINSTER ABBEY',
+    meta: '1m 07s • 13.7 MB',
+    music: 'W. A. Mozart — Ave Verum Corpus',
+    placesObjects: 'Westminster Abbey Romanesque-Gothic Cloister · St. Edward’s Marble Shrine · Cosmati Pavement & Sapphire Coronation Ring',
+    summaryHtml: '<strong>Catholic Chronicles · Episode 05 (January 5, 1066)</strong> — Just eight days after consecrating his rebuilt <strong>Westminster Abbey</strong>, <strong>King St. Edward the Confessor</strong> died in London—remembered for abolishing oppressive taxes, pardoning enemies, and embodying merciful Christian kingship.',
+    caption: `DEATH OF ST. EDWARD THE CONFESSOR, BUILDER OF WESTMINSTER ABBEY (JANUARY 5, 1066)
+
+On January 5, 1066—mere days after the solemn consecration of his newly rebuilt Westminster Abbey—King St. Edward the Confessor died in London, leaving England a timeless architectural and spiritual masterpiece.
+
+Returning from twenty-five years of exile in Normandy, Edward ruled not by tyranny, but by mercy—abolishing oppressive taxes, pardoning enemies, and dedicating his reign to St. Peter’s Abbey at Westminster. Canonized by Pope Alexander III in 1161, his marble shrine, Cosmati pavement, and sapphire coronation ring became the spiritual heart of medieval England.
+
+Crowns fade, yet Westminster’s stone arches still testify that public authority exists to serve justice, mercy, and the common good.
+
+Featured Places & Relics: Westminster Abbey, St. Edward’s Purbeck Marble Shrine, Cosmati Mosaic Pavement, and St. Edward’s Sapphire Coronation Ring.
+Music: W. A. Mozart — Ave Verum Corpus
+
+#CatholicChronicles #CatholicHistory #StEdwardTheConfessor #WestminsterAbbey #England #ChristianKingship #January5 #SoulSanctum`,
+  },
+  {
+    ep: '06',
+    dateLabel: 'January 6',
+    year: '1412',
+    location: 'Domrémy, France',
+    category: 'Saints & Martyrs',
+    slug: 'catholic-chronicles-01-06-st-joan-of-arc-1412-reel',
+    mp4Name: 'catholic-chronicles-01-06-st-joan-of-arc-1412-reel.mp4',
+    posterName: 'catholic-chronicles-01-06-st-joan-of-arc-1412-poster.jpg',
+    downloadFilename: 'Soul-Sanctum-Catholic-Chronicles-01-06-St-Joan-of-Arc-1412.mp4',
+    posterDownloadFilename: 'Soul-Sanctum-Catholic-Chronicles-01-06-St-Joan-of-Arc-1412-Cover.jpg',
+    heading: 'TRADITIONAL BIRTH OF ST. JOAN OF ARC ON THE FEAST OF EPIPHANY',
+    meta: '1m 10s • 10.7 MB',
+    music: 'César Franck — Panis Angelicus',
+    placesObjects: 'Village of Domrémy in Lorraine · Fortified Bridge of Les Tourelles, Orléans · French Gothic Cathedral Heritage',
+    summaryHtml: '<strong>Catholic Chronicles · Episode 06 (January 6, 1412)</strong> — Chroniclers place the birth of <strong>St. Joan of Arc</strong> in Domrémy on the Feast of the Epiphany—the illiterate peasant teenager who carried her ivory banner across the fortified Loire bridge of Les Tourelles to lift the Siege of Orléans.',
+    caption: `TRADITIONAL BIRTH OF ST. JOAN OF ARC ON THE FEAST OF EPIPHANY (JANUARY 6, 1412)
+
+On the Feast of the Epiphany, January 6, 1412, traditional chronicles place the birth of an illiterate peasant girl in the quiet village of Domrémy—a girl destined to astonish kings and armies: St. Joan of Arc.
+
+In the darkest hour of the Hundred Years’ War, Joan answered the voices of St. Michael, St. Catherine, and St. Margaret with daily Mass, confession, and fearless purity. Carrying her white fleur-de-lis banner across the fortified Loire bridge of Les Tourelles, she lifted the Siege of Orléans before dying betrayed at Rouen at age nineteen—vindicated in 1456 and canonized in 1920.
+
+“I am not afraid; I was born to do this.”
+
+Featured Places & Objects: Domrémy meadow in Lorraine, the fortified Bridge of Les Tourelles at Orléans, Joan’s ivory fleur-de-lis banner, and French Gothic Cathedral architecture.
+Music: César Franck — Panis Angelicus
+
+#CatholicChronicles #CatholicHistory #StJoanOfArc #Epiphany #Domremy #Orleans #LesTourelles #January6 #SoulSanctum`,
+  },
+  {
+    ep: '07',
+    dateLabel: 'January 7',
+    year: '1275',
+    location: 'Barcelona, Spain',
+    category: 'Saints & Martyrs',
+    slug: 'catholic-chronicles-01-07-st-raymond-of-penafort-1275-reel',
+    mp4Name: 'catholic-chronicles-01-07-st-raymond-of-penafort-1275-reel.mp4',
+    posterName: 'catholic-chronicles-01-07-st-raymond-of-penafort-1275-poster.jpg',
+    downloadFilename: 'Soul-Sanctum-Catholic-Chronicles-01-07-St-Raymond-of-Penafort-1275.mp4',
+    posterDownloadFilename: 'Soul-Sanctum-Catholic-Chronicles-01-07-St-Raymond-of-Penafort-1275-Cover.jpg',
+    heading: 'DEATH OF ST. RAYMOND OF PEÑAFORT, MASTER OF CANON LAW',
+    meta: '1m 10s • 12.0 MB',
+    music: 'Sacred Choral — Pange Lingua Gloriosi',
+    placesObjects: 'Catalan Dominican Scriptorium, Barcelona · Illuminated Decretals of Pope Gregory IX (1234) · Medieval Confessional Grille',
+    summaryHtml: '<strong>Catholic Chronicles · Episode 07 (January 7, 1275)</strong> — Dominican jurist <strong>St. Raymond of Peñafort</strong> died in Barcelona near age 100 after compiling the <em>Decretals of Pope Gregory IX</em>, co-founding the Mercedarians to ransom captives, and urging <strong>St. Thomas Aquinas</strong> to compose the <em>Summa contra Gentiles</em>.',
+    caption: `DEATH OF ST. RAYMOND OF PEÑAFORT, MASTER OF CANON LAW (JANUARY 7, 1275)
+
+On January 7, 1275, Dominican friar St. Raymond of Peñafort died in Barcelona nearly a century old—leaving behind a work of juridical brilliance that guided the Catholic Church for almost seven hundred years.
+
+Summoned to Rome by Pope Gregory IX, Raymond distilled centuries of papal rulings into five lucid illuminated volumes—the Decretals—which formed the core of Catholic canon law until 1917. Yet this master jurist also co-founded the Mercedarians to ransom captives, authored a classic guide for compassionate confessors, and urged St. Thomas Aquinas to write the Summa contra Gentiles.
+
+Placed beside the quiet wooden confessional screen, canon law exists for one supreme purpose: the salvation of souls.
+
+Featured Places & Artifacts: Dominican Priory Scriptorium in Barcelona, Illuminated Decretals of Pope Gregory IX with papal seal, and a Catalan Gothic confessional grille.
+Music: Sacred Choral — Pange Lingua Gloriosi
+
+#CatholicChronicles #CatholicHistory #StRaymondOfPenafort #CanonLaw #Decretals #StThomasAquinas #Barcelona #January7 #SoulSanctum`,
+  },
+];
+
+for (const ep of CATHOLIC_CHRONICLES_WEEK1) {
+  registerStandaloneReelRoutes({
+    slug: ep.slug,
+    mp4Name: ep.mp4Name,
+    posterName: ep.posterName,
+    downloadFilename: ep.downloadFilename,
+    posterDownloadFilename: ep.posterDownloadFilename,
+    pageTitle: `${ep.heading} (${ep.dateLabel}, ${ep.year}) — Catholic Chronicles | Soul Sanctum`,
+    eyebrow: `Catholic Chronicles · Episode ${ep.ep} (${ep.dateLabel}, ${ep.year}) · Vertical 9:16 HD`,
+    heading: ep.heading,
+    summaryHtml: `${ep.summaryHtml}<br><br><strong>Featured Places &amp; Artifacts:</strong> ${ep.placesObjects}.<br><strong>Musical Underscore:</strong> <em>${ep.music}</em>.`,
+    mp4Label: `Download Reel MP4 (1080×1920 • ${ep.meta})`,
+    ver: 2,
+    theme: 'archival',
+    backHref: '/catholic-chronicles',
+    backLabel: 'Catholic Chronicles — Week 1 Gallery',
+    caption: ep.caption,
+  });
+}
+
+app.get('/catholic-chronicles', (_req, res) => {
+  const esc = (s: string) =>
+    String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  const cardsHtml = CATHOLIC_CHRONICLES_WEEK1.map((ep) => `
+    <article class="card">
+      <div class="media-wrap">
+        <a href="/${ep.slug}" class="media-link">
+          <img src="/downloads/${ep.posterName}?v=2" alt="${esc(ep.heading)}" loading="lazy" />
+        </a>
+        <div class="ep-stamp">EP ${ep.ep} · ${esc(ep.dateLabel.toUpperCase())}</div>
+        <div class="year-stamp">${esc(ep.year)}</div>
+      </div>
+      <div class="meta">
+        <div class="cat-line">${esc(ep.category.toUpperCase())} · ${esc(ep.location.toUpperCase())}</div>
+        <h2>${esc(ep.heading)}</h2>
+        <p class="places"><strong>Places &amp; Objects:</strong> ${esc(ep.placesObjects)}</p>
+        <p class="music-line"><strong>Score:</strong> ${esc(ep.music)} · ${esc(ep.meta)}</p>
+        <div class="actions">
+          <a class="btn primary" href="/${ep.slug}">Watch HD Reel &amp; Caption</a>
+          <a class="btn" href="/downloads/${ep.mp4Name}?download=1&amp;v=2">Download MP4 (${esc(ep.meta)})</a>
+        </div>
+      </div>
+    </article>`).join('');
+
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CATHOLIC CHRONICLES — WEEK 1 (JANUARY 1–7) | SOUL SANCTUM ARCHIVES</title>
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#f3ebdc;color:#181512;font-family:Georgia,"Times New Roman",serif;padding:34px 20px 76px;}
+  .wrap{max-width:1240px;margin:0 auto;}
+  header{border-top:3px solid #7a1e1e;border-bottom:2px solid #2b2520;padding:24px 0 26px;margin-bottom:32px;text-align:center;}
+  .masthead-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:system-ui,-apple-system,sans-serif;font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:#6c5f4e;border-bottom:1px solid #c9b99e;padding-bottom:12px;margin-bottom:20px;}
+  .masthead-top strong{color:#7a1e1e;letter-spacing:2.6px;}
+  h1{margin:0 0 10px;font-size:clamp(30px,4.5vw,48px);color:#181512;letter-spacing:0.03em;line-height:1.12;}
+  .lead{max-width:820px;margin:0 auto 20px;color:#3d352c;line-height:1.65;font-size:16px;}
+  .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px auto 22px;max-width:1060px;text-align:left;}
+  .pillar{background:#faf5ea;border:1px solid #cbbba0;border-left:4px solid #7a1e1e;padding:12px 14px;border-radius:4px;}
+  .pillar strong{display:block;font-family:system-ui,-apple-system,sans-serif;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#7a1e1e;margin-bottom:4px;}
+  .pillar span{font-size:13px;color:#2b2520;line-height:1.42;display:block;}
+  .nav-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;}
+  .nav-btn{text-decoration:none;padding:9px 15px;border-radius:4px;font-family:system-ui,-apple-system,sans-serif;font-size:12.5px;font-weight:700;letter-spacing:0.04em;border:1px solid #b5a489;color:#181512;background:#faf5ea;}
+  .nav-btn.crimson{background:#7a1e1e;color:#f8f3e8;border-color:#7a1e1e;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px;}
+  .card{background:#faf5ea;border:1px solid #c9b99e;border-top:3px solid #7a1e1e;border-radius:5px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 28px rgba(42,30,18,0.08);}
+  .media-wrap{position:relative;aspect-ratio:9/16;background:#181512;overflow:hidden;border-bottom:1px solid #c9b99e;}
+  .media-link{display:block;width:100%;height:100%;}
+  .media-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+  .ep-stamp{position:absolute;top:10px;left:10px;background:#7a1e1e;color:#f8f3e8;padding:4px 9px;font-family:system-ui,-apple-system,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;border-radius:3px;}
+  .year-stamp{position:absolute;top:10px;right:10px;background:rgba(24,21,18,0.88);color:#f3ebdc;padding:4px 9px;font-family:system-ui,-apple-system,sans-serif;font-size:11.5px;font-weight:800;letter-spacing:0.8px;border-radius:3px;}
+  .meta{padding:18px 18px 20px;display:flex;flex-direction:column;gap:9px;flex:1;}
+  .cat-line{font-family:system-ui,-apple-system,sans-serif;font-size:11px;font-weight:700;letter-spacing:1.2px;color:#8c6a2f;}
+  .meta h2{margin:0;font-size:18px;line-height:1.28;color:#181512;border-left:3px solid #7a1e1e;padding-left:10px;}
+  .places{margin:2px 0 0;font-size:13px;color:#3d352c;line-height:1.48;font-family:system-ui,-apple-system,sans-serif;}
+  .music-line{margin:0;font-size:12px;color:#6c5f4e;font-family:system-ui,-apple-system,sans-serif;}
+  .actions{margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:8px;}
+  .btn{text-decoration:none;text-align:center;padding:10px 12px;border-radius:4px;font-size:13px;font-family:system-ui,-apple-system,sans-serif;font-weight:700;border:1px solid #b5a489;color:#181512;background:#f3ebdc;}
+  .btn.primary{background:#7a1e1e;color:#f8f3e8;border-color:#7a1e1e;}
+</style></head><body><div class="wrap">
+<header>
+  <div class="masthead-top">
+    <strong>CATHOLIC CHRONICLES · WEEK I (JANUARY 1 – JANUARY 7)</strong>
+    <span>SOUL SANCTUM ARCHIVES · VERTICAL 9:16 HD DOCUMENTARY REELS</span>
+  </div>
+  <h1>CATHOLIC CHRONICLES</h1>
+  <p class="lead">The decisive events that shaped two thousand years of the Catholic Church—told in an archival illuminated broadsheet documentary style grounded in real historical places, sacred objects, manuscripts, and British documentary narration.</p>
+  <div class="pillars">
+    <div class="pillar"><strong>01 · THE EVENT</strong><span>Opening historical hook anchored in the exact date &amp; year</span></div>
+    <div class="pillar"><strong>02 · PLACES &amp; ARTIFACTS</strong><span>Real landmarks, seals, manuscripts, shrines &amp; schoolhouses</span></div>
+    <div class="pillar"><strong>03 · WHY IT MATTERS TODAY</strong><span>Connecting Church history directly to modern faith &amp; culture</span></div>
+    <div class="pillar"><strong>04 · CHRONICLE LEGACY</strong><span>Memorable closing quotation &amp; archival historical seal</span></div>
+  </div>
+  <div class="nav-row">
+    <a class="nav-btn crimson" href="/catholic-chronicles-01-01-world-day-of-peace-1968-reel">Watch Episode 01 (Jan 1, 1968)</a>
+    <a class="nav-btn" href="/this-day-in-catholic-history-reels">Full 366-Day History Index</a>
+    <a class="nav-btn" href="/saint-of-the-day-reels">Saint of the Day Reels</a>
+    <a class="nav-btn" href="/">Return to Soul Sanctum</a>
+  </div>
+</header>
+<section class="grid">${cardsHtml}</section>
+</div></body></html>`);
+});
+
+app.get('/catholic-chronicles-reels', (_req, res) => res.redirect(302, '/catholic-chronicles'));
 
 registerStandaloneReelRoutes({
   slug: 'st-stanislaus-kostka-miraculous-communion-reel',
@@ -13084,6 +14702,182 @@ app.post('/api/parish-schedule', async (req, res) => {
       code: 'INTERNAL_ERROR',
     });
   }
+});
+
+// ============================================================================
+// AERODOCK 11 — NATIVE WINDOWS 11 DOCK SOURCE API & DYNAMIC ZIP DOWNLOAD
+// ============================================================================
+const WIN11_DOCK_SRC_DIR = path.resolve(process.cwd(), 'windows11-dock-src');
+const WIN11_DOCK_ALLOWED_FILES = [
+  'AeroDock11.csproj',
+  'app.manifest',
+  'App.xaml',
+  'App.xaml.cs',
+  'MainWindow.xaml',
+  'MainWindow.xaml.cs',
+  'NativeMethods.cs',
+  'SystemMetricsMonitor.cs',
+  'TaskbarManager.cs',
+  'AppBarHelper.cs',
+  'WindowTracker.cs',
+  'DockConfig.cs',
+  'Run-AeroDock11.bat',
+  'Install-Startup.ps1',
+  'Restore-Taskbar.ps1',
+  'README.md',
+];
+
+function sanitizeDockConfig(input: any) {
+  const validPos = ['bottom', 'top', 'left', 'right'];
+  const validMat = ['acrylic-dark', 'acrylic-light', 'mica-slate', 'obsidian'];
+  const clampNum = (v: any, min: number, max: number, fallback: number) => {
+    const n = Number(v);
+    return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
+  };
+  const pinnedApps = Array.isArray(input?.pinnedApps)
+    ? input.pinnedApps.slice(0, 32).map((a: any, i: number) => ({
+        id: String(a?.id || `app-${i}`).slice(0, 64),
+        name: String(a?.name || 'Application').slice(0, 80),
+        executable: String(a?.executable || 'explorer.exe').slice(0, 260),
+        arguments: String(a?.arguments || '').slice(0, 260),
+        accent: /^#[0-9a-fA-F]{6}$/.test(String(a?.accent || '')) ? String(a.accent) : '#2563EB',
+      }))
+    : [
+        { id: 'verbum', name: 'Verbum', executable: '%LocalAppData%\\Verbum\\Verbum.exe', arguments: '', accent: '#7F1D1D' },
+        { id: 'word', name: 'Word', executable: 'winword.exe', arguments: '', accent: '#1D4ED8' },
+        { id: 'vivaldi', name: 'Vivaldi', executable: '%LocalAppData%\\Vivaldi\\Application\\vivaldi.exe', arguments: '', accent: '#DC2626' },
+        { id: 'fio', name: 'Fio', executable: 'https://app.fio.fm', arguments: '', accent: '#B45309' },
+        { id: 'pocketcasts', name: 'Pocket Casts', executable: 'https://play.pocketcasts.com', arguments: '', accent: '#E11D48' },
+        { id: 'soulsanctum', name: 'Soul Sanctum', executable: 'https://soul-sanctum.vercel.app', arguments: '', accent: '#5B341D' },
+        { id: 'dopamine3', name: 'Dopamine 3', executable: '%LocalAppData%\\Programs\\Dopamine\\Dopamine.exe', arguments: '', accent: '#7C3AED' },
+        { id: 'pdfgear', name: 'PDFGear', executable: '%ProgramFiles(x86)%\\PDFgear\\PDFgear.exe', arguments: '', accent: '#BE123C' },
+        { id: 'calculator', name: 'Calculator', executable: 'calc.exe', arguments: '', accent: '#0F766E' },
+        { id: 'clock', name: 'Clock', executable: 'ms-clock:', arguments: '', accent: '#0284C7' },
+        { id: 'musicplayer', name: 'Music Player', executable: 'mswindowsmusic:', arguments: '', accent: '#C026D3' },
+      ];
+
+  return {
+    position: validPos.includes(input?.position) ? input.position : 'bottom',
+    material: validMat.includes(input?.material) ? input.material : 'acrylic-dark',
+    iconSize: Math.round(clampNum(input?.iconSize, 34, 64, 42)),
+    magnification: input?.magnification !== false,
+    magnificationScale: Number(clampNum(input?.magnificationScale, 1.0, 1.75, 1.42).toFixed(2)),
+    spacing: Math.round(clampNum(input?.spacing, 4, 18, 7)),
+    cornerRadius: Math.round(clampNum(input?.cornerRadius, 8, 30, 20)),
+    autoHide: Boolean(input?.autoHide),
+    hideNativeTaskbar: input?.hideNativeTaskbar !== false,
+    reserveWorkArea: input?.reserveWorkArea !== false,
+    showStartButton: input?.showStartButton !== false,
+    showTrayChevron: input?.showTrayChevron !== false,
+    showHardwareMeters: input?.showHardwareMeters !== false,
+    showSystemTray: input?.showSystemTray !== false,
+    showClock: input?.showClock !== false,
+    pinnedApps,
+  };
+}
+
+app.get(['/windows11-dock', '/windows-dock'], (_req, res) => {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+  res.send(renderWindows11DockStudioHtml());
+});
+
+app.get(['/downloads/win11-bloom-dark.jpg', '/downloads/win11-bloom-light.jpg'], (req, res) => {
+  const filename = path.basename(req.path);
+  const candidates = [
+    path.resolve(__dirname, 'public', 'downloads', filename),
+    path.resolve(__dirname, 'dist', 'downloads', filename),
+  ];
+  const filePath = candidates.find((p) => fs.existsSync(p));
+  if (!filePath) {
+    return res.status(404).send('Wallpaper not found');
+  }
+  res.setHeader('Content-Type', 'image/jpeg');
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  return res.sendFile(filePath);
+});
+
+app.get('/api/windows11-dock/files', (_req, res) => {
+  try {
+    const files = WIN11_DOCK_ALLOWED_FILES
+      .map((name) => {
+        const fullPath = path.join(WIN11_DOCK_SRC_DIR, name);
+        if (!fs.existsSync(fullPath)) return null;
+        const content = fs.readFileSync(fullPath, 'utf8');
+        return { name, content, bytes: Buffer.byteLength(content, 'utf8') };
+      })
+      .filter(Boolean);
+    return res.json({ files });
+  } catch (err: any) {
+    return res.status(500).json({ error: 'Unable to read Windows 11 dock source files.' });
+  }
+});
+
+async function handleWindows11DockDownload(req: express.Request, res: express.Response) {
+  const { execFileSync } = await import('child_process');
+  const tmpId = `aerodock11_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  const tmpCfg = path.join('/tmp', `${tmpId}_config.json`);
+  const tmpZip = path.join('/tmp', `${tmpId}.zip`);
+
+  try {
+    const cleanConfig = sanitizeDockConfig(req.body && typeof req.body === 'object' ? req.body : {});
+    fs.writeFileSync(tmpCfg, JSON.stringify(cleanConfig, null, 2), 'utf8');
+
+    const pyScript = [
+      'import sys, os, zipfile',
+      'src_dir, cfg_path, out_zip = sys.argv[1], sys.argv[2], sys.argv[3]',
+      'allowed = sys.argv[4:]',
+      'with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as zf:',
+      '    for fname in allowed:',
+      '        fp = os.path.join(src_dir, fname)',
+      '        if os.path.isfile(fp):',
+      '            zf.write(fp, os.path.join("AeroDock11", fname))',
+      '    zf.write(cfg_path, os.path.join("AeroDock11", "dock-config.json"))',
+    ].join('\n');
+
+    execFileSync('python3', ['-c', pyScript, WIN11_DOCK_SRC_DIR, tmpCfg, tmpZip, ...WIN11_DOCK_ALLOWED_FILES], {
+      timeout: 15000,
+    });
+
+    const zipBuf = fs.readFileSync(tmpZip);
+    res.setHeader('Content-Type', 'application/zip');
+    res.setHeader('Content-Disposition', 'attachment; filename="AeroDock11-Windows11.zip"');
+    res.setHeader('Content-Length', String(zipBuf.length));
+    return res.send(zipBuf);
+  } catch (err: any) {
+    console.warn('[/api/windows11-dock/download] error:', err?.message || err);
+    return res.status(500).json({ error: 'Failed to package AeroDock11 ZIP archive.' });
+  } finally {
+    try { if (fs.existsSync(tmpCfg)) fs.unlinkSync(tmpCfg); } catch {}
+    try { if (fs.existsSync(tmpZip)) fs.unlinkSync(tmpZip); } catch {}
+  }
+}
+
+app.post('/api/windows11-dock/download', handleWindows11DockDownload);
+app.get('/api/windows11-dock/download', handleWindows11DockDownload);
+
+app.get('/api/smooth-square/download', (_req, res) => {
+  const candidates = [
+    path.resolve(__dirname, 'public', 'downloads', 'Smooth-SquareCorners-Windows11.zip'),
+    path.resolve(__dirname, 'dist', 'downloads', 'Smooth-SquareCorners-Windows11.zip'),
+  ];
+  const fp = candidates.find((p) => fs.existsSync(p));
+  if (!fp) return res.status(404).send('Smooth Square Corners ZIP not found.');
+  res.setHeader('Content-Type', 'application/zip');
+  res.setHeader('Content-Disposition', 'attachment; filename="Smooth-SquareCorners-Windows11.zip"');
+  return res.sendFile(fp);
+});
+
+app.get('/api/smooth-square/patch', (_req, res) => {
+  const candidates = [
+    path.resolve(__dirname, 'public', 'downloads', 'smooth-square-corners.patch'),
+    path.resolve(__dirname, 'dist', 'downloads', 'smooth-square-corners.patch'),
+  ];
+  const fp = candidates.find((p) => fs.existsSync(p));
+  if (!fp) return res.status(404).send('Smooth Square Corners patch not found.');
+  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  res.setHeader('Content-Disposition', 'attachment; filename="smooth-square-corners.patch"');
+  return res.sendFile(fp);
 });
 
 async function startServer() {

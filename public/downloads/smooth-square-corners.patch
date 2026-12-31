@@ -1,0 +1,280 @@
+diff --git a/crates/compose/src/glass.rs b/crates/compose/src/glass.rs
+index 7028044..9b5cf6f 100644
+--- a/crates/compose/src/glass.rs
++++ b/crates/compose/src/glass.rs
+@@ -44,8 +44,8 @@ pub struct GlassStyle {
+ }
+ 
+ impl GlassStyle {
+-    pub fn new(gfx: &Rc<Gfx>, backdrop: Backdrop, scale: f32, strength: f32) -> Result<GlassStyle> {
+-        let (reach, corner) = ((34.0 * scale).round(), (22.0 * scale).round());
++    pub fn new(gfx: &Rc<Gfx>, backdrop: Backdrop, scale: f32, strength: f32, corner_radius: f32) -> Result<GlassStyle> {
++        let (reach, corner) = ((34.0 * scale).round(), (corner_radius * scale).round().max(0.0));
+         let inset = reach + corner;
+         let n = (inset * 2.0) as u32 + 2;
+         let px = shadow_pixels(n, reach, corner, strength);
+@@ -153,7 +153,7 @@ impl Glass {
+         let line = c.CreateRoundedRectangleGeometry()?;
+         line.StartAnimation(h!("Offset"), &expr(h!("Vector2(g.px - g.w * g.ax + 0.5, g.py - g.h * g.ay + 0.5)"))?)?;
+         line.StartAnimation(h!("Size"), &expr(h!("Vector2(Max(g.w - 1, 0), Max(g.h - 1, 0))"))?)?;
+-        line.StartAnimation(h!("CornerRadius"), &expr(h!("Vector2(Min(g.r, g.h / 2) - 0.5, Min(g.r, g.h / 2) - 0.5)"))?)?;
++        line.StartAnimation(h!("CornerRadius"), &expr(h!("Vector2(Max(Min(g.r, g.h / 2) - 0.5, 0), Max(Min(g.r, g.h / 2) - 0.5, 0))"))?)?;
+         let shape = c.CreateSpriteShapeWithGeometry(&line)?;
+         shape.SetStrokeThickness(1.0)?;
+         rim.Shapes()?.Append(&shape)?;
+diff --git a/crates/core/src/config.rs b/crates/core/src/config.rs
+index a8e1a50..cba11c5 100644
+--- a/crates/core/src/config.rs
++++ b/crates/core/src/config.rs
+@@ -50,6 +50,10 @@ choice!(
+     DiskShows { Free, Activity }
+ );
+ choice!(Glass { Live, Wallpaper, Solid });
++choice!(
++    /// Corner shape of the bar islands, menus, and panels.
++    Corners { Squarish, Rectangular, Pill }
++);
+ choice!(Theme { Dark, Light, Auto });
+ choice!(MotionStyle { Springy, Calm });
+ choice!(MotionSpeed { Normal, Relaxed, Snappy });
+@@ -169,6 +173,7 @@ pub struct General {
+ pub struct Look {
+     pub theme: Theme,
+     pub glass: Glass,
++    pub corners: Corners,
+     /// 0.3 (clear) – 0.95 (nearly solid).
+     pub tint: f32,
+     /// `#rrggbb`; empty follows the wallpaper.
+@@ -325,6 +330,7 @@ impl Default for Look {
+         Self {
+             theme: Theme::Auto,
+             glass: Glass::Live,
++            corners: Corners::Squarish,
+             tint: 0.62,
+             accent: String::new(),
+             font: String::new(),
+diff --git a/crates/shell/src/overlay.rs b/crates/shell/src/overlay.rs
+index af5b852..accfe1a 100644
+--- a/crates/shell/src/overlay.rs
++++ b/crates/shell/src/overlay.rs
+@@ -210,7 +210,7 @@ impl Overlay {
+             bars,
+             panels,
+             touch,
+-            style: GlassStyle::new(gfx, Backdrop::Solid, scale, Self::shadow(st))?,
++            style: GlassStyle::new(gfx, Backdrop::Solid, scale, Self::shadow(st), views::shadow_corner(st.cfg.look.corners))?,
+             wall: None,
+             lens: Lens::new(gfx)?,
+             thumbs: Thumbs::new(show),
+@@ -271,12 +271,13 @@ impl Overlay {
+             }
+             None => Backdrop::Live,
+         };
+-        self.style = GlassStyle::new(&self.gfx, backdrop, self.scale, Self::shadow(st))?;
++        self.style = GlassStyle::new(&self.gfx, backdrop, self.scale, Self::shadow(st), views::shadow_corner(st.cfg.look.corners))?;
+         let cx = Cx { gfx: &self.gfx, st, motion, ctx: self.ctx, scale: self.scale, lens: &self.lens };
+         for s in self.bar.iter_mut().map(|b| &mut b.1).chain([&mut self.pop, &mut self.sheet, &mut self.menu, &mut self.tip, &mut self.cargo].into_iter().flatten()) {
+             s.redo(&cx, &self.style)?;
+         }
+         self.target = None;
++        self.mask(st);
+         Ok(())
+     }
+ 
+@@ -604,7 +605,7 @@ impl Overlay {
+         }
+         for s in self.bar.iter().filter(|b| self.side.shows(b.0)).map(|b| &b.1).chain([&self.pop, &self.sheet, &self.menu].into_iter().flatten()) {
+             let r = px(s.rect, k);
+-            v.push((r.x as i32, r.y as i32, r.right() as i32, r.bottom() as i32, (views::radius(&s.what, s.rect.h) * k) as i32));
++            v.push((r.x as i32, r.y as i32, r.right() as i32, r.bottom() as i32, (views::radius(&s.what, s.rect.h, st.cfg.look.corners) * k) as i32));
+         }
+         if v != self.region {
+             let bounds = smooth_core::layout::input_bounds(&v, self.m.w, self.m.h);
+diff --git a/crates/shell/src/render.rs b/crates/shell/src/render.rs
+index 9e1c238..09045e5 100644
+--- a/crates/shell/src/render.rs
++++ b/crates/shell/src/render.rs
+@@ -358,7 +358,7 @@ fn layers(gfx: &Rc<Gfx>, demo: impl Fn() -> State, mut icons: std::collections::
+                 sprites.push(serde_json::json!({ "key": s.key, "at": four(s.r), "file": name }));
+             }
+             let view = serde_json::json!({
+-                "file": file(""), "at": four(r), "radius": views::radius(&what, r.h), "sprites": sprites,
++                "file": file(""), "at": four(r), "radius": views::radius(&what, r.h, st.cfg.look.corners), "sprites": sprites,
+                 "ring": out.ring.map(|(r, q)| serde_json::json!([r.x, r.y, r.w, r.h, q])),
+                 "wave": out.wave.map(|(r, c)| serde_json::json!({ "at": four(r), "colour": hex(c) })),
+                 "caret": out.caret.map(four),
+@@ -471,13 +471,13 @@ fn paint(gfx: &Rc<Gfx>, st: &State, list: &[What], scale: f32) -> Result<(u32, u
+                 for (i, r) in all {
+                     let r = r.offset(0.0, h - ctx.h);
+                     let what = What::Island(i);
+-                    glass(p, st, r, views::radius(&what, r.h));
++                    glass(p, st, r, views::radius(&what, r.h, st.cfg.look.corners));
+                     view(p, st, ctx, &what, r);
+                 }
+             }
+             Some(x) => {
+                 let r = rect(40.0, 40.0, w - 80.0, h - 80.0);
+-                glass(p, st, r, views::radius(x, r.h));
++                glass(p, st, r, views::radius(x, r.h, st.cfg.look.corners));
+                 view(p, st, ctx, x, r);
+             }
+         }
+diff --git a/crates/shell/src/surface.rs b/crates/shell/src/surface.rs
+index 0195fc0..5e19343 100644
+--- a/crates/shell/src/surface.rs
++++ b/crates/shell/src/surface.rs
+@@ -804,7 +804,7 @@ impl Surface {
+         Ok(s)
+     }
+     fn shape(&self, cx: &Cx, r: Rect) -> Shape {
+-        Shape { rect: px(r, cx.scale), radius: views::radius(&self.what, r.h) * cx.scale }
++        Shape { rect: px(r, cx.scale), radius: views::radius(&self.what, r.h, cx.st.cfg.look.corners) * cx.scale }
+     }
+     /// Show `what` at `r`. Paints only when `dirty` touches what is shown.
+     pub fn update(&mut self, cx: &Cx, what: &What, r: Rect, dirty: u32, spring: Option<Spring>) -> Result<()> {
+@@ -858,6 +858,7 @@ impl Surface {
+     /// Colours or sizes changed: start over, without a transition.
+     pub fn redo(&mut self, cx: &Cx, style: &GlassStyle) -> Result<()> {
+         self.glass.style(style, &cx.st.pal)?;
++        self.glass.move_to(self.shape(cx, self.rect), None)?;
+         for (p, _) in self.old.drain(..) {
+             p.remove(&self.glass);
+         }
+diff --git a/crates/shell/src/views/bar.rs b/crates/shell/src/views/bar.rs
+index 0e6b1a1..30ef250 100644
+--- a/crates/shell/src/views/bar.rs
++++ b/crates/shell/src/views/bar.rs
+@@ -71,7 +71,7 @@ pub fn draw(ui: &mut Ui, i: Island) {
+     let sh = ui.p.shared();
+     if let Some(whole) = whole(st, i) {
+         let a = ui.p.area();
+-        let s = ui.spot(a, &whole.0, a.h / 2.0, whole.1);
++        let s = ui.spot(a, &whole.0, super::radius(&What::Island(i), a.h, st.cfg.look.corners), whole.1);
+         s.alt = Act::Open(What::Menu(Menu::Bar));
+         s.detail = detail(st, i);
+         s.take = st.shot.map(|s| s.id).filter(|_| i == Island::Pill && st.pill() == Pill::Shot);
+@@ -254,7 +254,7 @@ fn tray(f: &mut Flow, st: &State, ctx: Ctx) {
+         f.add(36.0, |ui, r| {
+             let q = r.center(36.0, 32.0);
+             ui.center(&format!("+{}", pins.len() - visible), q, 12.0, 600, ui.c.dim);
+-            ui.spot(q, tr("In the background"), 11.0, Act::Open(What::Quick(Quick::Main)));
++            ui.spot(q, tr("In the background"), super::inner_radius(11.0, st.cfg.look.corners), Act::Open(What::Quick(Quick::Main)));
+         });
+     }
+     f.gap(5.0);
+@@ -278,7 +278,7 @@ fn island(f: &mut Flow, st: &State, ctx: Ctx, i: Island) {
+                 f.gap(9.0);
+                 let r = rect(from, 4.0, f.x - from, f.h - 8.0);
+                 if let Some(ui) = &mut f.ui {
+-                    let s = ui.spot(r, label, 16.0, act);
++                    let s = ui.spot(r, label, super::inner_radius(16.0, st.cfg.look.corners), act);
+                     s.alt = Act::Open(What::Menu(Menu::Bar));
+                     s.detail = detail;
+                 }
+@@ -463,7 +463,7 @@ fn apps(f: &mut Flow, st: &State, ctx: Ctx) {
+     f.add(SLOT, |ui, r| {
+         let a = r.center(36.0, 32.0);
+         ui.out.sprites.push(Sprite { key: START.into(), r: a.center(icon, icon), draw: Drawn::Mark, magnify: true });
+-        let s = ui.spot(a, tr("Start"), 11.0, Act::Toggle(What::Start));
++        let s = ui.spot(a, tr("Start"), super::inner_radius(11.0, st.cfg.look.corners), Act::Toggle(What::Start));
+         s.alt = Act::Open(What::Menu(Menu::Power));
+         s.pic = Some(START.into());
+     });
+@@ -475,7 +475,7 @@ fn apps(f: &mut Flow, st: &State, ctx: Ctx) {
+             let on = t.windows.contains(&st.active);
+             let alert = st.alert(t);
+             let open = if t.windows.is_empty() { String::new() } else { format!(", {}", plural(t.windows.len() as u64, "window", "windows")) };
+-            let s = ui.spot(r.center(38.0, 34.0), &format!("{name}{open}"), 11.0, Act::App(t.id.clone()));
++            let s = ui.spot(r.center(38.0, 34.0), &format!("{name}{open}"), super::inner_radius(11.0, st.cfg.look.corners), Act::App(t.id.clone()));
+             s.alt = Act::Open(What::Menu(Menu::App(t.id.clone())));
+             s.tip = Some(name.clone());
+             s.drag = Some(t.id.clone());
+@@ -510,7 +510,7 @@ fn apps(f: &mut Flow, st: &State, ctx: Ctx) {
+         f.add(SLOT, |ui, r| {
+             let alert = tasks[n..].iter().any(|t| st.alert(t));
+             ui.p.icon(g::MORE, r, 16.0, if alert { c.warn } else { c.dim });
+-            ui.spot(r.center(36.0, 32.0), tr("More apps"), 11.0, Act::Toggle(What::Widget(Island::Apps)));
++            ui.spot(r.center(36.0, 32.0), tr("More apps"), super::inner_radius(11.0, st.cfg.look.corners), Act::Toggle(What::Widget(Island::Apps)));
+         });
+     }
+     f.gap(5.0);
+diff --git a/crates/shell/src/views/mod.rs b/crates/shell/src/views/mod.rs
+index d71bb3c..8c6cc14 100644
+--- a/crates/shell/src/views/mod.rs
++++ b/crates/shell/src/views/mod.rs
+@@ -14,6 +14,7 @@ pub mod widgets;
+ use crate::state::*;
+ use crate::ui::{Ctx, Ui};
+ use smooth_compose::painter::Shared;
++use smooth_core::config::Corners;
+ 
+ /// Parts of the state. A view is painted again only when one of its parts changed.
+ pub mod topic {
+@@ -185,14 +186,43 @@ fn swatch(t: &str) -> Option<smooth_core::color::Color> {
+ }
+ 
+ /// Corner radius of the glass.
+-pub fn radius(w: &What, h: f32) -> f32 {
+-    match w {
+-        What::Island(_) => (h / 2.0).min(24.0),
+-        What::Menu(_) => 18.0,
+-        What::Carried(_) => 15.0,
+-        What::Tip(_) => 11.0,
+-        What::Widget(_) | What::Weather | What::Windows(_) => 24.0,
+-        _ => 28.0,
++pub fn radius(w: &What, h: f32, corners: Corners) -> f32 {
++    match corners {
++        Corners::Rectangular => 0.0,
++        Corners::Squarish => match w {
++            What::Island(_) => 3.0_f32.min(h / 2.0),
++            What::Menu(_) => 4.0,
++            What::Carried(_) => 3.0,
++            What::Tip(_) => 3.0,
++            What::Widget(_) | What::Weather | What::Windows(_) => 4.0,
++            _ => 4.0,
++        },
++        Corners::Pill => match w {
++            What::Island(_) => (h / 2.0).min(24.0),
++            What::Menu(_) => 18.0,
++            What::Carried(_) => 15.0,
++            What::Tip(_) => 11.0,
++            What::Widget(_) | What::Weather | What::Windows(_) => 24.0,
++            _ => 28.0,
++        },
++    }
++}
++
++/// Corner radius for hover highlights and inner controls inside the bar.
++pub fn inner_radius(pill_default: f32, corners: Corners) -> f32 {
++    match corners {
++        Corners::Rectangular => 0.0,
++        Corners::Squarish => pill_default.min(3.0),
++        Corners::Pill => pill_default,
++    }
++}
++
++/// Matching drop-shadow corner radius for `GlassStyle::new`.
++pub fn shadow_corner(corners: Corners) -> f32 {
++    match corners {
++        Corners::Rectangular => 0.0,
++        Corners::Squarish => 3.0,
++        Corners::Pill => 22.0,
+     }
+ }
+ 
+diff --git a/crates/shell/src/views/settings.rs b/crates/shell/src/views/settings.rs
+index c857878..9752e57 100644
+--- a/crates/shell/src/views/settings.rs
++++ b/crates/shell/src/views/settings.rs
+@@ -222,6 +222,11 @@ fn rows(l: &mut List, p: Page) {
+                 tr("Live blurs what is behind; wallpaper costs less"),
+                 picks!(cfg.look.glass, look.glass; tr("Live") => Glass::Live, tr("Wallpaper") => Glass::Wallpaper, tr("Solid") => Glass::Solid),
+             );
++            l.pick(
++                tr("Corners"),
++                tr("Squarish, sharp rectangular, or pill corners"),
++                picks!(cfg.look.corners, look.corners; tr("Squarish") => Corners::Squarish, tr("Rectangular") => Corners::Rectangular, tr("Pill") => Corners::Pill),
++            );
+             if let Some(q) = l.row(tr("Tint"), tr("How strongly the glass is coloured"), 230.0) {
+                 let r = rect(q.right() - 220.0, q.cy() - 15.0, 220.0, 30.0);
+                 l.ui.slider(r, (cfg.look.tint - 0.3) / 0.65, None, tr("Tint"), Slide::Tint);

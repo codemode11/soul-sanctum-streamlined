@@ -224,46 +224,46 @@ export interface HeroRightArticleConfig {
 
 export const HERO_RIGHT_ARTICLES: HeroRightArticleConfig[] = [
   {
-    id: 'aleteia-pope-leo-christmas-greetings-urbi-et-orbi',
+    id: 'aleteia-our-homes-places-of-gods-presence-pope-leo',
     sourceId: 'aleteia',
     sourceName: 'Aleteia',
-    title: 'Pope Leo’s Christmas greetings and “Urbi et Orbi” blessing',
+    title: 'Our homes are places of God’s presence: Pope Leo',
     author: 'Kathleen N. Hattrup',
     byline: 'by Kathleen N. Hattrup',
-    link: 'https://aleteia.org/2026/12/25/pope-leos-christmas-greetings-and-urbi-et-orbi-blessing/',
-    publishedDate: 'December 25, 2026',
-    readTime: '6 min read',
-    summary: 'From the central balcony of St. Peter’s Basilica, Pope Leo XIV offered multilingual Christmas greetings and his solemn Urbi et Orbi blessing, calling humanity to awaken to the light of Christ and pray for peace in Ukraine, Gaza, and Sudan.',
-    imageUrl: '/images/sunday-stories/pope-leo-urbi-et-orbi.jpg',
+    link: 'https://aleteia.org/2026/12/27/our-homes-are-places-of-gods-presence-pope-leo/',
+    publishedDate: 'December 27, 2026',
+    readTime: '5 min read',
+    summary: 'In his Feast of the Holy Family Angelus address, Pope Leo XIV reminded the faithful that our homes are privileged places of God’s presence where Jesus is born anew each day.',
+    imageUrl: '/images/sunday-stories/pope-leo-homes-presence.jpg',
     imagePosition: 'object-top',
     isLead: true
   },
   {
-    id: 'ci-relic-christs-manger-rome-incarnation',
-    sourceId: 'catholic-insight',
-    sourceName: 'Catholic Insight',
-    title: 'Relic of Christ’s manger, preserved in Rome, makes tangible the Incarnation',
-    author: 'Hannah Brockhaus',
-    byline: 'by Hannah Brockhaus',
-    link: 'https://www.catholicworldreport.com/2026/12/23/relic-of-christs-manger-preserved-in-rome-makes-tangible-the-incarnation/',
-    publishedDate: 'December 23, 2026',
-    readTime: '6 min read',
-    summary: 'The relic of the Holy Crib (Sacra Culla) has been venerated in the Papal Basilica of St. Mary Major in Rome since the seventh century, making the historical humility of Bethlehem tangible for pilgrims.',
-    imageUrl: 'https://cdn.ewtn.com/v1/ecf768a0-f8bf-4e35-b0f2-125e5f047b58?w=1400&h=900&fit=cover&g=face&f=auto&q=82',
+    id: 'aleteia-7-little-known-catholic-traditions-2027',
+    sourceId: 'aleteia',
+    sourceName: 'Aleteia',
+    title: '7 little-known Catholic traditions to try in 2027',
+    author: 'Cerith Gardiner',
+    byline: 'by Cerith Gardiner',
+    link: 'https://aleteia.org/2026/12/29/7-little-known-catholic-traditions-to-try-in-2027/',
+    publishedDate: 'December 29, 2026',
+    readTime: '5 min read',
+    summary: 'From chalking your front door at Epiphany to planting a Mary garden, these time-honored Catholic customs bring extra beauty, prayer, and joy into the year ahead.',
+    imageUrl: '/images/sunday-stories/catholic-traditions-2027.jpg',
     imagePosition: 'object-center'
   },
   {
-    id: 'wof-nativity-scene-gift-from-st-francis',
-    sourceId: 'word-on-fire',
-    sourceName: 'Word on Fire',
-    title: 'The Nativity Scene: A Gift From St. Francis',
-    author: 'Isabelle Larivee',
-    byline: 'by Isabelle Larivee',
-    link: 'https://www.wordonfire.org/articles/the-nativity-scene-a-gift-from-st-francis/',
-    publishedDate: 'December 24, 2026',
-    readTime: '5 min read',
-    summary: 'In December 1223 in the quiet hillside town of Greccio, an exhausted St. Francis of Assisi staged the first living Nativity scene so the faithful could behold with bodily eyes the simplicity, poverty, and humility of Bethlehem.',
-    imageUrl: 'https://woforgmedia.wordonfire.org/wp-content/uploads/2026/12/17070702/ingmar-2IoZzZLLbDI-unsplash-1536x1024.jpg',
+    id: 'ewtn-plenary-indulgence-end-2026-beginning-2027',
+    sourceId: 'ewtn-news',
+    sourceName: 'EWTN News',
+    title: 'How to obtain a plenary indulgence for the end of 2026 and the beginning of 2027',
+    author: 'Diego López Marina',
+    byline: 'by Diego López Marina',
+    link: 'https://www.ewtnnews.com/vatican/how-to-obtain-a-plenary-indulgence-for-the-end-of-2026-and-the-beginning-of-2027',
+    publishedDate: 'December 31, 2026',
+    readTime: '4 min read',
+    summary: 'The Catholic Church offers special plenary indulgences at the close of 2026 through the public recitation of the Te Deum and at the start of 2027 through the Veni Creator Spiritus.',
+    imageUrl: '/images/sunday-stories/plenary-indulgence-2026-2027.jpg',
     imagePosition: 'object-center'
   }
 ];
@@ -313,6 +313,50 @@ export function matchesRequestedCatholicArticle(
 
   const lowerTitle = normalizeMatchText(article.title || '');
   const normLink = normalizeMatchUrl(article.link || '');
+
+  if (
+    requestedId === 'ce-marys-motherhood-heals-souls-families' ||
+    requestedId.includes('marys-motherhood-heals-souls-and-families')
+  ) {
+    return (
+      article.id === 'ce-marys-motherhood-heals-souls-families' ||
+      normLink.includes('marys-motherhood-heals-souls-and-families') ||
+      lowerTitle.includes('motherhood heals souls and families')
+    );
+  }
+
+  if (
+    requestedId === 'aleteia-our-homes-places-of-gods-presence-pope-leo' ||
+    requestedId.includes('our-homes-are-places-of-gods-presence')
+  ) {
+    return (
+      article.id === 'aleteia-our-homes-places-of-gods-presence-pope-leo' ||
+      normLink.includes('our-homes-are-places-of-gods-presence-pope-leo') ||
+      lowerTitle.includes('our homes are places of god')
+    );
+  }
+
+  if (
+    requestedId === 'aleteia-7-little-known-catholic-traditions-2027' ||
+    requestedId.includes('7-little-known-catholic-traditions')
+  ) {
+    return (
+      article.id === 'aleteia-7-little-known-catholic-traditions-2027' ||
+      normLink.includes('7-little-known-catholic-traditions-to-try-in-2027') ||
+      lowerTitle.includes('7 little known catholic traditions')
+    );
+  }
+
+  if (
+    requestedId === 'ewtn-plenary-indulgence-end-2026-beginning-2027' ||
+    requestedId.includes('plenary-indulgence-for-the-end-of-2026')
+  ) {
+    return (
+      article.id === 'ewtn-plenary-indulgence-end-2026-beginning-2027' ||
+      normLink.includes('how-to-obtain-a-plenary-indulgence-for-the-end-of-2026') ||
+      lowerTitle.includes('plenary indulgence for the end of 2026')
+    );
+  }
 
   if (
     requestedId === 'spc-our-true-home-feast-holy-family' ||
@@ -1006,6 +1050,108 @@ When humanity forgets that its existence, reason, and relational capacity are gi
     categories: ['Theology', 'Magisterium', 'St. Augustine', 'University of Notre Dame'],
     isFullContentLoaded: true
   },
+  // New Year's Eve Hero Main Story — Catholic Exchange (Catholic Exchange Editorial)
+  {
+    id: 'ce-marys-motherhood-heals-souls-families',
+    sourceId: 'catholic-exchange',
+    sourceName: 'Catholic Exchange',
+    title: 'Mary’s Motherhood Heals Souls and Families',
+    author: 'Catholic Exchange Editorial',
+    publishedDate: 'December 31, 2026',
+    readTime: '6 min read',
+    summary: 'Mary’s motherhood heals the wounds of broken families, binding the pain of abandonment, rejection, and sin, and gently leading weary souls back to her Divine Son.',
+    content: `As the Church stands on the threshold of the Solemnity of Mary, the Holy Mother of God, we are invited to contemplate a truth that cuts straight to the deepest aches of the modern world: we have not been left orphans. In an age scarred by broken homes, family estrangement, addictions, abandonment, and the restless rush of secular life that crowds out God, Christ gives us His own Mother to heal our souls and restore our families.
+
+Every human heart longs for the security of a loving home—a place where we are known, cherished, protected, and guided toward goodness. Yet because we live in a fallen world wounded by original and personal sin, even the most sincere earthly families experience misunderstanding, grief, and frailty. For many, family life carries hidden scars of neglect, division, or betrayal that linger well into adulthood.
+
+From the height of the Cross, Jesus looked down upon His Mother and the beloved disciple and spoke words that reshaped all of human history: “Behold, your mother” (John 19:27). In that supreme moment of self-giving love, Our Lord entrusted the entire Church—and every wounded soul within it—to the tender maternal care of the Blessed Virgin Mary.
+
+Mary’s spiritual motherhood is neither symbolic nor distant. Alongside St. Joseph, the faithful guardian of Nazareth, Our Lady draws close to hurting hearts with quiet patience, unfailing intercession, and the gentle strength of grace. She never replaces our earthly relationships; rather, she enters into our brokenness, binds up the wounds of rejection and shame, and teaches us how to love, forgive, and trust again.
+
+As one year closes and another dawns, welcoming Mary into our homes—through the daily Rosary, consecration to her Immaculate Heart, and turning to her in moments of family trial—opens the door for Christ’s own healing peace to dwell beneath our roof. Wherever Mary is welcomed as Mother, Jesus is never far behind.`,
+    link: 'https://catholicexchange.com/marys-motherhood-heals-souls-and-families/',
+    imageUrl: '/images/sunday-stories/marys-motherhood-heals.jpg',
+    imageCredit: 'Madonna of the Book (c. 1480), Sandro Botticelli, Museo Poldi Pezzoli',
+    imagePosition: 'object-top',
+    categories: ['Mary Mother of God', 'Family Life', 'Healing', 'Catholic Exchange'],
+    isFullContentLoaded: true
+  },
+  // New Year's Eve Hero Right Story 1 — Aleteia (Kathleen N. Hattrup)
+  {
+    id: 'aleteia-our-homes-places-of-gods-presence-pope-leo',
+    sourceId: 'aleteia',
+    sourceName: 'Aleteia',
+    title: 'Our homes are places of God’s presence: Pope Leo',
+    author: 'Kathleen N. Hattrup',
+    publishedDate: 'December 27, 2026',
+    readTime: '5 min read',
+    summary: 'In his Feast of the Holy Family Angelus address, Pope Leo XIV reminded the faithful that our homes are privileged places of God’s presence where Jesus is born anew each day.',
+    content: `Addressing pilgrims gathered in St. Peter’s Square for the Angelus on the Feast of the Holy Family, Pope Leo XIV reflected deeply on the mystery of Nazareth and the sacred dignity of ordinary family life. Looking to Jesus, Mary, and Joseph, the Holy Father encouraged families never to underestimate the grace hidden within their everyday routines, conversations, and acts of mutual sacrifice.
+
+“Our homes are privileged places of God’s presence, where Jesus is born anew each day, uniting us in his love and walking with us,” Pope Leo XIV told the crowd beneath the winter Roman sky. Recalling the Gospel scenes of the Holy Family—their quiet obedience, their faithful pilgrimage to the Temple, and their steadfast trust in God’s providence—he noted that holiness is not reserved for cloisters or extraordinary moments alone.
+
+The Pope invited husbands and wives, parents and children, and grandparents to guard their homes as sanctuaries of patience, listening, shared meals, and daily prayer. Even amid financial pressures, misunderstandings, or the noise of digital distraction, a Christian household becomes a living domestic church whenever its members choose forgiveness over resentment and welcome Christ into the center of their shared life.
+
+Entrusting all families—especially those enduring war, poverty, displacement, or grief—to the maternal protection of Our Lady, Pope Leo concluded with a tender invocation: “May Mary, Mother of the Redeemer, Spouse of Joseph, and Queen of the Family, help us.”`,
+    link: 'https://aleteia.org/2026/12/27/our-homes-are-places-of-gods-presence-pope-leo/',
+    imageUrl: '/images/sunday-stories/pope-leo-homes-presence.jpg',
+    imageCredit: 'Antoine Mekary | Aleteia',
+    imagePosition: 'object-top',
+    categories: ['Pope Leo XIV', 'Holy Family', 'Domestic Church', 'Aleteia'],
+    isFullContentLoaded: true
+  },
+  // New Year's Eve Hero Right Story 2 — Aleteia (Cerith Gardiner)
+  {
+    id: 'aleteia-7-little-known-catholic-traditions-2027',
+    sourceId: 'aleteia',
+    sourceName: 'Aleteia',
+    title: '7 little-known Catholic traditions to try in 2027',
+    author: 'Cerith Gardiner',
+    publishedDate: 'December 29, 2026',
+    readTime: '5 min read',
+    summary: 'From chalking your front door at Epiphany to planting flowers for Mary, these old Catholic customs bring extra beauty, prayer, and joy into the year ahead.',
+    content: `As a new calendar year begins, many resolutions feel heavy and short-lived—yet the treasury of Catholic tradition offers simple, joyful customs that sanctify ordinary days without requiring heroic self-discipline. Across centuries of lived faith, families and parishes developed tangible ways to weave prayer, hospitality, and liturgical seasons right into the home, kitchen, and garden.
+
+Among the most beloved customs to begin in January is the Epiphany House Blessing, known as “chalking the door.” Using blessed chalk around January 6, families inscribe the new year and the initials of the three Magi—20 + C + M + B + 27 (also standing for Christus Mansionem Benedicat, “May Christ bless this house”)—above the main doorway, dedicating everyone who enters and departs to the Lord’s care.
+
+Another forgotten gem is planting a Mary Garden. Even a modest windowsill pot or corner of a backyard can be dedicated to flowers long linked with Our Lady—such as marigolds (“Mary’s gold”), rosemary, lavender, or columbine—turning quiet moments of tending nature into gentle reminders of God’s beauty.
+
+Other enriching traditions to explore throughout 2027 include celebrating each family member’s baptismal anniversary and patron saint’s name day with a special meal or candle, observing Ember Days with seasonal gratitude and fasting, praying the Angelus at noon, keeping a family holy water font by the front door, and reviving the custom of blessing bread before cutting a fresh loaf. Simple, tactile, and warm, these timeless Catholic practices quietly transform the calendar year into a lived pilgrimage of grace.`,
+    link: 'https://aleteia.org/2026/12/29/7-little-known-catholic-traditions-to-try-in-2027/',
+    imageUrl: '/images/sunday-stories/catholic-traditions-2027.jpg',
+    imagePosition: 'object-center',
+    categories: ['Catholic Traditions', 'Liturgical Living', 'New Year 2027', 'Aleteia'],
+    isFullContentLoaded: true
+  },
+  // New Year's Eve Hero Right Story 3 — EWTN News (Diego López Marina)
+  {
+    id: 'ewtn-plenary-indulgence-end-2026-beginning-2027',
+    sourceId: 'ewtn-news',
+    sourceName: 'EWTN News',
+    title: 'How to obtain a plenary indulgence for the end of 2026 and the beginning of 2027',
+    author: 'Diego López Marina',
+    publishedDate: 'December 31, 2026',
+    readTime: '4 min read',
+    summary: 'The Catholic Church offers special graces at both the close of 2026 and the beginning of 2027 through the public recitation of the Te Deum and Veni Creator Spiritus.',
+    content: `At the turning of the calendar year, the Catholic Church opens her spiritual treasury in a special way—offering the faithful the grace of a plenary indulgence both as 2026 draws to a close on December 31 and as 2027 begins on January 1.
+
+According to the Enchiridion of Indulgences (Manual of Indulgences), a plenary indulgence is granted on December 31 to the faithful who devoutly participate in the public recitation or singing of the ancient thanksgiving hymn Te Deum (“We Praise You, O God”) in a church or oratory to thank Almighty God for all the blessings received throughout the passing year.
+
+On the following day, January 1—the Solemnity of Mary, the Holy Mother of God—a second plenary indulgence may be obtained by publicly reciting or singing the hymn Veni Creator Spiritus (“Come, Creator Spirit”) to implore divine light, strength, and guidance for the new year ahead.
+
+To obtain either plenary indulgence—which remits all temporal punishment due to sins whose guilt has already been forgiven, and may be applied either to oneself or for a soul in Purgatory—the faithful must fulfill the Church’s usual conditions:
+1. Be in the state of grace and have complete interior detachment from all sin, even venial sin.
+2. Receive the Sacrament of Reconciliation (Confession), which may be made several days before or after the indulgenced act.
+3. Receive Holy Communion, ideally on the day the indulgenced work is performed.
+4. Pray for the intentions of the Holy Father (customarily fulfilled with one Our Father and one Hail Mary).
+
+By closing 2026 in gratitude with the Te Deum and opening 2027 in invocation of the Holy Spirit with the Veni Creator, Catholics place the entire passage of time firmly in the hands of God.`,
+    link: 'https://www.ewtnnews.com/vatican/how-to-obtain-a-plenary-indulgence-for-the-end-of-2026-and-the-beginning-of-2027',
+    imageUrl: '/images/sunday-stories/plenary-indulgence-2026-2027.jpg',
+    imagePosition: 'object-center',
+    categories: ['Plenary Indulgence', 'Te Deum', 'New Year 2027', 'EWTN News'],
+    isFullContentLoaded: true
+  },
   // Feast of the Holy Family Hero Main Story — St. Paul Center (Dr. Scott Hahn)
   {
     id: 'spc-our-true-home-feast-holy-family',
@@ -1027,7 +1173,7 @@ In the Gospel, when the twelve-year-old Jesus remains behind in Jerusalem and is
 Yet immediately after declaring His divine Sonship, Jesus “went down with them and came to Nazareth, and was obedient to them.” In the quiet fidelity of daily work, shared prayer, and sacrificial love under a humble roof, our families become living temples of God on earth—pilgrim households journeying together toward our true home in the heavenly Jerusalem.`,
     link: 'https://stpaulcenter.com/posts/our-true-home-scott-hahn-reflects-on-the-feast-of-the-holy-family',
     imageUrl: '/images/sunday-stories/holy-family-our-true-home.jpg',
-    imageCredit: 'Bartolomé Esteban Murillo, The Holy Family with a Little Bird (1650), Museo del Prado',
+    imageCredit: 'The Holy Family with a Little Bird (1650), Bartolomé Esteban Murillo, Museo del Prado',
     imageFit: 'contain',
     categories: ['Feast of the Holy Family', 'Scott Hahn', 'Biblical Theology', 'St. Paul Center'],
     isFullContentLoaded: true

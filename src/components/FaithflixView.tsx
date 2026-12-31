@@ -584,7 +584,7 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
                     <div className="font-cinzel text-[10px] tracking-[0.18em] uppercase text-[#D4AF37] mb-1">
                       {featuredReel.categoryLabel}
                     </div>
-                    <div className="font-serif text-xl sm:text-2xl font-bold text-[#FAF3E3] leading-snug line-clamp-2">
+                    <div className="font-serif text-xl sm:text-2xl font-bold uppercase text-[#FAF3E3] leading-snug line-clamp-2">
                       {featuredReel.title}
                     </div>
                   </div>
@@ -761,7 +761,7 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
                         </span>
                       )}
                     </div>
-                    <h2 className="font-serif text-sm sm:text-[15px] font-bold text-[#FAF4E8] leading-snug line-clamp-2 group-hover:text-[#F8E2A0] transition-colors">
+                    <h2 className="font-serif text-sm sm:text-[15px] font-bold uppercase text-[#FAF4E8] leading-snug line-clamp-2 group-hover:text-[#F8E2A0] transition-colors">
                       {reel.shortTitle}
                     </h2>
                   </div>
@@ -933,7 +933,7 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
                   <span>{activeReel.sizeLabel}</span>
                 </div>
 
-                <h2 className="font-cinzel text-xl sm:text-2xl font-bold text-[#FAF2E1] leading-snug">
+                <h2 className="font-cinzel text-xl sm:text-2xl font-bold uppercase text-[#FAF2E1] leading-snug">
                   {activeReel.title}
                 </h2>
 

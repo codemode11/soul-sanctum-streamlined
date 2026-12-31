@@ -277,7 +277,7 @@ execFileSync('convert', [
   '-stroke', 'none', '-gravity', 'north',
   '-font', FONT_REG, '-pointsize', '25', '-kerning', '4.5', '-fill', '#d8b97a', '-annotate', '+0+108', 'THE EUCHARISTIC MIRACLES OF THE WORLD',
   '-fill', 'rgba(212,178,112,0.55)', '-draw', 'rectangle 370,158 710,160',
-  '-font', FONT_BOLD, '-pointsize', cfg.posterTitleSize || '84', '-kerning', '1', '-fill', '#ffffff', '-annotate', '+0+180', cfg.posterTitle,
+  '-font', FONT_BOLD, '-pointsize', cfg.posterTitleSize || '84', '-kerning', '1', '-fill', '#ffffff', '-annotate', '+0+180', String(cfg.posterTitle || '').toUpperCase(),
   '-font', FONT_REG, '-pointsize', '30', '-kerning', '6', '-fill', '#e3c78a', '-annotate', '+0+312', cfg.posterSub,
   '-gravity', 'south',
   '(', '/app/applet/public/images/soul-sanctum-masthead-gold.png', '-resize', '310x', ')', '-geometry', '+0+78', '-compose', 'Over', '-composite',
@@ -302,13 +302,14 @@ for (const m of meta) {
     '-fill', 'rgba(212,178,112,0.48)', '-draw', 'rectangle 390,138 690,140',
   ];
   if (m.heading) {
-    const hLen = m.heading.length;
+    const upperHeading = String(m.heading).toUpperCase();
+    const hLen = upperHeading.length;
     const autoSize = m.isPrayer
       ? (hLen > 20 ? 44 : 52)
       : (hLen <= 14 ? 72 : hLen <= 17 ? 62 : hLen <= 20 ? 54 : hLen <= 24 ? 46 : 40);
     const hSize = String(m.headingSize || autoSize);
     const subY = m.isPrayer ? '+0+242' : (Number(hSize) <= 54 ? '+0+246' : '+0+274');
-    args.push('-font', FONT_BOLD, '-pointsize', hSize, '-kerning', '1', '-fill', '#ffffff', '-annotate', '+0+164', m.heading);
+    args.push('-font', FONT_BOLD, '-pointsize', hSize, '-kerning', '1', '-fill', '#ffffff', '-annotate', '+0+164', upperHeading);
     if (m.sub) {
       args.push('-font', FONT_REG, '-pointsize', m.isPrayer ? '20' : '26', '-kerning', m.isPrayer ? '3' : '4.5', '-fill', '#e3c78a', '-annotate', subY, m.sub);
     }

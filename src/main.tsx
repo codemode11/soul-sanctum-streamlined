@@ -1,6 +1,8 @@
 import {createRoot} from 'react-dom/client';
 import {registerSW} from 'virtual:pwa-register';
 import App from './App.tsx';
+import {TitleConverterView} from './components/TitleConverterView.tsx';
+import {KoineGreekStudyView} from './components/KoineGreekStudyView.tsx';
 import './index.css';
 import {installGlobalCurvedQuotes} from './utils/smartQuotes';
 import {installAutoHideScrollbar} from './utils/autoHideScrollbar';
@@ -71,7 +73,19 @@ if (typeof window !== 'undefined') {
 }
 
 const rootEl = document.getElementById('root')!;
-installGlobalCurvedQuotes(rootEl);
-installAutoHideScrollbar();
-createRoot(rootEl).render(<App />);
+const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
+const isTitleConverterRoute = /^\/(title-converter|uppercase|case-converter)\/?$/i.test(pathname);
+const isKoineGreekRoute = /^\/(koine-greek|greek|biblical-greek)\/?$/i.test(pathname);
+
+if (isTitleConverterRoute) {
+  createRoot(rootEl).render(<TitleConverterView />);
+} else if (isKoineGreekRoute) {
+  createRoot(rootEl).render(<KoineGreekStudyView />);
+} else {
+  installGlobalCurvedQuotes(rootEl);
+  installAutoHideScrollbar();
+  createRoot(rootEl).render(<App />);
+}
+
+
 
