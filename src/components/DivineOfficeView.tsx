@@ -598,12 +598,7 @@ export const DivineOfficeView: React.FC<DivineOfficeViewProps> = ({ currentDateS
               </div>
               <div className={`font-serif text-stone-900 pb-2 border-b border-[#E2D5C3]/80 flex items-baseline gap-2 ${getTextSizeClass()}`}>
                 <span className="text-amber-900 font-bold shrink-0" aria-hidden="true">✠</span>
-                <div>
-                  <span className="font-cinzel text-[11px] font-bold text-amber-900 uppercase tracking-wider mr-2">
-                    Sign of the Cross
-                  </span>
-                  <span>{SIGN_OF_THE_CROSS_TEXT}</span>
-                </div>
+                <span>{SIGN_OF_THE_CROSS_TEXT}</span>
               </div>
               <div className={`font-serif text-stone-900 space-y-1.5 ${getTextSizeClass()}`}>
                 <p>
@@ -1152,12 +1147,7 @@ export const DivineOfficeView: React.FC<DivineOfficeViewProps> = ({ currentDateS
           <div className="p-4 sm:p-5 rounded-xl bg-[#FAF4EB] border border-[#E2D5C3] shadow-2xs">
             <div className={`font-serif text-stone-900 flex items-baseline gap-2 ${getTextSizeClass()}`}>
               <span className="text-amber-900 font-bold shrink-0" aria-hidden="true">✠</span>
-              <div>
-                <span className="font-cinzel text-[11px] font-bold text-amber-900 uppercase tracking-wider mr-2">
-                  Sign of the Cross
-                </span>
-                <span>{SIGN_OF_THE_CROSS_TEXT}</span>
-              </div>
+              <span>{SIGN_OF_THE_CROSS_TEXT}</span>
             </div>
           </div>
         </article>

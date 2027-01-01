@@ -2323,12 +2323,7 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
             <div className="p-2.5 rounded-lg bg-[#FAF6F0] border border-[#E6DCCB] font-serif text-[15px] text-stone-800 space-y-1 leading-relaxed">
               <div className="pb-1 border-b border-[#E6DCCB]/80 flex items-baseline gap-1.5">
                 <span className="font-bold text-[#8B5A2B] shrink-0" aria-hidden="true">✠</span>
-                <span>
-                  <span className="font-cinzel text-[10px] font-bold uppercase tracking-[0.06em] text-[#8B5A2B] mr-1.5">
-                    Sign of the Cross
-                  </span>
-                  In the name of the Father, and of the Son, and of the Holy Spirit. Amen.
-                </span>
+                <span>In the name of the Father, and of the Son, and of the Holy Spirit. Amen.</span>
               </div>
               <div>
                 <span className="font-cinzel font-bold text-[#8B5A2B] mr-1">V.</span>
@@ -2415,12 +2410,7 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
             {/* Closing Sign of the Cross */}
             <div className="p-2.5 rounded-lg bg-[#FAF6F0] border border-[#E6DCCB] font-serif text-[15px] text-stone-800 leading-relaxed flex items-baseline gap-1.5">
               <span className="font-bold text-[#8B5A2B] shrink-0" aria-hidden="true">✠</span>
-              <span>
-                <span className="font-cinzel text-[10px] font-bold uppercase tracking-[0.06em] text-[#8B5A2B] mr-1.5">
-                  Sign of the Cross
-                </span>
-                In the name of the Father, and of the Son, and of the Holy Spirit. Amen.
-              </span>
+              <span>In the name of the Father, and of the Son, and of the Holy Spirit. Amen.</span>
             </div>
           </div>
         </div>
