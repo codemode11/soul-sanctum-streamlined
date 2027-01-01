@@ -144,7 +144,7 @@ export const FROSTED_BG_COLORS: FrostedBackgroundColorOption[] = [
     label: 'White',
     swatchHex: '#FFFFFF',
     containerClass:
-      'backdrop-brightness-115 backdrop-saturate-105 bg-white/80 sm:bg-white/82 border-t border-white/85 shadow-[0_-12px_40px_rgba(255,255,255,0.32)]',
+      'backdrop-brightness-115 backdrop-saturate-105 bg-white/80 sm:bg-white/82',
   },
   {
     id: 'transparent-white',
@@ -155,49 +155,49 @@ export const FROSTED_BG_COLORS: FrostedBackgroundColorOption[] = [
         'linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.52) 52%, rgba(212,193,168,0.55) 100%)',
     },
     containerClass:
-      'backdrop-brightness-125 backdrop-saturate-125 bg-white/46 sm:bg-white/48 border-t border-white/60 shadow-[0_-12px_40px_rgba(255,255,255,0.2)]',
+      'backdrop-brightness-125 backdrop-saturate-125 bg-white/46 sm:bg-white/48',
   },
   {
     id: 'parchment',
     label: 'Parchment',
     swatchHex: '#F3E5C8',
     containerClass:
-      'backdrop-brightness-110 backdrop-saturate-115 bg-[#F3E5C8]/74 sm:bg-[#F3E5C8]/76 border-t border-[#F7EEDB]/80 shadow-[0_-12px_40px_rgba(243,229,200,0.28)]',
+      'backdrop-brightness-110 backdrop-saturate-115 bg-[#F3E5C8]/74 sm:bg-[#F3E5C8]/76',
   },
   {
     id: 'beige',
     label: 'Beige',
     swatchHex: '#E1DDC8',
     containerClass:
-      'backdrop-brightness-105 backdrop-saturate-105 bg-[#E1DDC8]/78 sm:bg-[#E1DDC8]/80 border-t border-[#EFECE0]/80 shadow-[0_-12px_40px_rgba(225,221,200,0.3)]',
+      'backdrop-brightness-105 backdrop-saturate-105 bg-[#E1DDC8]/78 sm:bg-[#E1DDC8]/80',
   },
   {
     id: 'light-limestone',
     label: 'Light Limestone',
     swatchHex: '#EAE5DD',
     containerClass:
-      'backdrop-brightness-110 backdrop-saturate-85 bg-[#EAE5DD]/78 sm:bg-[#EAE5DD]/80 border-t border-[#F4F0EA]/85 shadow-[0_-12px_40px_rgba(234,229,221,0.3)]',
+      'backdrop-brightness-110 backdrop-saturate-85 bg-[#EAE5DD]/78 sm:bg-[#EAE5DD]/80',
   },
   {
     id: 'limestone',
     label: 'Limestone',
     swatchHex: '#D6CFC4',
     containerClass:
-      'backdrop-brightness-105 backdrop-saturate-75 bg-[#D6CFC4]/78 sm:bg-[#D6CFC4]/80 border-t border-[#E6E0D6]/80 shadow-[0_-12px_40px_rgba(214,207,196,0.28)]',
+      'backdrop-brightness-105 backdrop-saturate-75 bg-[#D6CFC4]/78 sm:bg-[#D6CFC4]/80',
   },
   {
     id: 'plum',
     label: 'Plum',
     swatchHex: '#5D5266',
     containerClass:
-      'backdrop-brightness-90 backdrop-saturate-65 bg-[#5D5266]/74 sm:bg-[#5D5266]/76 border-t border-[#A99DB3]/45 shadow-[0_-12px_40px_rgba(45,35,55,0.34)]',
+      'backdrop-brightness-90 backdrop-saturate-65 bg-[#5D5266]/74 sm:bg-[#5D5266]/76',
   },
   {
     id: 'espresso',
     label: 'Espresso',
     swatchHex: '#382D26',
     containerClass:
-      'backdrop-brightness-75 backdrop-saturate-85 bg-[#382D26]/78 sm:bg-[#382D26]/80 border-t border-amber-200/25 shadow-[0_-12px_40px_rgba(20,12,8,0.45)]',
+      'backdrop-brightness-75 backdrop-saturate-85 bg-[#382D26]/78 sm:bg-[#382D26]/80',
   },
 ];
 

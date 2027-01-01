@@ -2059,10 +2059,17 @@ export default function App() {
           onClick={handleMainBodyMarginClick}
           onClickCapture={handleIndexBackgroundCtrlClick}
           onContextMenuCapture={handleIndexBackgroundCtrlClick}
-          className="flex-1 w-full mx-auto pt-3 sm:pt-8 flex flex-col items-center transition-all duration-300"
+          className="flex-1 w-full mx-auto flex flex-col items-center transition-all duration-300"
         >
-          {/* Edge-to-Edge Semi-Transparent Frosted Glass Background Container */}
-          <div className={`w-full flex-1 backdrop-blur-md md:backdrop-blur-2xl ${activeBgColor.containerClass} pt-6 sm:pt-10 pb-20 sm:pb-28 px-3 sm:px-6 lg:px-12 text-[#1C120A] transition-[background-color,border-color,box-shadow] duration-300`}>
+          {/* Seamless Lower Content Container (inherits full-bleed editorial backdrop with no horizontal seam on default Transparent White; preserves custom tinted frosted panels when selected or on photo backdrops) */}
+          <div
+            className={`w-full flex-1 ${
+              effectiveEstablishingImageId === 'first-sunday-advent-main-story' &&
+              bgColor === 'transparent-white'
+                ? 'bg-transparent'
+                : `backdrop-blur-md md:backdrop-blur-2xl ${activeBgColor.containerClass}`
+            } pt-6 sm:pt-10 pb-20 sm:pb-28 px-3 sm:px-6 lg:px-12 text-[#1C120A] transition-[background-color,border-color,box-shadow] duration-300`}
+          >
             <div className={`w-full mx-auto transition-all duration-300 ${
               activeTab === 'catholic-ai' ? 'max-w-none px-2 sm:px-4 lg:px-6' : 'max-w-7xl'
             }`}>
