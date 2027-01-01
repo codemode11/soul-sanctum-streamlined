@@ -162,6 +162,51 @@ export const CATHOLIC_RSS_SOURCES: CatholicRssSource[] = [
     websiteUrl: 'https://catholicexchange.com',
     tagline: 'Catholic spirituality, Scripture reflections, and daily Christian living',
     location: 'United States'
+  },
+  {
+    id: 'churchpop',
+    name: 'ChurchPOP',
+    shortName: 'ChurchPOP',
+    rssUrl: 'https://www.churchpop.com/rss/',
+    websiteUrl: 'https://www.churchpop.com',
+    tagline: 'Catholic faith, culture, saints, miracles, and joyful evangelization',
+    location: 'United States / Global'
+  },
+  {
+    id: 'crux',
+    name: 'Crux',
+    shortName: 'Crux',
+    rssUrl: 'https://cruxnow.com/feed/',
+    websiteUrl: 'https://cruxnow.com',
+    tagline: 'Taking the Catholic pulse — independent Vatican and global Church journalism',
+    location: 'Rome / Global'
+  },
+  {
+    id: 'america-magazine',
+    name: 'America Magazine',
+    shortName: 'America Magazine',
+    rssUrl: 'https://www.americamagazine.org/feed/',
+    websiteUrl: 'https://www.americamagazine.org',
+    tagline: 'The Jesuit Review of Faith & Culture — Catholic commentary, spirituality, and Church news',
+    location: 'New York, USA'
+  },
+  {
+    id: 'magis-center',
+    name: 'Magis Center',
+    shortName: 'Magis Center',
+    rssUrl: 'https://www.magiscenter.com/blog/rss.xml',
+    websiteUrl: 'https://www.magiscenter.com/blog',
+    tagline: 'Reason, science, faith, and Catholic apologetics founded by Fr. Robert Spitzer, S.J.',
+    location: 'Garden Grove, USA'
+  },
+  {
+    id: 'franciscan-media',
+    name: 'Franciscan Media',
+    shortName: 'Franciscan Media',
+    rssUrl: 'https://www.franciscanmedia.org/feed/',
+    websiteUrl: 'https://www.franciscanmedia.org',
+    tagline: 'Franciscan spirituality, St. Anthony Messenger, Saint of the Day, and daily reflections',
+    location: 'Cincinnati, USA'
   }
 ];
 
@@ -1070,9 +1115,10 @@ Mary’s spiritual motherhood is neither symbolic nor distant. Alongside St. Jos
 
 As one year closes and another dawns, welcoming Mary into our homes—through the daily Rosary, consecration to her Immaculate Heart, and turning to her in moments of family trial—opens the door for Christ’s own healing peace to dwell beneath our roof. Wherever Mary is welcomed as Mother, Jesus is never far behind.`,
     link: 'https://catholicexchange.com/marys-motherhood-heals-souls-and-families/',
-    imageUrl: '/images/sunday-stories/marys-motherhood-heals.jpg',
-    imageCredit: 'Madonna of the Book (c. 1480), Sandro Botticelli, Museo Poldi Pezzoli',
-    imagePosition: 'object-top',
+    imageUrl: '/images/sunday-stories/marys-motherhood-heals.jpg?v=4',
+    imageCredit: 'The Virgin with Angels (1900, detail), William-Adolphe Bouguereau, Petit Palais, Paris',
+    imageFit: 'cover',
+    imagePosition: 'object-[50%_45%]',
     categories: ['Mary Mother of God', 'Family Life', 'Healing', 'Catholic Exchange'],
     isFullContentLoaded: true
   },

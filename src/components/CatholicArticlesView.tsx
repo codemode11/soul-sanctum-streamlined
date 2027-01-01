@@ -813,6 +813,19 @@ export const CatholicArticlesView: React.FC<CatholicArticlesViewProps> = ({
         </div>
       )}
 
+      {/* Initial Loading State while a publication fetches its live RSS feed */}
+      {!currentArticle && isLoading && (
+        <div className="bg-white/85 backdrop-blur-xl rounded-2xl border border-white/80 p-8 sm:p-10 text-center space-y-3 shadow-xs">
+          <RefreshCw className="w-6 h-6 text-amber-800 animate-spin mx-auto" />
+          <p className="font-cinzel text-sm font-bold text-stone-900">
+            Loading latest articles from {activeSourceMeta.name}…
+          </p>
+          <p className="font-serif text-xs text-stone-600">
+            {activeSourceMeta.tagline}
+          </p>
+        </div>
+      )}
+
       {/* Single Full-Article Reader Card */}
       {currentArticle && (
         <article className="bg-white/85 backdrop-blur-xl backdrop-saturate-150 p-6 sm:p-8 md:p-10 rounded-2xl border border-white/80 ring-1 ring-inset ring-white/50 shadow-[0_8px_32px_0_rgba(120,90,50,0.14)] space-y-6">

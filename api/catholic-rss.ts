@@ -54,6 +54,25 @@ const SERVER_CATHOLIC_RSS_FEEDS: Record<string, string[]> = {
   'catholic-exchange': [
     'https://catholicexchange.com/feed/',
   ],
+  churchpop: [
+    'https://www.churchpop.com/rss/',
+    'https://www.churchpop.com/feed/',
+  ],
+  crux: [
+    'https://cruxnow.com/feed/',
+    'https://cruxnow.com/wp-json/wp/v2/posts?per_page=12&_embed=1',
+  ],
+  'america-magazine': [
+    'https://www.americamagazine.org/feed/',
+    'https://www.americamagazine.org/wp-json/wp/v2/posts?per_page=12&_embed=1',
+  ],
+  'magis-center': [
+    'https://www.magiscenter.com/blog/rss.xml',
+  ],
+  'franciscan-media': [
+    'https://www.franciscanmedia.org/wp-json/wp/v2/posts?per_page=12&_embed=1',
+    'https://www.franciscanmedia.org/feed/',
+  ],
   cbcp: [
     'https://cbcpnews.net/cbcpnews/feed/',
     'https://www.vaticannews.va/en.rss.xml',
@@ -76,6 +95,11 @@ const SERVER_RSS_SOURCE_NAMES: Record<string, string> = {
   cerc: 'Catholic Education Resource Center',
   'church-life-journal': 'Church Life Journal',
   'catholic-exchange': 'Catholic Exchange',
+  churchpop: 'ChurchPOP',
+  crux: 'Crux',
+  'america-magazine': 'America Magazine',
+  'magis-center': 'Magis Center',
+  'franciscan-media': 'Franciscan Media',
   cbcp: 'CBCP News',
 };
 

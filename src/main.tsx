@@ -3,6 +3,7 @@ import {registerSW} from 'virtual:pwa-register';
 import App from './App.tsx';
 import {TitleConverterView} from './components/TitleConverterView.tsx';
 import {KoineGreekStudyView} from './components/KoineGreekStudyView.tsx';
+import {CatholicBibleGuideView} from './components/CatholicBibleGuideView.tsx';
 import './index.css';
 import {installGlobalCurvedQuotes} from './utils/smartQuotes';
 import {installAutoHideScrollbar} from './utils/autoHideScrollbar';
@@ -76,11 +77,14 @@ const rootEl = document.getElementById('root')!;
 const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
 const isTitleConverterRoute = /^\/(title-converter|uppercase|case-converter)\/?$/i.test(pathname);
 const isKoineGreekRoute = /^\/(koine-greek|greek|biblical-greek)\/?$/i.test(pathname);
+const isCatholicBibleGuideRoute = /^\/(catholic-bible-guide|bible-guide|catholic-bible-guide-pdf)\/?$/i.test(pathname);
 
 if (isTitleConverterRoute) {
   createRoot(rootEl).render(<TitleConverterView />);
 } else if (isKoineGreekRoute) {
   createRoot(rootEl).render(<KoineGreekStudyView />);
+} else if (isCatholicBibleGuideRoute) {
+  createRoot(rootEl).render(<CatholicBibleGuideView />);
 } else {
   installGlobalCurvedQuotes(rootEl);
   installAutoHideScrollbar();
