@@ -39,6 +39,9 @@ const getLocalDateStr = (date: Date = new Date()): string => {
 
 const AUDIO_SPEEDS = [1.0, 1.25, 1.6, 2.0] as const;
 
+const SIGN_OF_THE_CROSS_TEXT =
+  'In the name of the Father, and of the Son, and of the Holy Spirit. Amen.';
+
 const WIDGET_HOURS: { key: OfficeHourKey; label: string; Icon: React.FC<{ className?: string }> }[] = [
   { key: 'invitatory', label: 'Invitatory', Icon: Sunrise },
   { key: 'readings', label: 'Office of Readings', Icon: BookOpen },
@@ -162,6 +165,7 @@ export const DivineOfficeView: React.FC<DivineOfficeViewProps> = ({ currentDateS
     }
 
     let script = `${hourData.englishTitle}. ${hourData.liturgicalDay}. `;
+    script += `${SIGN_OF_THE_CROSS_TEXT} `;
     script += `${hourData.openingVerse}. ${hourData.openingResponse}. `;
 
     if (hourData.examinationOfConscience) {
@@ -220,8 +224,18 @@ export const DivineOfficeView: React.FC<DivineOfficeViewProps> = ({ currentDateS
     }
 
     if (hourData.collect) {
-      script += `Concluding Prayer: ${hourData.collect}`;
+      script += `Concluding Prayer: ${hourData.collect} `;
     }
+
+    if (hourData.conclusion) {
+      script += `${hourData.conclusion} `;
+    }
+
+    if (hourData.marianAntiphon) {
+      script += `${hourData.marianAntiphon.title}. ${hourData.marianAntiphon.text} ${hourData.marianAntiphon.verseResponse} ${hourData.marianAntiphon.collect} `;
+    }
+
+    script += SIGN_OF_THE_CROSS_TEXT;
 
     const playbackRate = AUDIO_SPEEDS[audioSpeedIdx] || 1.0;
     SacredReader.speak(script, () => setIsReadingAloud(false), playbackRate);
@@ -235,6 +249,7 @@ export const DivineOfficeView: React.FC<DivineOfficeViewProps> = ({ currentDateS
   const handleCopy = () => {
     let copyText = `${hourData.englishTitle.toUpperCase()}\n`;
     copyText += `${hourData.liturgicalDay} • ${hourData.formattedDate}\n\n`;
+    copyText += `✠ ${SIGN_OF_THE_CROSS_TEXT}\n\n`;
     copyText += `V. ${hourData.openingVerse}\nR. ${hourData.openingResponse}\n\n`;
 
     if (hourData.examinationOfConscience) {
@@ -294,8 +309,12 @@ export const DivineOfficeView: React.FC<DivineOfficeViewProps> = ({ currentDateS
       copyText += `CONCLUDING PRAYER:\n${hourData.collect}\n\n`;
     }
     if (hourData.conclusion) {
-      copyText += `${hourData.conclusion}`;
+      copyText += `${hourData.conclusion}\n\n`;
     }
+    if (hourData.marianAntiphon) {
+      copyText += `${hourData.marianAntiphon.title.toUpperCase()}\n${hourData.marianAntiphon.text}\n${hourData.marianAntiphon.verseResponse}\n${hourData.marianAntiphon.collect}\n\n`;
+    }
+    copyText += `✠ ${SIGN_OF_THE_CROSS_TEXT}`;
 
     navigator.clipboard.writeText(copyText);
     setCopied(true);
@@ -573,9 +592,18 @@ export const DivineOfficeView: React.FC<DivineOfficeViewProps> = ({ currentDateS
 
           {/* INTRODUCTION */}
           <div className="relative p-4 sm:p-5 rounded-xl bg-[#FAF4EB] border border-[#E2D5C3] shadow-2xs overflow-hidden">
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               <div className="font-cinzel text-xs font-bold text-amber-900 uppercase tracking-wider">
                 {hourData.introSectionLabel}
+              </div>
+              <div className={`font-serif text-stone-900 pb-2 border-b border-[#E2D5C3]/80 flex items-baseline gap-2 ${getTextSizeClass()}`}>
+                <span className="text-amber-900 font-bold shrink-0" aria-hidden="true">✠</span>
+                <div>
+                  <span className="font-cinzel text-[11px] font-bold text-amber-900 uppercase tracking-wider mr-2">
+                    Sign of the Cross
+                  </span>
+                  <span>{SIGN_OF_THE_CROSS_TEXT}</span>
+                </div>
               </div>
               <div className={`font-serif text-stone-900 space-y-1.5 ${getTextSizeClass()}`}>
                 <p>
@@ -1120,6 +1148,18 @@ export const DivineOfficeView: React.FC<DivineOfficeViewProps> = ({ currentDateS
               </p>
             </div>
           )}
+          {/* CLOSING SIGN OF THE CROSS */}
+          <div className="p-4 sm:p-5 rounded-xl bg-[#FAF4EB] border border-[#E2D5C3] shadow-2xs">
+            <div className={`font-serif text-stone-900 flex items-baseline gap-2 ${getTextSizeClass()}`}>
+              <span className="text-amber-900 font-bold shrink-0" aria-hidden="true">✠</span>
+              <div>
+                <span className="font-cinzel text-[11px] font-bold text-amber-900 uppercase tracking-wider mr-2">
+                  Sign of the Cross
+                </span>
+                <span>{SIGN_OF_THE_CROSS_TEXT}</span>
+              </div>
+            </div>
+          </div>
         </article>
       )}
 

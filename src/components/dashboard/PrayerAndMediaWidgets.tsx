@@ -2196,8 +2196,11 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
       onReleaseAudio(AUDIO_ID);
       return;
     }
+    const signOfTheCross =
+      'In the name of the Father, and of the Son, and of the Holy Spirit. Amen.';
     const scriptParts: string[] = [
       `${hourData.englishTitle}. ${hourData.liturgicalDay}.`,
+      signOfTheCross,
       `${hourData.openingVerse}. ${hourData.openingResponse}.`,
     ];
     if (hourData.hymnTitle) {
@@ -2222,6 +2225,7 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
     if (hourData.marianAntiphon) {
       scriptParts.push(`${hourData.marianAntiphon.title}. ${hourData.marianAntiphon.text}`);
     }
+    scriptParts.push(signOfTheCross);
 
     onClaimAudio(AUDIO_ID);
     SacredReader.speak(scriptParts.join(' '), () => onReleaseAudio(AUDIO_ID));
@@ -2315,8 +2319,17 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
                 : 'flex-1 min-h-0 overflow-y-scroll pr-2 sanctum-visible-scrollbar space-y-2.5'
             }
           >
-            {/* Opening Verse & Response */}
-            <div className="p-2.5 rounded-lg bg-[#FAF6F0] border border-[#E6DCCB] font-serif text-[15px] text-stone-800 space-y-0.5 leading-relaxed">
+            {/* Opening Sign of the Cross + Verse & Response */}
+            <div className="p-2.5 rounded-lg bg-[#FAF6F0] border border-[#E6DCCB] font-serif text-[15px] text-stone-800 space-y-1 leading-relaxed">
+              <div className="pb-1 border-b border-[#E6DCCB]/80 flex items-baseline gap-1.5">
+                <span className="font-bold text-[#8B5A2B] shrink-0" aria-hidden="true">✠</span>
+                <span>
+                  <span className="font-cinzel text-[10px] font-bold uppercase tracking-[0.06em] text-[#8B5A2B] mr-1.5">
+                    Sign of the Cross
+                  </span>
+                  In the name of the Father, and of the Son, and of the Holy Spirit. Amen.
+                </span>
+              </div>
               <div>
                 <span className="font-cinzel font-bold text-[#8B5A2B] mr-1">V.</span>
                 {hourData.openingVerse}
@@ -2398,6 +2411,17 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
                 </p>
               </div>
             )}
+
+            {/* Closing Sign of the Cross */}
+            <div className="p-2.5 rounded-lg bg-[#FAF6F0] border border-[#E6DCCB] font-serif text-[15px] text-stone-800 leading-relaxed flex items-baseline gap-1.5">
+              <span className="font-bold text-[#8B5A2B] shrink-0" aria-hidden="true">✠</span>
+              <span>
+                <span className="font-cinzel text-[10px] font-bold uppercase tracking-[0.06em] text-[#8B5A2B] mr-1.5">
+                  Sign of the Cross
+                </span>
+                In the name of the Father, and of the Son, and of the Holy Spirit. Amen.
+              </span>
+            </div>
           </div>
         </div>
 
