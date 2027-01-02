@@ -17,7 +17,13 @@ import {
   Globe,
   ShieldCheck,
   Settings,
-  ChevronDown
+  ChevronDown,
+  GraduationCap,
+  Download,
+  FileText,
+  Clock,
+  Images,
+  Layers
 } from 'lucide-react';
 import {
   CATHOLIC_BIBLE_BOOKS,
@@ -31,8 +37,18 @@ import {
   BiblicalSection,
   BibleVerse
 } from '../data/catholicBibles';
+import {
+  CATHOLIC_BIBLE_GUIDE_BOOKS,
+  CANON_HISTORY_SECTIONS,
+  FOUR_SENSES_OF_SCRIPTURE,
+  SALVATION_HISTORY_ERAS,
+  getBookStartPage,
+  getBookEndPage,
+  getSalvationEra,
+} from '../data/bibleGuide';
 import { SacredReader } from '../utils/speech';
 import holyBibleBannerImg from '../assets/images/holy_bible_banner_40.jpg';
+import { getSanctumLocation, navigateSanctum } from '../utils/sanctumNavigation';
 
 interface SavedBibleBookmark {
   id: string;
@@ -91,7 +107,14 @@ export const CatholicBiblesView: React.FC = () => {
   const [isLoadingChapter, setIsLoadingChapter] = useState<boolean>(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false);
-  const [activeViewMode, setActiveViewMode] = useState<'reader' | 'modern-editions' | 'bookmarks'>('reader');
+  const [activeViewMode, setActiveViewMode] = useState<'reader' | 'modern-editions' | 'study-guide' | 'bookmarks'>(() => {
+    const mode = new URLSearchParams(getSanctumLocation().search).get('mode');
+    if (mode === 'study-guide' || mode === 'modern-editions' || mode === 'bookmarks') {
+      return mode;
+    }
+    return 'reader';
+  });
+  const [selectedTimelinePeriod, setSelectedTimelinePeriod] = useState<number | null>(null);
 
   const [bookmarks, setBookmarks] = useState<SavedBibleBookmark[]>(() => {
     try {
@@ -105,6 +128,22 @@ export const CatholicBiblesView: React.FC = () => {
   const selectedBook: CatholicBibleBook = useMemo(() => {
     return CATHOLIC_BIBLE_BOOKS.find((b) => b.id === selectedBookId) || CATHOLIC_BIBLE_BOOKS[0];
   }, [selectedBookId]);
+
+  const activeGuideBook = useMemo(() => {
+    return (
+      CATHOLIC_BIBLE_GUIDE_BOOKS.find((g) => g.order === selectedBook.number) ||
+      CATHOLIC_BIBLE_GUIDE_BOOKS[0]
+    );
+  }, [selectedBook.number]);
+
+  const activeGuideEra = useMemo(() => {
+    return getSalvationEra(activeGuideBook.timelinePeriod);
+  }, [activeGuideBook.timelinePeriod]);
+
+  const timelineFilteredGuideBooks = useMemo(() => {
+    if (selectedTimelinePeriod === null) return CATHOLIC_BIBLE_GUIDE_BOOKS;
+    return CATHOLIC_BIBLE_GUIDE_BOOKS.filter((b) => b.timelinePeriod === selectedTimelinePeriod);
+  }, [selectedTimelinePeriod]);
 
   const filteredBooks = useMemo(() => {
     return CATHOLIC_BIBLE_BOOKS.filter((book) => {
@@ -485,9 +524,9 @@ export const CatholicBiblesView: React.FC = () => {
       {/* TOP CONTAINER: Compact First Block + Drop-Down Settings Rectangle */}
       <div className="bg-white/55 backdrop-blur-xl backdrop-saturate-150 rounded-xl shadow-xs border border-white/70 ring-1 ring-inset ring-white/40 relative z-20">
         
-        {/* RECTANGLE 1: Standardized Main Title Banner (212px height on sm+) */}
+        {/* RECTANGLE 1: Standardized Main Title Banner (min 212px height on sm+) */}
         <div
-          className={`sanctum-top-banner relative overflow-hidden px-5 pt-4 pb-4 sm:px-6 min-h-[196px] sm:h-[212px] bg-[#1C120C] text-stone-100 flex flex-col justify-between ${
+          className={`sanctum-top-banner relative overflow-hidden px-5 pt-4 pb-4 sm:px-6 min-h-[196px] sm:min-h-[212px] bg-[#1C120C] text-stone-100 flex flex-col justify-between ${
             isTopSettingsOpen ? 'rounded-t-xl' : 'rounded-xl'
           }`}
         >
@@ -515,7 +554,7 @@ export const CatholicBiblesView: React.FC = () => {
             <div className="space-y-1">
               {/* Line 1: Active Book/Chapter/Translation */}
               <div className="flex items-center gap-2 flex-nowrap overflow-hidden">
-                <span className="text-xs sm:text-sm text-stone-200 font-serif truncate drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+                <span className="text-[13px] sm:text-sm text-stone-200 font-serif truncate drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
                   {selectedBook.traditionalName} • Ch. {selectedChapter} • {activePrimaryTranslationMeta.shortName}
                 </span>
               </div>
@@ -526,46 +565,61 @@ export const CatholicBiblesView: React.FC = () => {
               </h2>
             </div>
 
-            {/* Line 3: View Switcher & Drop-Down Settings Button kept strictly on the left */}
+            {/* Line 3: View Switcher (including Study Guide) & Settings Button kept strictly on the left */}
             <div className="flex flex-wrap items-center justify-start gap-2 shrink-0 pt-1">
-              <div className="inline-flex items-center h-8 rounded-md border border-[#8B5A2B]/60 bg-[#1C120C]/90 backdrop-blur-xs text-amber-100 p-0.5 shadow-xs">
+              <div className="inline-flex flex-wrap items-center min-h-8 rounded-md border border-[#8B5A2B]/60 bg-[#1C120C]/90 backdrop-blur-xs text-amber-100 p-0.5 shadow-xs gap-0.5">
                 <button
                   type="button"
                   onClick={() => setActiveViewMode('reader')}
-                  className={`h-full px-2.5 rounded-xs text-xs font-cinzel font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                  className={`h-7 px-2.5 rounded-xs text-[13px] font-cinzel font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                     activeViewMode === 'reader'
                       ? 'bg-amber-900 text-amber-50 shadow-xs font-bold'
                       : 'text-stone-300 hover:text-white hover:bg-white/10'
                   }`}
                 >
-                  <BookOpen className="w-3.5 h-3.5 text-amber-300" />
+                  <BookOpen className="w-3.5 h-3.5 text-amber-300 shrink-0" />
                   <span>Reader</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setActiveViewMode('modern-editions')}
-                  className={`h-full px-2.5 rounded-xs text-xs font-cinzel font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                  className={`h-7 px-2.5 rounded-xs text-[13px] font-cinzel font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                     activeViewMode === 'modern-editions'
                       ? 'bg-amber-900 text-amber-50 shadow-xs font-bold'
                       : 'text-stone-300 hover:text-white hover:bg-white/10'
                   }`}
                 >
-                  <Globe className="w-3.5 h-3.5 text-amber-300" />
+                  <Globe className="w-3.5 h-3.5 text-amber-300 shrink-0" />
                   <span>Modern Bibles</span>
                 </button>
 
                 <button
                   type="button"
+                  onClick={() => setActiveViewMode('study-guide')}
+                  className={`h-7 px-2.5 rounded-xs text-[13px] font-cinzel font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+                    activeViewMode === 'study-guide'
+                      ? 'bg-amber-900 text-amber-50 shadow-xs font-bold'
+                      : 'text-stone-300 hover:text-white hover:bg-white/10'
+                  }`}
+                >
+                  <GraduationCap className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                  <span>Study Guide</span>
+                </button>
+
+                <button
+                  type="button"
                   onClick={() => setActiveViewMode('bookmarks')}
-                  className={`h-full px-2.5 rounded-xs text-xs font-cinzel font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                  className={`h-7 px-2.5 rounded-xs text-[13px] font-cinzel font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                     activeViewMode === 'bookmarks'
                       ? 'bg-amber-900 text-amber-50 shadow-xs font-bold'
                       : 'text-stone-300 hover:text-white hover:bg-white/10'
                   }`}
                 >
-                  <Bookmark className="w-3.5 h-3.5 text-amber-300" />
-                  <span>Saved ({bookmarks.length})</span>
+                  <Bookmark className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                  <span>
+                    Saved (<span className="font-serif text-sm">{bookmarks.length}</span>)
+                  </span>
                 </button>
               </div>
 
@@ -582,7 +636,7 @@ export const CatholicBiblesView: React.FC = () => {
                 title={isTopSettingsOpen ? 'Hide Settings' : 'Show Settings'}
               >
                 <Settings className="w-3.5 h-3.5 text-[#D4A373] shrink-0" />
-                <span className="text-xs font-cinzel font-semibold">Settings</span>
+                <span className="text-[13px] font-cinzel font-semibold">Settings</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 text-[#D4A373] shrink-0 transition-transform duration-200 ${
                     isTopSettingsOpen ? 'rotate-180' : ''
@@ -1035,6 +1089,611 @@ export const CatholicBiblesView: React.FC = () => {
         </div>
       )}
 
+      {/* MODE 1B: CATHOLIC BIBLE STUDY GUIDE & NEW RESOURCES HUB */}
+      {activeViewMode === 'study-guide' && (
+        <div className="w-full space-y-6">
+          {/* Featured Monograph & Illustrated 156-Page PDF Cards */}
+          <div className="rounded-xl bg-white border border-stone-200/90 p-5 sm:p-7 space-y-6 shadow-xs">
+            <div className="flex flex-col gap-4 border-b border-stone-200 pb-5">
+              <div className="space-y-2">
+                <div className="inline-flex items-center gap-1.5 text-sm font-serif font-bold uppercase tracking-wider text-amber-800">
+                  <GraduationCap className="w-4 h-4 text-amber-700" />
+                  <span>Archival Study Edition • All 73 Canonical Books</span>
+                </div>
+                <h2 className="font-serif text-2xl sm:text-[26px] font-bold text-amber-950">
+                  The Catholic Bible Study Guide &amp; Sacred Resources
+                </h2>
+                <p className="text-[15px] sm:text-base text-stone-700 font-serif max-w-4xl leading-relaxed">
+                  Explore the newly composed 73-book Catholic Bible Guide—featuring History of the Sacred Canon, the 12-Period Salvation History Timeline, the Sacred Scenes Gallery, two-page book syntheses, traditional patristic exegesis, and the <strong className="text-stone-900">Catholic Beliefs, Sacraments, and Dogmas Supported</strong> by every book.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href="/catholic-bible-guide"
+                  onClick={(e) => navigateSanctum('/catholic-bible-guide', e)}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#7B1E24] hover:bg-[#5E1419] text-sm font-serif font-bold text-white shadow-xs transition-colors"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  <span>Open Complete Web Guide</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+
+                <a
+                  href="/catholic-bible-guide?view=salvation-timeline#salvation-timeline"
+                  onClick={(e) =>
+                    navigateSanctum(
+                      '/catholic-bible-guide?view=salvation-timeline#salvation-timeline',
+                      e
+                    )
+                  }
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white hover:bg-amber-50 border border-[#7B1E24]/40 text-sm font-serif font-bold text-[#7B1E24] shadow-2xs transition-colors"
+                >
+                  <Clock className="w-4 h-4" />
+                  <span>Open 12-Period Web Timeline</span>
+                </a>
+
+                <a
+                  href="/downloads/Soul-Sanctum-Catholic-Bible-Guide.pdf?download=1"
+                  download="Soul-Sanctum-Catholic-Bible-Guide.pdf"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-amber-900 hover:bg-amber-800 text-sm font-serif font-bold text-amber-50 shadow-xs transition-colors"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Download 156-Page PDF</span>
+                </a>
+
+                <a
+                  href="/downloads/Soul-Sanctum-Catholic-Bible-Guide.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-stone-50 hover:bg-amber-50 border border-stone-300 text-sm font-serif font-bold text-amber-950 transition-colors"
+                >
+                  <FileText className="w-3.5 h-3.5 text-amber-800" />
+                  <span>Read PDF</span>
+                </a>
+              </div>
+            </div>
+
+            {/* 4 Core New Resource Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {/* Resource 1: History of the Catholic Canon & Great Isaiah Scroll */}
+              <a
+                href="/catholic-bible-guide#canon-history"
+                onClick={(e) => navigateSanctum('/catholic-bible-guide#canon-history', e)}
+                className="group rounded-xl border border-stone-200 bg-stone-50/70 hover:bg-white hover:border-[#7B1E24]/50 overflow-hidden flex flex-col transition-all shadow-2xs"
+              >
+                <div className="aspect-[16/10] w-full overflow-hidden bg-stone-200">
+                  <img
+                    src="/images/bible-guide/canon-dead-sea-scrolls.jpg?v=3"
+                    alt="Great Isaiah Scroll (1QIsaᵃ) at Qumran"
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="p-4 flex-1 flex flex-col justify-between gap-2">
+                  <div>
+                    <span className="text-[13px] font-serif font-bold uppercase tracking-wider text-[#7B1E24]">
+                      History &amp; Manuscripts
+                    </span>
+                    <h3 className="font-serif text-[17px] font-bold text-amber-950 mt-0.5 group-hover:text-[#7B1E24] transition-colors leading-snug">
+                      History of the Catholic Canon &amp; Four Senses
+                    </h3>
+                    <p className="text-sm text-stone-600 font-serif mt-1.5 leading-relaxed">
+                      Septuagint, Great Isaiah Scroll (1QIsaᵃ), St. Jerome’s Vulgate, Council of Trent &amp; <em>Dei Verbum</em>.
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-sm font-serif font-bold text-[#7B1E24] pt-1">
+                    <span>Explore Canon History</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </a>
+
+              {/* Resource 2: 12-Period Salvation History Timeline */}
+              <a
+                href="/catholic-bible-guide?view=salvation-timeline#salvation-timeline"
+                onClick={(e) =>
+                  navigateSanctum(
+                    '/catholic-bible-guide?view=salvation-timeline#salvation-timeline',
+                    e
+                  )
+                }
+                className="group rounded-xl border border-stone-200 bg-stone-50/70 hover:bg-white hover:border-[#7B1E24]/50 overflow-hidden flex flex-col transition-all shadow-2xs"
+              >
+                <div className="aspect-[16/10] w-full bg-white border-b border-stone-200 p-2.5 flex flex-col justify-between">
+                  <div className="flex items-center justify-between gap-1 text-[13px] font-serif font-bold text-stone-600 whitespace-nowrap">
+                    <span className="inline-flex items-center gap-1 text-amber-900 shrink-0">
+                      <Clock className="w-3.5 h-3.5 shrink-0" />
+                      <span>12 Sacred Eras</span>
+                    </span>
+                    <span className="shrink-0">Gen → Rev</span>
+                  </div>
+                  <div className="grid grid-cols-6 gap-1.5 my-auto">
+                    {SALVATION_HISTORY_ERAS.map((era) => (
+                      <div
+                        key={era.period}
+                        className="h-7 rounded border-2 bg-white flex items-center justify-center font-serif text-sm font-bold"
+                        style={{ borderColor: era.borderColor, color: era.textColor }}
+                        title={era.name}
+                      >
+                        {era.period}
+                      </div>
+                    ))}
+                  </div>
+                  <div className="grid grid-cols-12 h-2 rounded overflow-hidden border border-stone-200">
+                    {SALVATION_HISTORY_ERAS.map((era) => (
+                      <div
+                        key={era.period}
+                        style={{ backgroundColor: era.color === '#FFFFFF' ? '#475569' : era.color }}
+                      />
+                    ))}
+                  </div>
+                </div>
+                <div className="p-4 flex-1 flex flex-col justify-between gap-2">
+                  <div>
+                    <span className="text-[13px] font-serif font-bold uppercase tracking-wider text-[#7B1E24]">
+                      Chronological Spine
+                    </span>
+                    <h3 className="font-serif text-[17px] font-bold text-amber-950 mt-0.5 group-hover:text-[#7B1E24] transition-colors leading-snug">
+                      12-Period Salvation History Timeline
+                    </h3>
+                    <p className="text-sm text-stone-600 font-serif mt-1.5 leading-relaxed">
+                      Trace God’s covenants from Early World &amp; Patriarchs through Exile, Messiah, and the Church.
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-sm font-serif font-bold text-[#7B1E24] pt-1">
+                    <span>View Full Timeline</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </a>
+
+              {/* Resource 3: Sacred Scenes Gallery (Miracles & Biblical Action) */}
+              <a
+                href="/catholic-bible-guide#caravaggio-cycle"
+                onClick={(e) => navigateSanctum('/catholic-bible-guide#caravaggio-cycle', e)}
+                className="group rounded-xl border border-stone-200 bg-stone-50/70 hover:bg-white hover:border-[#7B1E24]/50 overflow-hidden flex flex-col transition-all shadow-2xs"
+              >
+                <div className="aspect-[16/10] w-full overflow-hidden bg-stone-900 grid grid-cols-2 grid-rows-2 gap-0.5">
+                  <img
+                    src="/images/bible-guide/02-exodus.jpg?v=17"
+                    alt="Parting of the Red Sea"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                  <img
+                    src="/images/bible-guide/03-leviticus.jpg?v=17"
+                    alt="Heavenly Fire Consuming the Altar"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                  <img
+                    src="/images/bible-guide/22-job.jpg?v=17"
+                    alt="The Lord Answering Job Out of the Whirlwind"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                  <img
+                    src="/images/bible-guide/68-2-peter.jpg?v=17"
+                    alt="Transfiguration on the Holy Mountain"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="p-4 flex-1 flex flex-col justify-between gap-2">
+                  <div>
+                    <span className="text-[13px] font-serif font-bold uppercase tracking-wider text-[#7B1E24] inline-flex items-center gap-1">
+                      <Images className="w-3.5 h-3.5" />
+                      <span>73 Sacred Plates</span>
+                    </span>
+                    <h3 className="font-serif text-[17px] font-bold text-amber-950 mt-0.5 group-hover:text-[#7B1E24] transition-colors leading-snug">
+                      Sacred Scenes &amp; Miracles Gallery
+                    </h3>
+                    <p className="text-sm text-stone-600 font-serif mt-1.5 leading-relaxed">
+                      Every canonical book illustrated with dramatic biblical miracles, covenants, and prophetic moments.
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-sm font-serif font-bold text-[#7B1E24] pt-1">
+                    <span>Open 73-Scene Gallery</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </a>
+
+              {/* Resource 4: Complete 73-Book Two-Page Spreads */}
+              <a
+                href={`/catholic-bible-guide?book=${activeGuideBook.order}#book-study-reader`}
+                onClick={(e) =>
+                  navigateSanctum(
+                    `/catholic-bible-guide?book=${activeGuideBook.order}#book-study-reader`,
+                    e
+                  )
+                }
+                className="group rounded-xl border border-stone-200 bg-stone-50/70 hover:bg-white hover:border-[#7B1E24]/50 overflow-hidden flex flex-col transition-all shadow-2xs"
+              >
+                <div className="aspect-[16/10] w-full overflow-hidden bg-stone-900">
+                  <img
+                    src={`/images/bible-guide/${activeGuideBook.imageSlug}.jpg?v=17`}
+                    alt={activeGuideBook.imageTitle}
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="p-4 flex-1 flex flex-col justify-between gap-2">
+                  <div>
+                    <span className="text-[13px] font-serif font-bold uppercase tracking-wider text-[#7B1E24] inline-flex items-center gap-1">
+                      <Layers className="w-3.5 h-3.5" />
+                      <span>pp. {getBookStartPage(activeGuideBook.order)}–{getBookEndPage(activeGuideBook.order)} in PDF</span>
+                    </span>
+                    <h3 className="font-serif text-[17px] font-bold text-amber-950 mt-0.5 group-hover:text-[#7B1E24] transition-colors leading-snug">
+                      73 Two-Page Book Studies
+                    </h3>
+                    <p className="text-sm text-stone-600 font-serif mt-1.5 leading-relaxed">
+                      Jump to <strong className="text-stone-800">{activeGuideBook.name}</strong> or browse all 46 Old Testament &amp; 27 New Testament monographs.
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-sm font-serif font-bold text-[#7B1E24] pt-1">
+                    <span>Open Book Spread</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          {/* Interactive 12-Period Filter + Canon Quick Reference */}
+          <div className="rounded-xl bg-white border border-stone-200/90 p-5 sm:p-6 space-y-5 shadow-xs">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200 pb-4">
+              <div>
+                <h3 className="font-serif text-xl font-bold text-amber-950">
+                  Interactive Salvation History &amp; 73-Book Selector
+                </h3>
+                <p className="text-[15px] text-stone-600 font-serif mt-0.5">
+                  Select a Salvation History era to filter the books below, or pick any of the 73 Sacred Books to inspect its full study guide right here.
+                </p>
+              </div>
+              {selectedTimelinePeriod !== null && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedTimelinePeriod(null)}
+                  className="px-3.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 border border-stone-300 text-sm font-serif font-bold text-stone-800 cursor-pointer shrink-0"
+                >
+                  Show All 12 Periods
+                </button>
+              )}
+            </div>
+
+            {/* 12 Color-Coded Solid-Outline Era Chips */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+              {SALVATION_HISTORY_ERAS.map((era) => {
+                const isSelected = selectedTimelinePeriod === era.period;
+                return (
+                  <button
+                    key={era.period}
+                    type="button"
+                    onClick={() => {
+                      const next = isSelected ? null : era.period;
+                      setSelectedTimelinePeriod(next);
+                      if (next !== null) {
+                        const firstBook = CATHOLIC_BIBLE_GUIDE_BOOKS.find((b) => b.timelinePeriod === next);
+                        const match = firstBook && CATHOLIC_BIBLE_BOOKS.find((cb) => cb.number === firstBook.order);
+                        if (match) handleSelectBook(match, 1);
+                      }
+                    }}
+                    className="rounded-lg p-3 text-left border-2 transition-all cursor-pointer bg-white hover:shadow-xs flex flex-col justify-between gap-1.5"
+                    style={{
+                      borderColor: era.borderColor,
+                      backgroundColor: isSelected ? (era.tint === '#FFFFFF' ? '#F1F5F9' : era.tint) : '#FFFFFF',
+                    }}
+                  >
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span
+                        className="w-6 h-6 rounded font-serif text-sm font-bold flex items-center justify-center shrink-0"
+                        style={{
+                          backgroundColor: era.color === '#FFFFFF' ? '#475569' : era.color,
+                          color: era.color === '#FFFFFF' ? '#FFFFFF' : era.onColor,
+                        }}
+                      >
+                        {era.period}
+                      </span>
+                      <span className="text-[13px] font-serif font-medium text-stone-600 truncate">
+                        {era.dateRange}
+                      </span>
+                    </div>
+                    <div className="font-serif text-sm font-bold text-stone-900 leading-tight">
+                      {era.name}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Filtered Book Pills */}
+            <div className="flex flex-wrap gap-2 pt-1">
+              {timelineFilteredGuideBooks.map((gBook) => {
+                const isCurrent = gBook.order === activeGuideBook.order;
+                const matchingBibleBook = CATHOLIC_BIBLE_BOOKS.find((b) => b.number === gBook.order);
+                return (
+                  <button
+                    key={gBook.order}
+                    type="button"
+                    onClick={() => {
+                      if (matchingBibleBook) handleSelectBook(matchingBibleBook, 1);
+                    }}
+                    className={`px-3 py-1.5 rounded-md text-sm font-serif transition-all cursor-pointer border ${
+                      isCurrent
+                        ? 'bg-[#7B1E24] border-[#7B1E24] text-white font-bold shadow-2xs'
+                        : 'bg-stone-50 border-stone-200 text-stone-800 hover:border-amber-700/60 hover:bg-amber-50/50'
+                    }`}
+                  >
+                    {gBook.order}. {gBook.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Active Book Full Study Guide Spread */}
+          <div className="rounded-xl bg-white border border-stone-200/90 p-5 sm:p-7 md:p-8 space-y-6 shadow-xs">
+            <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 border-b border-stone-200 pb-5">
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded bg-stone-900 text-amber-100 text-[13.5px] font-serif font-bold uppercase tracking-wide">
+                    Book {activeGuideBook.order} of 73 • {activeGuideBook.testament}
+                  </span>
+                  {activeGuideBook.isDeuterocanonical && (
+                    <span className="px-2.5 py-0.5 rounded bg-amber-900 text-amber-50 text-[13.5px] font-serif font-bold uppercase tracking-wide">
+                      Deuterocanonical
+                    </span>
+                  )}
+                  <span
+                    className="px-2.5 py-0.5 rounded text-[13.5px] font-serif font-bold"
+                    style={{
+                      backgroundColor: activeGuideEra.color === '#FFFFFF' ? '#475569' : activeGuideEra.color,
+                      color: activeGuideEra.color === '#FFFFFF' ? '#FFFFFF' : activeGuideEra.onColor,
+                    }}
+                  >
+                    {activeGuideEra.period}. {activeGuideEra.name}
+                  </span>
+                </div>
+
+                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-amber-950 tracking-normal pt-0.5">
+                  {activeGuideBook.name}
+                </h3>
+                <p className="text-[15px] font-serif italic text-stone-600">
+                  {activeGuideBook.latinName} • {activeGuideBook.section} • {activeGuideBook.chaptersCount} Chapters • {activeGuideBook.dateWritten}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <select
+                  value={selectedBook.id}
+                  onChange={(e) => {
+                    const b = CATHOLIC_BIBLE_BOOKS.find((x) => x.id === e.target.value);
+                    if (b) handleSelectBook(b, 1);
+                  }}
+                  aria-label="Choose Bible Book Study Guide"
+                  className="bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 text-sm sm:text-[15px] text-stone-900 font-serif font-semibold focus:outline-none focus:border-amber-700"
+                >
+                  {CATHOLIC_BIBLE_BOOKS.map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.number}. {b.name}
+                    </option>
+                  ))}
+                </select>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveViewMode('reader')}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-900 hover:bg-amber-800 text-[13px] font-cinzel font-bold text-white cursor-pointer transition-colors"
+                >
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>Read Chapters</span>
+                </button>
+
+                <a
+                  href={`/catholic-bible-guide?book=${activeGuideBook.order}#book-study-reader`}
+                  onClick={(e) =>
+                    navigateSanctum(
+                      `/catholic-bible-guide?book=${activeGuideBook.order}#book-study-reader`,
+                      e
+                    )
+                  }
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-stone-100 hover:bg-amber-50 border border-stone-300 text-[13px] font-cinzel font-bold text-[#7B1E24] transition-colors"
+                >
+                  <span>Full Two-Page Spread</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+
+            {/* Illumination Plate + Summary */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div className="lg:col-span-5 space-y-2.5">
+                <div className="rounded-xl overflow-hidden border border-stone-200 bg-stone-900 shadow-xs">
+                  <img
+                    src={`/images/bible-guide/${activeGuideBook.imageSlug}.jpg?v=17`}
+                    alt={activeGuideBook.imageTitle}
+                    className="w-full aspect-[16/10] object-cover"
+                  />
+                </div>
+                <p className="text-sm font-serif text-stone-600 leading-relaxed">
+                  {activeGuideBook.imageTitle} ({activeGuideBook.imageAttribution})
+                </p>
+
+                <blockquote className="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-1.5">
+                  <p className="text-[15px] font-serif italic text-amber-950 leading-relaxed">
+                    “{activeGuideBook.quotation.text}”
+                  </p>
+                  <footer className="text-sm font-serif font-bold text-amber-900">
+                    — {activeGuideBook.quotation.reference}
+                  </footer>
+                </blockquote>
+              </div>
+
+              <div className="lg:col-span-7 space-y-5">
+                <div>
+                  <h4 className="font-serif text-lg font-bold text-amber-950 border-b border-stone-200 pb-1 mb-2">
+                    Summary of the Book
+                  </h4>
+                  <p className="text-[15px] sm:text-base font-serif text-stone-800 leading-relaxed">
+                    {activeGuideBook.summary}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
+                    <h4 className="font-serif text-base font-bold text-amber-950">
+                      Authorship &amp; Historical Setting
+                    </h4>
+                    <p className="text-[15px] font-serif text-stone-700 leading-relaxed">
+                      <strong className="text-stone-900">{activeGuideBook.author}</strong> — {activeGuideBook.dateWritten}. {activeGuideBook.timelineEvent}.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
+                    <h4 className="font-serif text-base font-bold text-amber-950">
+                      Main Message &amp; Salvation Role
+                    </h4>
+                    <p className="text-[15px] font-serif text-stone-700 leading-relaxed">
+                      {activeGuideBook.mainMessage}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="p-4 rounded-xl bg-[#7B1E24]/[0.04] border border-[#7B1E24]/25 space-y-1.5">
+                  <h4 className="font-serif text-base font-bold text-[#7B1E24]">
+                    How It Points to Jesus Christ
+                  </h4>
+                  <p className="text-[15px] sm:text-base font-serif text-stone-800 leading-relaxed">
+                    {activeGuideBook.pointsToJesus}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* New Testament Fulfillment, Catholic Beliefs & Dogmas, Key Figures, and Chapter Overview */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-2 border-t border-stone-200">
+              <div className="p-4 sm:p-5 rounded-xl bg-amber-50/55 border border-amber-200/80 space-y-2">
+                <h4 className="font-serif text-base sm:text-lg font-bold text-amber-950">
+                  Fulfillment &amp; Use in the New Testament
+                </h4>
+                <p className="text-[15px] font-serif text-stone-800 leading-relaxed">
+                  {activeGuideBook.usedInNewTestament}
+                </p>
+              </div>
+
+              <div className="p-4 sm:p-5 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+                <h4 className="font-serif text-base sm:text-lg font-bold text-amber-950">
+                  Catholic Beliefs, Sacraments, and Dogmas Supported
+                </h4>
+                <p className="text-[15px] font-serif text-stone-800 leading-relaxed">
+                  {activeGuideBook.catholicBeliefsAndDogmas}
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div className="p-4 rounded-xl bg-white border border-stone-200 space-y-2">
+                <h4 className="font-serif text-base font-bold text-amber-950">
+                  Key Saints, Figures, &amp; Prophets
+                </h4>
+                <ul className="space-y-1.5 text-[15px] font-serif text-stone-700 list-disc pl-4">
+                  {activeGuideBook.mainCharacters.map((fig) => (
+                    <li key={fig}>{fig}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="p-4 rounded-xl bg-white border border-stone-200 space-y-2">
+                <h4 className="font-serif text-base font-bold text-amber-950">
+                  Major Chapters &amp; Study Overview
+                </h4>
+                <ul className="space-y-1.5 text-[15px] font-serif text-stone-700 list-disc pl-4">
+                  {activeGuideBook.majorChapters.map((sec) => (
+                    <li key={sec}>{sec}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Difficult Passages Explained & Inspirational Lines */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+                <h4 className="font-serif text-base font-bold text-amber-950">
+                  Difficult Passages &amp; Catholic Clarifications
+                </h4>
+                <p className="text-[15px] font-serif text-stone-700 leading-relaxed">
+                  {activeGuideBook.difficultPassages}
+                </p>
+              </div>
+
+              <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+                <h4 className="font-serif text-base font-bold text-amber-950">
+                  Sacred Passages to Remember
+                </h4>
+                <ul className="space-y-1.5 text-[15px] font-serif text-stone-700 list-disc pl-4">
+                  {activeGuideBook.inspirationalLines.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Canon History & Four Senses Compact Reference */}
+            <div className="pt-4 border-t border-stone-200 grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <h4 className="font-serif text-base font-bold text-amber-950">
+                    Milestones of the 73-Book Canon
+                  </h4>
+                  <a
+                    href="/catholic-bible-guide#canon-history"
+                    onClick={(e) => navigateSanctum('/catholic-bible-guide#canon-history', e)}
+                    className="text-[13.5px] font-serif font-bold text-[#7B1E24] hover:underline"
+                  >
+                    Read Full Essay →
+                  </a>
+                </div>
+                <div className="space-y-2">
+                  {CANON_HISTORY_SECTIONS.map((sec) => (
+                    <div key={sec.number} className="text-[14.5px] font-serif text-stone-700 flex items-baseline gap-2">
+                      <span className="font-serif font-bold text-amber-900 shrink-0">{sec.number}. {sec.period}:</span>
+                      <span>{sec.title}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <h4 className="font-serif text-base font-bold text-amber-950">
+                    Four Senses of Sacred Scripture (CCC 115–119)
+                  </h4>
+                  <a
+                    href="/catholic-bible-guide#canon-history"
+                    onClick={(e) => navigateSanctum('/catholic-bible-guide#canon-history', e)}
+                    className="text-[13.5px] font-serif font-bold text-[#7B1E24] hover:underline"
+                  >
+                    Explore →
+                  </a>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {FOUR_SENSES_OF_SCRIPTURE.map((fs) => (
+                    <div key={fs.name} className="p-3 rounded-lg bg-white border border-stone-200">
+                      <div className="font-serif text-sm font-bold text-amber-950">{fs.name}</div>
+                      <div className="text-[13.5px] font-serif text-stone-600 mt-0.5 line-clamp-2 leading-snug">
+                        {fs.summary}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* MODE 2: SAVED BOOKMARKS (FULL WIDTH) */}
       {activeViewMode === 'bookmarks' && (
         <div className="w-full rounded-xl bg-white border border-stone-200/90 p-6 space-y-4 shadow-xs">
@@ -1125,6 +1784,15 @@ export const CatholicBiblesView: React.FC = () => {
                   <span className="text-xs text-stone-500 font-serif italic">
                     {selectedBook.latinName}
                   </span>
+                  <button
+                    type="button"
+                    onClick={() => setActiveViewMode('study-guide')}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 hover:bg-amber-100 border border-amber-300/80 text-[11px] font-cinzel font-bold text-amber-950 cursor-pointer transition-colors"
+                    title={`Open Study Guide for ${selectedBook.name}`}
+                  >
+                    <GraduationCap className="w-3 h-3 text-[#7B1E24]" />
+                    <span>Book Study Guide</span>
+                  </button>
                 </div>
                 <h3 className="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-amber-950 tracking-normal leading-tight pt-0.5 break-words">
                   {selectedBook.traditionalName}

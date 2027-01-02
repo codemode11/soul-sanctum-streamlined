@@ -14,9 +14,10 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     imageSlug: '01-genesis',
     imageWikiTitle: 'The Creation of Adam',
     imageFallbackTitles: ['Sistine Chapel ceiling'],
-    imageTitle: 'The Creation of Adam (c. 1512), Fresco by Michelangelo Buonarroti',
-    imageAttribution: 'Sistine Chapel, Apostolic Palace, Vatican City',
-    imageMedium: 'Fresco & Mosaic',
+    imageTitle: 'The Sacrifice of Isaac on Mount Moriah — Genesis 22:9–13',
+    imageAttribution: 'Angel stays Abraham’s knife over the bound Isaac on the stone altar as the ram stands caught in thorns.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Traditionally Moses (compiled and shaped from inspired patriarchal traditions)',
     dateWritten: 'c. 1450–1250 BC (final canonical form by the post-exilic era)',
     quotation: {
@@ -35,7 +36,8 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
       'Adam & Eve — First parents of humanity created in God’s image',
       'Noah — Righteous patriarch saved with his household through the Ark',
       'Abraham & Sarah — Father and mother of the covenant of faith',
-      'Isaac & Rebekah — Child of promise offered on Mount Moriah',
+      'Isaac — Child of promise offered by Abraham on Mount Moriah',
+      'Rebekah — Faithful wife of Isaac and mother of Esau and Jacob',
       'Jacob (Israel) — Father of the twelve tribes who wrestled with God',
       'Joseph — Sold into Egypt, exalted to save Israel from famine'
     ],
@@ -75,9 +77,10 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     imageSlug: '02-exodus',
     imageWikiTitle: 'Moses (Michelangelo)',
     imageFallbackTitles: ['San Pietro in Vincoli'],
-    imageTitle: 'Moses (c. 1513–1515), Carrara Marble Sculpture by Michelangelo',
-    imageAttribution: 'Basilica of San Pietro in Vincoli, Rome',
-    imageMedium: 'Sculpture',
+    imageTitle: 'The Parting of the Red Sea — Exodus 14:21–22',
+    imageAttribution: 'Moses lifts his staff over the glistening seabed as towering walls of sea water part beneath a shaft of light and Israelites surge safely across.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Traditionally Moses (incorporating ancient Sinai liturgical and legal codes)',
     dateWritten: 'c. 1446–1250 BC (preserved and edited through the monarchy and exile)',
     quotation: {
@@ -135,9 +138,10 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     imageSlug: '03-leviticus',
     imageWikiTitle: 'Arch of Titus',
     imageFallbackTitles: ['Menorah (Temple)', 'Tabernacle'],
-    imageTitle: 'Relief of the Temple Menorah & Sacred Vessels, Arch of Titus (c. AD 81)',
-    imageAttribution: 'Roman Forum, Rome (Sculpted Marble Relief)',
-    imageMedium: 'Sculpture',
+    imageTitle: 'Fire from the Lord Consuming the Altar Offering — Leviticus 9:23–24',
+    imageAttribution: 'A blazing pillar of fire descends from heaven onto the bronze altar as Moses and Aaron raise their hands in blessing and the astonished assembly falls in awe.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Moses and the Aaronic Priestly Tradition',
     dateWritten: 'Sinai legal core c. 1446–1250 BC; compiled in priestly form by 6th century BC',
     quotation: {
@@ -194,9 +198,10 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     imageSlug: '04-numbers',
     imageWikiTitle: 'Mount Nebo',
     imageFallbackTitles: ['Nehushtan', 'Wadi Rum'],
-    imageTitle: 'Brazen Serpent Monument atop Mount Nebo Overlooking the Promised Land',
-    imageAttribution: 'Memorial of Moses, Mount Nebo, Jordan (Sculpture by Giovanni Fantoni)',
-    imageMedium: 'Architecture',
+    imageTitle: 'The Bronze Serpent in the Wilderness — Numbers 21:8–9',
+    imageAttribution: 'Moses lifts his gaze and points upward to the bronze serpent gleaming atop an acacia pole as a kneeling mother raises her bitten son in faith.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Traditionally Moses (preserving desert itineraries, censuses, and oracles)',
     dateWritten: 'c. 1406–1210 BC (shaped into final canonical form by the 6th century BC)',
     quotation: {
@@ -253,9 +258,10 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     imageSlug: '05-deuteronomy',
     imageWikiTitle: 'Dead Sea Scrolls',
     imageFallbackTitles: ['Nash Papyrus', 'Shrine of the Book'],
-    imageTitle: 'The Nash Papyrus (2nd Century BC) Preserving the Ten Commandments & Shema',
-    imageAttribution: 'Cambridge University Library (Ancient Hebrew Manuscript)',
-    imageMedium: 'Artifact & Manuscript',
+    imageTitle: 'Moses Viewing the Promised Land from Mount Nebo — Deuteronomy 34:1–5',
+    imageAttribution: 'At twilight atop the wind-scoured ridge of Mount Nebo, aged Moses leans on his staff gazing down across the Jordan Valley toward Jericho.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Moses (with chapter 34 recording Moses’ death added by Joshua or a later prophet)',
     dateWritten: 'Mosaic addresses c. 1406 / 1240 BC; rediscovered under King Josiah in 622 BC',
     quotation: {
@@ -310,9 +316,10 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     imageSlug: '06-joshua',
     imageWikiTitle: 'Jericho',
     imageFallbackTitles: ['Tell es-Sultan', 'Jordan River'],
-    imageTitle: 'Ancient Ruins of Tell es-Sultan (Biblical Jericho), Jordan Valley',
-    imageAttribution: 'Archaeological Site of Ancient Jericho, Holy Land',
-    imageMedium: 'Architecture',
+    imageTitle: 'The Ark of the Covenant Crossing the Jordan — Joshua 3:14–17',
+    imageAttribution: 'Barefoot Levitical priests carry the Ark with its golden cherubim across the exposed riverbed as Jordan’s waters stand piled back under Joshua’s command.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Traditionally Joshua (compiled with archival tribal records by a Deuteronomic historian)',
     dateWritten: 'Events c. 1400–1200 BC; compiled during the early monarchy to Babylonian Exile',
     quotation: {
@@ -369,9 +376,10 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     imageSlug: '07-judges',
     imageWikiTitle: 'Samson and Delilah (Rubens)',
     imageFallbackTitles: ['Samson and Delilah (Van Dyck)', 'Gideon'],
-    imageTitle: 'Samson and Delilah (c. 1609–1610), Oil on Wood by Peter Paul Rubens',
-    imageAttribution: 'The National Gallery, London',
-    imageMedium: 'Painting',
+    imageTitle: 'Samson Pulling Down the Pillars of the Temple — Judges 16:28–30',
+    imageAttribution: 'Chained and blinded, Samson braces between the massive carved columns of the Philistine temple as stones shatter downward and daylight bursts through the collapsing roof.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Traditionally the Prophet Samuel (finalized during the early monarchy)',
     dateWritten: 'Events c. 1200–1050 BC; composed c. 1050–1000 BC (edited in the 6th century BC)',
     quotation: {
@@ -428,9 +436,10 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     imageSlug: '08-ruth',
     imageWikiTitle: 'Ruth (biblical figure)',
     imageFallbackTitles: ['Book of Ruth', 'Bethlehem'],
-    imageTitle: 'Ruth and Naomi (1860), Oil Painting by Philip Hermogenes Calderon',
-    imageAttribution: 'Walker Art Gallery, Liverpool (Public Domain)',
-    imageMedium: 'Painting',
+    imageTitle: 'Ruth Gleaning in the Barley Field of Boaz — Ruth 2:4–16',
+    imageAttribution: 'Kneeling beside a terracotta water jug in Bethlehem’s harvest field, Ruth gathers bearded barley as Boaz quietly instructs his reapers to leave sheaves behind.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Anonymous inspired author (Jewish tradition attributes it to the Prophet Samuel)',
     dateWritten: 'Set during the Judges (c. 1150 BC); written c. 1000–500 BC',
     quotation: {
@@ -485,9 +494,10 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     imageSlug: '09-1-samuel',
     imageWikiTitle: 'David (Michelangelo)',
     imageFallbackTitles: ['Galleria dell\'Accademia'],
-    imageTitle: 'David (1501–1504), Carrara Marble Sculpture by Michelangelo',
-    imageAttribution: 'Galleria dell’Accademia, Florence, Italy',
-    imageMedium: 'Sculpture',
+    imageTitle: 'Samuel Anointing Young David at Bethlehem — 1 Samuel 16:11–13',
+    imageAttribution: 'Aged Prophet Samuel pours golden olive oil from a curved ram’s horn over kneeling young shepherd David while Jesse and his elder brothers watch from shadow.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Inspired prophetic historians drawing on records of Samuel, Nathan, and Gad (1 Chr 29:29)',
     dateWritten: 'Events c. 1070–1010 BC; compiled c. 930–550 BC',
     quotation: {
@@ -544,9 +554,10 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     imageSlug: '10-2-samuel',
     imageWikiTitle: 'City of David (historic)',
     imageFallbackTitles: ['Tower of David', 'King David'],
-    imageTitle: 'Ancient Stone Excavations of the City of David, Jerusalem',
-    imageAttribution: 'Jerusalem Archaeological Heritage Site, Holy Land',
-    imageMedium: 'Architecture',
+    imageTitle: 'The Prophet Nathan Confronting King David — 2 Samuel 12:1–7',
+    imageAttribution: 'Prophet Nathan stretches an accusing finger across the light toward conscience-stricken King David on his throne beside oil lamp and scroll.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Inspired prophetic court historians (traditionally Nathan and Gad)',
     dateWritten: 'Events c. 1010–970 BC; composed c. 930–550 BC',
     quotation: {
@@ -603,9 +614,10 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     imageSlug: '11-1-kings',
     imageWikiTitle: 'The Judgment of Solomon (Raphael)',
     imageFallbackTitles: ['Solomon\'s Temple', 'Mount Carmel'],
-    imageTitle: 'The Judgment of Solomon (1509–1511), Vatican Stanza Fresco by Raphael',
-    imageAttribution: 'Stanza della Segnatura, Vatican Museums, Vatican City',
-    imageMedium: 'Fresco & Mosaic',
+    imageTitle: 'Elijah on Mount Carmel — 1 Kings 18:31–39',
+    imageAttribution: 'As Elijah prays beside the twelve-stone altar surrounded by a water-filled trench, heavenly fire crashes down and the elders fall face-down in reverence.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Inspired Deuteronomic historian (traditionally Jeremiah) using royal chronicles',
     dateWritten: 'Events c. 970–853 BC; compiled c. 560–540 BC during the Babylonian Exile',
     quotation: {
@@ -623,7 +635,7 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     mainCharacters: [
       'King Solomon — Builder of the Temple, legendary sage whose divided heart sparks schism',
       'Bathsheba — First Davidic Queen Mother (Gebirah) enthroned at Solomon’s right hand',
-      'Jeroboam & Rehoboam — Rival kings whose pride and idolatry fracture Israel',
+      'Rehoboam & Jeroboam — Rival kings whose harshness, pride, and golden-calf idolatry fracture Israel',
       'Prophet Elijah — Tishbite champion of YHWH on Mount Carmel and Mount Horeb',
       'King Ahab & Jezebel — Wicked northern monarchs promoting Baal worship and injustice'
     ],
@@ -662,9 +674,10 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     imageSlug: '12-2-kings',
     imageWikiTitle: 'Lachish reliefs',
     imageFallbackTitles: ['Hezekiah\'s Tunnel', 'Sennacherib\'s Annals'],
-    imageTitle: 'Assyrian Stone Relief of the Siege of Lachish (c. 701 BC)',
-    imageAttribution: 'The British Museum, London (Ancient Nineveh Palace Sculpture)',
-    imageMedium: 'Artifact & Manuscript',
+    imageTitle: 'Elijah Taken Up in a Chariot of Fire — 2 Kings 2:11–12',
+    imageAttribution: 'A blazing chariot drawn by horses of fire sweeps Elijah heavenward in a whirlwind as Elisha tears his tunic beside the prophet’s fallen mantle.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Inspired Deuteronomic historian (traditionally Jeremiah)',
     dateWritten: 'Events 853–561 BC; finalized c. 560–540 BC during the Babylonian Exile',
     quotation: {
@@ -721,9 +734,10 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     imageSlug: '13-1-chronicles',
     imageWikiTitle: 'King David',
     imageFallbackTitles: ['Ark of the Covenant', 'Harp'],
-    imageTitle: 'King David Playing the Harp (1622), Oil on Canvas by Gerard van Honthorst',
-    imageAttribution: 'Centraal Museum, Utrecht, Netherlands',
-    imageMedium: 'Painting',
+    imageTitle: 'David Bringing the Ark into Jerusalem — 1 Chronicles 15:25–28',
+    imageAttribution: 'Clad in a humble white linen ephod, King David plays the ten-stringed kinnor lyre before the golden Ark as Levites sound silver trumpets, shofars, and cymbals.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'The Chronicler (ancient Jewish and Catholic tradition identifies Ezra the Scribe)',
     dateWritten: 'c. 450–400 BC (post-exilic Persian period)',
     quotation: {
@@ -780,9 +794,10 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     imageSlug: '14-2-chronicles',
     imageWikiTitle: 'Western Wall',
     imageFallbackTitles: ['Temple Mount', 'Solomon\'s Temple'],
-    imageTitle: 'The Temple Mount & Western Wall Foundation Stones, Jerusalem',
-    imageAttribution: 'Old City of Jerusalem, Holy Land (Historic Architecture)',
-    imageMedium: 'Architecture',
+    imageTitle: 'Dedication of Solomon’s Temple — 2 Chronicles 7:1–3',
+    imageAttribution: 'Before the bronze altar and the pillars Jachin and Boaz, King Solomon kneels with palms lifted as the radiant glory cloud fills the sanctuary and priests bow face-down.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'The Chronicler (traditionally Ezra the Scribe)',
     dateWritten: 'c. 450–400 BC (post-exilic Persian period)',
     quotation: {
@@ -839,9 +854,10 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     imageSlug: '15-ezra',
     imageWikiTitle: 'Cyrus Cylinder',
     imageFallbackTitles: ['Persepolis', 'Second Temple'],
-    imageTitle: 'The Cyrus Cylinder (539 BC), Baked Clay Proclamation of Persian King Cyrus II',
-    imageAttribution: 'The British Museum, London (Archaeological Artifact)',
-    imageMedium: 'Artifact & Manuscript',
+    imageTitle: 'Ezra’s Penitential Prayer before the Temple — Ezra 9:3–6',
+    imageAttribution: 'In a torn dark-blue tunic beside unrolled Torah scrolls and a clay oil lamp, Ezra lifts his hands in tearful intercession amid humbled returned exiles.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Ezra the Priest-Scribe (originally united with Nehemiah as one scroll)',
     dateWritten: 'Events 538–457 BC; composed c. 440–400 BC',
     quotation: {
@@ -898,9 +914,10 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     imageSlug: '16-nehemiah',
     imageWikiTitle: 'Walls of Jerusalem',
     imageFallbackTitles: ['Damascus Gate', 'Old City (Jerusalem)'],
-    imageTitle: 'The Historic Limestone Walls of the Old City of Jerusalem',
-    imageAttribution: 'Jerusalem, Holy Land (Historic City Fortifications)',
-    imageMedium: 'Architecture',
+    imageTitle: 'Rebuilding the Walls of Jerusalem — Nehemiah 4:16–18',
+    imageAttribution: 'Under Nehemiah’s watch, Judean masons lay mortar with bronze trowels while keeping short iron swords strapped at their waists and spears within arm’s reach.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Nehemiah’s firsthand memoirs edited together with Ezra’s chronicles',
     dateWritten: 'Events 445–430 BC; completed c. 430–400 BC',
     quotation: {
@@ -956,9 +973,10 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     imageSlug: '17-tobit',
     imageWikiTitle: 'Tobias and the Angel (Verrocchio)',
     imageFallbackTitles: ['Tobias and the Angel (Filippino Lippi)', 'Raphael (archangel)'],
-    imageTitle: 'Tobias and the Angel (c. 1470–1475), Tempera on Panel by Andrea del Verrocchio',
-    imageAttribution: 'The National Gallery, London (Deuterocanonical Masterpiece)',
-    imageMedium: 'Painting',
+    imageTitle: 'Tobias and the Archangel Raphael at the Tigris — Tobit 6:1–6',
+    imageAttribution: 'By the riverside campfire, Tobias holds the freshly caught fish while the disguised wingless Archangel Raphael counsels him beside their loyal traveling dog.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Inspired Jewish sage of the Diaspora (Aramaic and Hebrew fragments found at Qumran)',
     dateWritten: 'Set in 8th–7th century BC Nineveh; composed c. 225–175 BC',
     quotation: {
@@ -1015,9 +1033,10 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     imageSlug: '18-judith',
     imageWikiTitle: 'Judith Beheading Holofernes (Caravaggio)',
     imageFallbackTitles: ['Judith Slaying Holofernes (Artemisia Gentileschi, Florence)', 'Judith and Holofernes (Donatello)'],
-    imageTitle: 'Judith Beheading Holofernes (c. 1599), Oil on Canvas by Caravaggio',
-    imageAttribution: 'Galleria Nazionale d’Arte Antica, Palazzo Barberini, Rome',
-    imageMedium: 'Painting',
+    imageTitle: 'Judith Praying in Bethulia Before Her Mission — Judith 9:1–14',
+    imageAttribution: 'Kneeling on ash-dusted stone in widow’s sackcloth, Judith lifts her hands in prayer as her maidservant bows behind and her festive linen waits nearby.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Inspired Second Temple Jewish author (preserved in the Greek Septuagint)',
     dateWritten: 'c. 150–100 BC (Maccabean period, set in a composite stylized imperial crisis)',
     quotation: {
@@ -1031,9 +1050,9 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     pointsToJesus:
       'Judith’s triumph over the proud tyrant who claims divine worship prefigures Christ—and His Mother Mary—crushing the head of the ancient serpent (Gen 3:15). Just as Judith descends into the enemy camp at the risk of her life to save the city of God, Christ enters the domain of death to disarm the powers of darkness.',
     usedInNewTestament:
-      'High Priest Uzziah’s acclamation of Judith—“Blessed are you, daughter, by the Most High God, above all the women on earth” (Jdt 13:18)—is echoed almost verbatim in Elizabeth’s Spirit-filled greeting to the Virgin Mary: “Blessed are you among women” (Lk 1:42). St. Clement of Rome (c. AD 96) already praised Judith as a canonical model of Christian heroism.',
+      'Uzziah’s acclamation of Judith—“Blessed are you, daughter, by the Most High God, above all the women on earth” (Jdt 13:18)—is echoed almost verbatim in Elizabeth’s Spirit-filled greeting to the Virgin Mary: “Blessed are you among women” (Lk 1:42). St. Clement of Rome (c. AD 96) already praised Judith as a canonical model of Christian heroism.',
     mainCharacters: [
-      'Judith — Pious, wise, fasting widow whose trust in God saves Jerusalem',
+      'Judith — Pious, wise, fasting widow whose trust in God saves Bethulia and spares Jerusalem',
       'Holofernes — Arrogant imperial general demanding divine worship for his king',
       'Uzziah — Town elder of Bethulia humbled by Judith’s theological rebuke',
       'Achior — Ammonite commander who speaks truth about Israel and converts to God'
@@ -1072,9 +1091,10 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     imageSlug: '19-esther',
     imageWikiTitle: 'Ahasuerus and Haman at the Feast of Esther',
     imageFallbackTitles: ['Esther (Millais)', 'Susa'],
-    imageTitle: 'Ahasuerus and Haman at the Feast of Esther (1660), Oil by Rembrandt van Rijn',
-    imageAttribution: 'Pushkin State Museum of Fine Arts, Moscow (Public Domain)',
-    imageMedium: 'Painting',
+    imageTitle: 'Queen Esther Before King Ahasuerus — Esther 5:1–2',
+    imageAttribution: 'Weakened from three days of fasting, Esther steps into the palace light as King Ahasuerus extends his golden scepter in mercy.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Inspired Jewish historian (expanded in the Catholic Greek Septuagint canon with prayers of Mordecai and Esther)',
     dateWritten: 'Events c. 483–473 BC (reign of Xerxes I); Hebrew c. 400 BC; Greek additions c. 114 BC',
     quotation: {
@@ -1130,9 +1150,10 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     imageSlug: '20-1-maccabees',
     imageWikiTitle: 'Hanukkah menorah',
     imageFallbackTitles: ['Maccabees', 'Modi\'in'],
-    imageTitle: 'The Great Bronze Knesset Menorah Depicting the Maccabean Heritage',
-    imageAttribution: 'Sculpture by Benno Elkan, Jerusalem (Public Landmark)',
-    imageMedium: 'Sculpture',
+    imageTitle: 'The Rededication of the Temple Altar — 1 Maccabees 4:47–54',
+    imageAttribution: 'Beside the newly built altar of uncut stones, priests kindle the seven-branched golden menorah while Judas Maccabeus stands watch with sheathed sword.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Anonymous pious Palestinian Jewish historian (originally written in Hebrew, preserved in Greek)',
     dateWritten: 'Events 175–134 BC; written c. 100 BC',
     quotation: {
@@ -1188,9 +1209,10 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
     imageSlug: '21-2-maccabees',
     imageWikiTitle: 'The Expulsion of Heliodorus from the Temple',
     imageFallbackTitles: ['Seven Maccabean Brothers', 'Raphael Rooms'],
-    imageTitle: 'The Expulsion of Heliodorus from the Temple (1511–1512), Fresco by Raphael',
-    imageAttribution: 'Stanza di Eliodoro, Vatican Museums, Vatican City',
-    imageMedium: 'Fresco & Mosaic',
+    imageTitle: 'The Courage of the Mother and Her Youngest Son — 2 Maccabees 7:1–29',
+    imageAttribution: 'Steadying her son beside the platter of forbidden meat, the mother urges faithfulness to God under the gaze of King Antiochus IV and his guards.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Inspired Alexandrian Jewish epitomatist abridging Jason of Cyrene’s five-volume history',
     dateWritten: 'Events 180–161 BC; written in Greek c. 124 BC',
     quotation: {
@@ -1207,7 +1229,7 @@ export const OT_PART_1_BOOKS: BibleGuideBook[] = [
       'Hebrews 11:35 directly alludes to 2 Maccabees 7: “Others were tortured and would not accept deliverance, in order to obtain a better resurrection.” Its doctrine of creation ex nihilo (2 Macc 7:28) echoes in Romans 4:17 and Hebrews 11:3, and its martyrdom spirituality directly inspired the early Roman and North African Christian martyrs.',
     mainCharacters: [
       'Eleazar — Ninety-year-old scribe who refuses even to pretend to eat forbidden meat',
-      'The Mother & Her Seven Sons — First canonized Old Testament martyrs of the Resurrection',
+      'The Mother & Her Seven Sons — Heroic Old Testament martyrs confessing the Resurrection',
       'Judas Maccabeus — Pious commander who offers sacrifice and prayer for fallen soldiers',
       'Onias III & Prophet Jeremiah — Righteous deceased saints interceding from heaven',
       'Heliodorus — Seleucid official struck down by a heavenly rider inside the Temple'

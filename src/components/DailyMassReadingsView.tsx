@@ -348,7 +348,10 @@ ${reading.gospel.text}`;
                 </>
               ) : (() => {
                 const cleanTitle = reading.liturgicalDay.replace(/,\s*Bishop.*$/, '').trim();
-                const parts = cleanTitle.split(' / ');
+                const rawParts = cleanTitle.split(' / ').map((p) => p.trim()).filter(Boolean);
+                const parts = rawParts.filter(
+                  (part, idx) => rawParts.findIndex((p) => p.toLowerCase() === part.toLowerCase()) === idx
+                );
                 if (parts.length >= 2) {
                   return (
                     <>

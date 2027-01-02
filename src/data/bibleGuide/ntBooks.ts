@@ -15,9 +15,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageWikiTitle: 'The Calling of Saint Matthew (Caravaggio)',
     imageFallbackTitles: ['San Luigi dei Francesi', 'Gospel of Matthew'],
     imageLocalFallback: '/public/images/sacred-art/calling_of_matthew.jpg',
-    imageTitle: 'The Calling of Saint Matthew (1599–1600), Oil on Canvas by Caravaggio',
-    imageAttribution: 'Contarelli Chapel, San Luigi dei Francesi, Rome',
-    imageMedium: 'Painting',
+    imageTitle: 'The Calling of St. Matthew in Capernaum — Matthew 9:9',
+    imageAttribution: 'First-century tax booth with bronze and silver coins as Jesus, accompanied by Peter, summons Matthew.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. Matthew (Levi), tax collector and Apostle of Jesus Christ',
     dateWritten: 'c. AD 50–80 (composed for Jewish-Christian communities, likely in Antioch or Judea)',
     quotation: {
@@ -73,9 +74,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '48-mark',
     imageWikiTitle: 'St Mark\'s Basilica',
     imageFallbackTitles: ['Lion of Saint Mark', 'Saint Mark'],
-    imageTitle: 'Patriarchal Cathedral Basilica of Saint Mark, Shrine of the Evangelist in Venice',
-    imageAttribution: 'Piazza San Marco, Venice, Italy (Historic Basilica Architecture)',
-    imageMedium: 'Architecture',
+    imageTitle: 'Jesus Calming the Storm on the Sea of Galilee (Mark 4:37–41)',
+    imageAttribution: 'Standing calmly in the stern of a storm-tossed first-century wooden fishing boat on the Sea of Galilee, Jesus raises his hand beneath parting moonlight as frightened disciples cling to the hull.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. John Mark, disciple and interpreter of St. Peter in Rome (attested by Papias, c. AD 120)',
     dateWritten: 'c. AD 55–68 (widely recognized as the earliest Gospel, written for persecuted Roman Christians)',
     quotation: {
@@ -132,9 +134,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageWikiTitle: 'The Return of the Prodigal Son (Rembrandt)',
     imageFallbackTitles: ['Annunciation (Fra Angelico, Cortona)', 'Gospel of Luke'],
     imageLocalFallback: '/public/images/sacred-art/return_prodigal_son.jpg',
-    imageTitle: 'The Return of the Prodigal Son (c. 1669), Oil on Canvas by Rembrandt van Rijn',
-    imageAttribution: 'State Hermitage Museum, Saint Petersburg (Luke 15 Masterpiece)',
-    imageMedium: 'Painting',
+    imageTitle: 'The Annunciation to Mary at Nazareth (Luke 1:26–38)',
+    imageAttribution: 'Inside a humble first-century Galilean home bathed in golden dusk light, the Archangel Gabriel kneels holding a white lily before young Mary, whose hands rest over her heart in startled humility.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. Luke, Gentile physician, historian, and missionary companion of St. Paul (Col 4:14)',
     dateWritten: 'c. AD 60–80 (first volume of his two-part masterwork Luke–Acts addressed to Theophilus)',
     quotation: {
@@ -191,9 +194,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageWikiTitle: 'The Incredulity of Saint Thomas (Caravaggio)',
     imageFallbackTitles: ['Supper at Emmaus (Caravaggio, London)', 'Gospel of John'],
     imageLocalFallback: '/public/images/sacred-art/incredulity_of_thomas.jpg',
-    imageTitle: 'The Incredulity of Saint Thomas (c. 1601–1602), Oil on Canvas by Caravaggio',
-    imageAttribution: 'Sanssouci Picture Gallery, Potsdam (John 20 Masterpiece)',
-    imageMedium: 'Painting',
+    imageTitle: 'The Baptism of Jesus at Dawn — John 1:29–34',
+    imageAttribution: 'In bright early-morning light along the Jordan, John the Baptist pours water over Jesus as the Spirit descends like a dove through parted dawn clouds.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. John the Apostle (“the disciple whom Jesus loved,” son of Zebedee)',
     dateWritten: 'c. AD 90–100 (composed in Ephesus as the culminating “Spiritual Gospel”)',
     quotation: {
@@ -212,7 +216,8 @@ export const NT_BOOKS: BibleGuideBook[] = [
       'Jesus Christ — Eternal Word (Logos) made flesh revealing the Father’s glory and love',
       'Mary, Mother of Jesus — Intercessor at Cana (“Do whatever he tells you”) and Mother at the Cross',
       'St. John (“The Beloved Disciple”) — Intimate eyewitness resting on Jesus’ breast at the Last Supper',
-      'St. Peter, St. Mary Magdalene, St. Thomas, Lazarus, Martha & Mary — Witnesses of the Risen Lord'
+      'St. Peter, St. Mary Magdalene & St. Thomas — Eyewitnesses of the Risen Lord',
+      'Lazarus, Martha & Mary of Bethany — Beloved friends of Jesus in the raising of Lazarus (Ch. 11–12)'
     ],
     majorChapters: [
       'Ch. 1 & 2: The Word Made Flesh; Wedding at Cana and Cleansing the Temple',
@@ -249,9 +254,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '51-acts',
     imageWikiTitle: 'The Conversion of Saint Paul (Caravaggio)',
     imageFallbackTitles: ['Basilica of Saint Paul Outside the Walls', 'Pentecost'],
-    imageTitle: 'The Conversion on the Way to Damascus (1601), Oil on Canvas by Caravaggio',
-    imageAttribution: 'Cerasi Chapel, Santa Maria del Popolo, Rome',
-    imageMedium: 'Painting',
+    imageTitle: 'Pentecost in the Upper Room (Acts 2:1–4)',
+    imageAttribution: 'Gathered in prayer around the Virgin Mary inside Jerusalem’s upper room, the apostles lift their faces and weathered hands as tongues as of fire descend through rushing light from above.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. Luke, missionary companion of St. Paul (Volume Two of Luke–Acts)',
     dateWritten: 'c. AD 62–80 (ending while Paul is preaching freely under house arrest in Rome, c. AD 62)',
     quotation: {
@@ -269,7 +275,8 @@ export const NT_BOOKS: BibleGuideBook[] = [
     mainCharacters: [
       'St. Peter — Undisputed spokesman of the Twelve opening the Church to both Jews and Gentiles',
       'St. Paul (Saul of Tarsus) — Former persecutor transformed into fearless Apostle to the Gentiles',
-      'St. Stephen & St. Philip — First deacons, first Christian martyr, and evangelist of Samaria',
+      'St. Stephen — First deacon and first Christian martyr (Acts 6–7)',
+      'St. Philip — Deacon and evangelist of Samaria and the Ethiopian eunuch (Acts 8)',
       'St. Barnabas, St. James of Jerusalem, Timothy, Priscilla & Aquila — Pillars of early mission'
     ],
     majorChapters: [
@@ -307,9 +314,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '52-romans',
     imageWikiTitle: 'Basilica of Saint Paul Outside the Walls',
     imageFallbackTitles: ['St. Peter\'s Basilica', 'Paul the Apostle'],
-    imageTitle: 'Papal Basilica of Saint Paul Outside the Walls, Resting Place of the Apostle in Rome',
-    imageAttribution: 'Via Ostiense, Rome, Italy (4th-Century Papal Basilica)',
-    imageMedium: 'Architecture',
+    imageTitle: 'Paul Dictating the Letter to the Romans to Tertius (Romans 16:1, 22; 1:16–17)',
+    imageAttribution: 'Beneath a hanging oil lamp in Corinth, the Apostle Paul gestures emphatically as his scribe Tertius writes on papyrus and Phoebe waits holding a leather scroll case ready to carry the epistle to Rome.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. Paul the Apostle (dictated to his scribe Tertius, Rom 16:22)',
     dateWritten: 'c. AD 57–58 (written from Corinth during Paul’s third missionary journey)',
     quotation: {
@@ -364,9 +372,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '53-1-corinthians',
     imageWikiTitle: 'Ancient Corinth',
     imageFallbackTitles: ['Temple of Apollo (Corinth)', 'Corinth'],
-    imageTitle: 'Doric Columns of the Temple of Apollo at Ancient Corinth, Greece',
-    imageAttribution: 'Archaeological Site of Ancient Corinth, Peloponnese, Greece',
-    imageMedium: 'Architecture',
+    imageTitle: 'The Breaking of Bread in the Corinthian House Church (1 Corinthians 10:16; 11:23–26)',
+    imageAttribution: 'Around a simple wooden table lit by a flickering clay lamp, diverse early Christians gather in quiet unity as an elder breaks the unleavened bread beside a hammered bronze chalice.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. Paul the Apostle (joined by Sosthenes, 1:1)',
     dateWritten: 'c. AD 53–55 (written from Ephesus during Paul’s three-year ministry there)',
     quotation: {
@@ -421,9 +430,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '54-2-corinthians',
     imageWikiTitle: 'Saint Paul (El Greco)',
     imageFallbackTitles: ['Paul the Apostle', 'Acrocorinth'],
-    imageTitle: 'Saint Paul the Apostle (c. 1610–1614), Oil on Canvas by El Greco',
-    imageAttribution: 'Museo del Greco, Toledo, Spain (Public Domain)',
-    imageMedium: 'Painting',
+    imageTitle: 'Treasure in Earthen Vessels (2 Corinthians 4:7–10; 12:9)',
+    imageAttribution: 'In a shadowed tentmaker’s workshop beside bone needles and parchment scrolls, the scarred Apostle Paul meditates upon a bright flame shining inside a visibly cracked terracotta jar—God’s power made perfect in weakness.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. Paul the Apostle (with Timothy, 1:1)',
     dateWritten: 'c. AD 55–57 (written from Macedonia shortly after Titus brought comforting news from Corinth)',
     quotation: {
@@ -433,7 +443,7 @@ export const NT_BOOKS: BibleGuideBook[] = [
     summary:
       '2 Corinthians is St. Paul’s most intensely personal, raw, and autobiographically revealing letter. False boastful “super-apostles” had infiltrated Corinth, sneering at Paul’s unimpressive appearance, beatings, shipwrecks, and poverty as proof he lacked spiritual power. Turning worldly triumphalism upside down, Paul celebrates the paradox of the Cross: Christian ministers hold divine glory inside fragile “earthen vessels” (4:7) so all power clearly belongs to God! Chapters 1–7 unveil the “ministry of reconciliation” and our glorious New Creation in Christ; Chapters 8–9 champion cheerful almsgiving for the poor in Jerusalem; and Chapters 10–13 recount Paul’s catalog of sufferings, rapture to the third heaven, and “thorn in the flesh.”',
     mainMessage:
-      'God’s supreme power does not eliminate human weakness—it shines most brilliantly *through* our fragility, suffering, and humble service.',
+      'God’s supreme power does not eliminate human weakness—it shines most brilliantly through our fragility, suffering, and humble service.',
     pointsToJesus:
       'Christ is the “Yes” to every single promise of God (1:20), the One who “though he was rich, for your sake became poor” (8:9), and “for our sake he made him to be sin who did not know sin, so that we might become the righteousness of God in him” (5:21).',
     usedInNewTestament:
@@ -477,9 +487,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '55-galatians',
     imageWikiTitle: 'Saints Peter and Paul (El Greco)',
     imageFallbackTitles: ['Galatia', 'Paul the Apostle'],
-    imageTitle: 'The Apostles Peter and Paul (c. 1590), Oil on Canvas by El Greco',
-    imageAttribution: 'State Hermitage Museum, Saint Petersburg (Public Domain)',
-    imageMedium: 'Painting',
+    imageTitle: 'Paul Confronting Peter at Antioch for the Freedom of the Gospel (Galatians 2:11–14; 5:1)',
+    imageAttribution: 'In a colonnaded courtyard of Antioch beside a shared fellowship table, Paul speaks boldly with open hands to Peter under a raking diagonal shaft of afternoon sunlight as Jewish and Gentile believers listen.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. Paul the Apostle (signing off in his own large handwriting, Gal 6:11)',
     dateWritten: 'c. AD 49–55 (one of Paul’s earliest, most urgent letters)',
     quotation: {
@@ -533,9 +544,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '56-ephesians',
     imageWikiTitle: 'Library of Celsus',
     imageFallbackTitles: ['Ephesus', 'House of the Virgin Mary'],
-    imageTitle: 'The Monumental Marble Ruins of Ancient Ephesus, Asia Minor',
-    imageAttribution: 'Archaeological Site of Ephesus, Turkey (Apostolic City of Paul & John)',
-    imageMedium: 'Architecture',
+    imageTitle: 'Paul Writing of the Armor of God in Chains (Ephesians 6:10–17; 3:1)',
+    imageAttribution: 'Chained by the wrist inside a Roman prison chamber, the Apostle Paul pauses beside his scroll to regard the guard’s iron armor, shield, and helmet illuminated by diagonal afternoon light.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. Paul the Apostle (Prison Epistle, likely circulated across Ephesus and sister churches in Asia)',
     dateWritten: 'c. AD 60–62 (written during Paul’s first Roman imprisonment)',
     quotation: {
@@ -565,7 +577,7 @@ export const NT_BOOKS: BibleGuideBook[] = [
     difficultPassages:
       'Does Ephesians 5:22 (“Wives should be subordinate to their husbands”) demean women? Look at verse 21 right before it: “Be subordinate to ONE ANOTHER out of reverence for Christ!” Paul revolutionizes first-century Roman patriarchy by demanding mutual self-gift—and places an infinitely heavier, cruciform duty on husbands: “Love your wives, even as Christ loved the church and handed himself over to death for her” (5:25)! True Christian headship means dying to oneself for one’s wife’s holiness, never domination.',
     catholicBeliefsAndDogmas:
-      'Sacrament of Matrimony—the Latin Vulgate translates mega mysterion in Eph 5:32 as magnum sacramentum (“a great sacrament”), grounding marriage as an indissoluble sacrament of Christ and His Church (CCC 1616); Four Marks of the Church—especially Unity and Apostolicity built on Apostles and Prophets (Eph 2:20, 4:4–6); Grace & Good Works working in harmony—saved by grace *specifically* “created in Christ Jesus for the good works that God has prepared in advance” (Eph 2:8–10; CCC 2001); and Spiritual Warfare against real demonic powers (Eph 6:12).',
+      'Sacrament of Matrimony—the Latin Vulgate translates mega mysterion in Eph 5:32 as magnum sacramentum (“a great sacrament”), grounding marriage as an indissoluble sacrament of Christ and His Church (CCC 1616); Four Marks of the Church—especially Unity and Apostolicity built on Apostles and Prophets (Eph 2:20, 4:4–6); Grace & Good Works working in harmony—saved by grace specifically “created in Christ Jesus for the good works that God has prepared in advance” (Eph 2:8–10; CCC 2001); and Spiritual Warfare against real demonic powers (Eph 6:12).',
     inspirationalLines: [
       '“For by grace you have been saved through faith… we are his handiwork, created in Christ Jesus for the good works that God has prepared in advance.” (Eph 2:8, 10)',
       '“Put on the armor of God so that you may be able to stand firm against the tactics of the devil.” (Eph 6:11)',
@@ -590,9 +602,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '57-philippians',
     imageWikiTitle: 'Philippi',
     imageFallbackTitles: ['Via Egnatia', 'Macedonia (ancient kingdom)'],
-    imageTitle: 'Ancient Stone Basilica & Forum Ruins of Philippi, First Church Founded in Europe',
-    imageAttribution: 'UNESCO World Heritage Site of Philippi, Northern Greece',
-    imageMedium: 'Architecture',
+    imageTitle: 'The Midnight Earthquake Freeing Paul and Silas (Philippians 4:4; Acts 16:25–26)',
+    imageAttribution: 'As violent tremors crack the dungeon walls, chains snap open and heavy doors burst wide, Paul and Silas leap joyfully from shattered stocks into blazing light before the trembling jailer.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. Paul the Apostle (joined by Timothy, 1:1)',
     dateWritten: 'c. AD 61–62 (written from Roman imprisonment to Paul’s most cherished congregation)',
     quotation: {
@@ -647,9 +660,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '58-colossians',
     imageWikiTitle: 'Christ Pantocrator (Sinai)',
     imageFallbackTitles: ['Colossae', 'Christ Pantocrator'],
-    imageTitle: 'Christ Pantocrator (“Ruler of All,” 6th Century), Ancient Encaustic Panel Icon',
-    imageAttribution: 'Saint Catherine’s Monastery, Mount Sinai (Colossians 1 Christology)',
-    imageMedium: 'Painting',
+    imageTitle: 'Paul Entrusting the Letter to Tychicus and Onesimus (Colossians 4:7–9; 1:15–18)',
+    imageAttribution: 'In shadowed lamplight, the aged Apostle Paul hands a wax-sealed scroll to Tychicus as faithful Onesimus stands beside him—a quiet witness to reconciliation and Christ’s supremacy over all creation.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. Paul the Apostle (with Timothy, 1:1)',
     dateWritten: 'c. AD 60–62 (Prison Epistle written from Rome alongside Ephesians and Philemon)',
     quotation: {
@@ -676,7 +690,7 @@ export const NT_BOOKS: BibleGuideBook[] = [
       'Ch. 4: Persevering in prayer, speaking with grace seasoned with salt, and personal greetings'
     ],
     difficultPassages:
-      'Wait—what does Paul mean in Colossians 1:24 (“In my flesh I am filling up what is lacking in the afflictions of Christ on behalf of his body, the church”)? Surely nothing was lacking in the infinite value of Christ’s Cross! St. Thomas Aquinas and St. John Paul II (Salvifici Doloris) give the beloved Catholic answer: nothing is lacking in Christ’s objective *merit*, yet Christ mysteriously wills to *apply* His redemption through the loving, united suffering of His Mystical Body—inviting every Christian to “offer up” our sufferings in union with His Cross for the salvation of souls! Likewise, “firstborn of all creation” (1:15) means supreme Heir and Sovereign (like Ps 89:28), NOT “first creature”—proven by the very next verse: “in him were created ALL things.”',
+      'Wait—what does Paul mean in Colossians 1:24 (“In my flesh I am filling up what is lacking in the afflictions of Christ on behalf of his body, the church”)? Surely nothing was lacking in the infinite value of Christ’s Cross! St. Thomas Aquinas and St. John Paul II (Salvifici Doloris) give the beloved Catholic answer: nothing is lacking in Christ’s objective merit, yet Christ mysteriously wills to apply His redemption through the loving, united suffering of His Mystical Body—inviting every Christian to “offer up” our sufferings in union with His Cross for the salvation of souls! Likewise, “firstborn of all creation” (1:15) means supreme Heir and Sovereign (like Ps 89:28), NOT “first creature”—proven by the very next verse: “in him were created ALL things.”',
     catholicBeliefsAndDogmas:
       'Redemptive Suffering (“Offering It Up”)—joining our trials to Christ’s Passion for the Church (Col 1:24; CCC 618, 1505); Infant Baptism supported by Baptism as “the circumcision of Christ” entering the covenant (Col 2:11–12; CCC 1252); Full Divinity of Christ (“fullness of deity bodily,” Col 2:9); and Sunday Replacing the Jewish Sabbath as a “shadow of things to come” (Col 2:16–17; CCC 2175).',
     inspirationalLines: [
@@ -703,9 +717,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '59-1-thessalonians',
     imageWikiTitle: 'Arch of Galerius and Rotunda',
     imageFallbackTitles: ['Thessaloniki', 'Via Egnatia'],
-    imageTitle: 'The Historic Roman Rotunda & Arch of Ancient Thessalonica, Macedonia',
-    imageAttribution: 'UNESCO World Heritage Monument, Thessaloniki, Greece',
-    imageMedium: 'Architecture',
+    imageTitle: 'Watching in Hope as Sons of the Light (1 Thessalonians 5:1–8; 4:13–17)',
+    imageAttribution: 'Beneath a vaulted stone portico as sunrise breaks across the dark hills, Paul comforts grieving believers beside a glowing clay lamp, calling them to wait in hope for the coming day of the Lord.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. Paul the Apostle (joined by Silvanus/Silas and Timothy, 1:1)',
     dateWritten: 'c. AD 50–51 (written from Corinth — the oldest complete document of the New Testament!)',
     quotation: {
@@ -732,7 +747,7 @@ export const NT_BOOKS: BibleGuideBook[] = [
       'Ch. 5: Living alert as children of light; “Rejoice always, pray without ceasing, give thanks”'
     ],
     difficultPassages:
-      'Does 1 Thessalonians 4:17 (“caught up in the clouds to meet the Lord in the air”) teach a modern “Secret Rapture” seven years before the Tribulation? Not at all! That 19th-century theory misreads the Greek word apantesis (“to meet”): in antiquity, when an Emperor approached a city, loyal citizens rushed outside the gates to *meet* him and immediately *escort him back into the city*! Paul describes the single, public, trumpet-heralded Second Coming of Christ (just as the Catholic Church has taught for 2,000 years; CCC 673–677).',
+      'Does 1 Thessalonians 4:17 (“caught up in the clouds to meet the Lord in the air”) teach a modern “Secret Rapture” seven years before the Tribulation? Not at all! That 19th-century theory misreads the Greek word apantesis (“to meet”): in antiquity, when an Emperor approached a city, loyal citizens rushed outside the gates to meet him and immediately escort him back into the city! Paul describes the single, public, trumpet-heralded Second Coming of Christ (just as the Catholic Church has taught for 2,000 years; CCC 673–677).',
     catholicBeliefsAndDogmas:
       'Oral Sacred Tradition as the Word of God—“when you received the word of God from hearing us, you received not a human word but, as it truly is, the word of God” (1 Thess 2:13; CCC 81); Universal Call to Holiness & Chastity (1 Thess 4:3–8); Christian Hope in the Funeral Liturgy (1 Thess 4:13–18); and Contemplative Unceasing Prayer (1 Thess 5:17; CCC 2742).',
     inspirationalLines: [
@@ -759,9 +774,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '60-2-thessalonians',
     imageWikiTitle: 'White Tower of Thessaloniki',
     imageFallbackTitles: ['Thessaloniki', 'Byzantine walls of Thessaloniki'],
-    imageTitle: 'Historic Walls & Harbor Skyline of Ancient Thessalonica on the Thermaic Gulf',
-    imageAttribution: 'Thessaloniki, Macedonia, Greece (Historic Mediterranean Port)',
-    imageMedium: 'Architecture',
+    imageTitle: 'Laboring Night and Day as a Model of Steadfast Faith (2 Thessalonians 3:7–12; 2:15)',
+    imageAttribution: 'Wearing a leather apron beside rolled scrolls and flatbread in warm lamplight, Paul stitches coarse goat-hair tent cloth with a bone needle while two young apprentices watch and learn.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. Paul the Apostle (with Silvanus and Timothy, 1:1)',
     dateWritten: 'c. AD 51–52 (written from Corinth shortly after 1 Thessalonians)',
     quotation: {
@@ -814,9 +830,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '61-1-timothy',
     imageWikiTitle: 'Basilica of St. John',
     imageFallbackTitles: ['Ephesus', 'Saint Timothy'],
-    imageTitle: 'Ancient Marble Pillars & Sanctuary Ruins of Christian Ephesus (Where Timothy Served as Bishop)',
-    imageAttribution: 'Archaeological Basilica Ruins, Ephesus, Turkey',
-    imageMedium: 'Architecture',
+    imageTitle: 'The Laying On of Hands on Young Timothy (1 Timothy 4:12–14; 3:1–7)',
+    imageAttribution: 'Inside a quiet Ephesian house-church bathed in diagonal window light, aged Paul and three elders lay solemn hands on kneeling young Timothy’s bowed head in prayerful commissioning.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. Paul the Apostle (First of the three “Pastoral Epistles”)',
     dateWritten: 'c. AD 63–65 (between Paul’s first and second Roman imprisonments)',
     quotation: {
@@ -843,9 +860,9 @@ export const NT_BOOKS: BibleGuideBook[] = [
       'Ch. 5–6: Caring for consecrated widows and presbyters; “Love of money is the root of all evils” (6:10)'
     ],
     difficultPassages:
-      'Does 1 Timothy 2:5 (“There is one mediator between God and the human race, Christ Jesus”) forbid asking Mary and the saints to pray for us? Read the very four verses right above it (1 Tim 2:1–4)! Paul *commands* Christians to offer “supplications, prayers, petitions, and thanksgivings for everyone”—which is literally intercessory mediation! Christ alone is the unique Mediator of *redemption*, and in Him every member of His Body—on earth and alive in heaven—participates in subordinate intercessory prayer (CCC 970).',
+      'Does 1 Timothy 2:5 (“There is one mediator between God and the human race, Christ Jesus”) forbid asking Mary and the saints to pray for us? Read the very four verses right above it (1 Tim 2:1–4)! Paul commands Christians to offer “supplications, prayers, petitions, and thanksgivings for everyone”—which is literally intercessory mediation! Christ alone is the unique Mediator of redemption, and in Him every member of His Body—on earth and alive in heaven—participates in subordinate intercessory prayer (CCC 970).',
     catholicBeliefsAndDogmas:
-      'Authority & Infallibility of the Church—Scripture explicitly calls the *Church* (not private opinion) “the pillar and foundation of truth” (1 Tim 3:15; CCC 85–88); Sacrament of Holy Orders conferring objective grace through the laying on of hands (1 Tim 4:14, 5:22; CCC 1538); Threefold Ordained Hierarchy of Bishops (3:1), Presbyters/Priests (5:17), and Deacons (3:8); Universal Salvific Will of God (1 Tim 2:4); and Consecrated Vows of Widows (1 Tim 5:9–12).',
+      'Authority & Infallibility of the Church—Scripture explicitly calls the Church (not private opinion) “the pillar and foundation of truth” (1 Tim 3:15; CCC 85–88); Sacrament of Holy Orders conferring objective grace through the laying on of hands (1 Tim 4:14, 5:22; CCC 1538); Threefold Ordained Hierarchy of Bishops (3:1), Presbyters/Priests (5:17), and Deacons (3:8); Universal Salvific Will of God (1 Tim 2:4); and Consecrated Vows of Widows (1 Tim 5:9–12).',
     inspirationalLines: [
       '“Compete well for the faith. Lay hold of eternal life, to which you were called.” (1 Tim 6:12)',
       '“Let no one have contempt for your youth, but set an example for those who believe, in speech, conduct, love, faith, and purity.” (1 Tim 4:12)',
@@ -870,9 +887,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '62-2-timothy',
     imageWikiTitle: 'Mamertine Prison',
     imageFallbackTitles: ['Basilica of Saint Paul Outside the Walls', 'Paul the Apostle'],
-    imageTitle: 'The Ancient Subterranean Mamertine Prison (Tullianum) in Rome, Traditional Cell of Saints Peter & Paul',
-    imageAttribution: 'Roman Forum, Rome, Italy (Historic Early Christian Shrine)',
-    imageMedium: 'Architecture',
+    imageTitle: 'Paul’s Final Letter from the Dungeon: “I Have Fought the Good Fight” (2 Timothy 4:6–8, 13)',
+    imageAttribution: 'Chained in a dark Roman dungeon beneath a single high beam of light, aged Paul writes his farewell beside his cloak and codices as faithful Luke holds a clay oil lamp.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. Paul the Apostle (Paul’s final surviving letter, his spiritual last will and testament)',
     dateWritten: 'c. AD 66–67 (written from a Roman dungeon shortly before Paul’s beheading under Emperor Nero)',
     quotation: {
@@ -901,7 +919,7 @@ export const NT_BOOKS: BibleGuideBook[] = [
       'Ch. 4: “Proclaim the word… convenient or inconvenient”; “I have finished the race, kept the faith”'
     ],
     difficultPassages:
-      'Does 2 Timothy 3:16–17 (“All scripture is inspired by God and is useful… so that one who belongs to God may be competent, equipped for every good work”) prove “Scripture alone” (Sola Scriptura)? Look closely! Paul says Scripture is *useful* (Greek ophelimos, “profitable”), NOT “all you need by itself”—and in the exact same letter (1:13–14, 2:2) Paul explicitly commands Timothy to guard the *oral* Deposit of Faith handed down through Apostolic Tradition! Scripture + Tradition + Magisterium work together seamlessly.',
+      'Does 2 Timothy 3:16–17 (“All scripture is inspired by God and is useful… so that one who belongs to God may be competent, equipped for every good work”) prove “Scripture alone” (Sola Scriptura)? Look closely! Paul says Scripture is useful (Greek ophelimos, “profitable”), NOT “all you need by itself”—and in the exact same letter (1:13–14, 2:2) Paul explicitly commands Timothy to guard the oral Deposit of Faith handed down through Apostolic Tradition! Scripture + Tradition + Magisterium work together seamlessly.',
     catholicBeliefsAndDogmas:
       'Divine Inspiration of Sacred Scripture (2 Tim 3:16; CCC 105); Apostolic Succession across generations (2 Tim 2:2; CCC 77); Sacrament of Holy Orders conferring permanent grace (“Stir into flame the gift of God that you have through the imposition of my hands,” 2 Tim 1:6; CCC 1585); and Prayer for the Dead—St. Paul himself prays for his deceased friend Onesiphorus: “May the Lord grant him to find mercy from the Lord on that day!” (2 Tim 1:18; CCC 1032).',
     inspirationalLines: [
@@ -928,9 +946,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '63-titus',
     imageWikiTitle: 'Gortyn',
     imageFallbackTitles: ['Crete', 'Knossos'],
-    imageTitle: 'Ruins of the 6th-Century Basilica of Saint Titus at Ancient Gortyn, Crete',
-    imageAttribution: 'Gortyn Archaeological Site, Crete, Greece (Historic Diocese of St. Titus)',
-    imageMedium: 'Architecture',
+    imageTitle: 'Titus Appointing Presbyters in Crete (Titus 1:5–9; 2:11–14)',
+    imageAttribution: 'Framed by dark olive branches and terracotta amphorae in a Cretan stone courtyard, Titus holds Paul’s letter and clasps the forearm of an elder being commissioned as presbyter.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. Paul the Apostle (Third Pastoral Epistle)',
     dateWritten: 'c. AD 63–65 (written shortly after Paul and Titus evangelized Crete)',
     quotation: {
@@ -982,9 +1001,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '64-philemon',
     imageWikiTitle: 'Hierapolis',
     imageFallbackTitles: ['Laodicea on the Lycus', 'Colossae'],
-    imageTitle: 'Ancient Stone Colonade of the Lycus Valley (Region of Philemon’s House Church at Colossae)',
-    imageAttribution: 'Lycus Valley Archaeological Heritage Site, Asia Minor',
-    imageMedium: 'Architecture',
+    imageTitle: 'Philemon Welcoming Onesimus as a Beloved Brother (Philemon 1:15–17)',
+    imageAttribution: 'Stepping forward from Paul’s scroll in diagonal afternoon sunlight, dignified Philemon bows in mercy to embrace kneeling Onesimus as a brother in Christ while household witnesses look on.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. Paul the Apostle (written in his own hand, v. 19)',
     dateWritten: 'c. AD 60–62 (sent from Roman imprisonment alongside Colossians)',
     quotation: {
@@ -1037,9 +1057,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '65-hebrews',
     imageWikiTitle: 'San Vitale, Ravenna',
     imageFallbackTitles: ['Basilica of San Vitale', 'Melchizedek'],
-    imageTitle: 'Mosaic of Melchizedek Offering Bread & Wine (6th Century), Basilica of San Vitale',
-    imageAttribution: 'Basilica of San Vitale, Ravenna, Italy (UNESCO World Heritage Mosaic)',
-    imageMedium: 'Fresco & Mosaic',
+    imageTitle: 'Christ Our Great High Priest Entering the Sanctuary (Hebrews 4:14–16; 9:11–12)',
+    imageAttribution: 'Bearing faint nail scars upon his hands and clad in pure unbleached priestly linen, Jesus passes calmly through the parted crimson-gold veil beside rising incense smoke into golden heavenly light.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Anonymous inspired first-century master theologian within St. Paul’s circle (traditionally associated with Paul, Barnabas, Apollos, or Luke)',
     dateWritten: 'c. AD 64–69 (clearly written before Jerusalem’s Temple fell in AD 70, as present-tense Temple sacrifices still continue, 10:1–2)',
     quotation: {
@@ -1067,7 +1088,7 @@ export const NT_BOOKS: BibleGuideBook[] = [
       'Ch. 13: “We have an altar” (13:10), “Jesus Christ is the same yesterday, today, and forever,” obeying Church leaders (13:17)'
     ],
     difficultPassages:
-      'Does Hebrews 10:10–12 (Christ offered “one sacrifice for sins… once for all”) contradict the Catholic Mass as a sacrifice? Not in the slightest! Catholic dogma (Council of Trent; CCC 1367) vigorously affirms Christ died ONCE and is NEVER re-sacrificed or killed again! Read Hebrews 7:24–25 and 8:3: Jesus lives forever as an active *eternal High Priest* continually presenting that ONE Calvary offering before the Father in heaven—and in the Mass (note Heb 13:10, “We have an altar!”), earth joins that single eternal heavenly offering!',
+      'Does Hebrews 10:10–12 (Christ offered “one sacrifice for sins… once for all”) contradict the Catholic Mass as a sacrifice? Not in the slightest! Catholic dogma (Council of Trent; CCC 1367) vigorously affirms Christ died ONCE and is NEVER re-sacrificed or killed again! Read Hebrews 7:24–25 and 8:3: Jesus lives forever as an active eternal High Priest continually presenting that ONE Calvary offering before the Father in heaven—and in the Mass (note Heb 13:10, “We have an altar!”), earth joins that single eternal heavenly offering!',
     catholicBeliefsAndDogmas:
       'The Sacrifice of the Mass & Eternal Priesthood of Christ—Christ is Priest forever in Melchizedek’s order of bread and wine (Heb 5–8) and “we have an altar” (Heb 13:10; CCC 1362–1372); Communion of Saints—“so great a cloud of witnesses” and “spirits of the just made perfect” surrounding us in worship (Heb 12:1, 22–24; CCC 957); Sacramental Mediation & Obedience to Bishops (“Obey your leaders and defer to them, for they keep watch over you,” Heb 13:17); and Hospitality to strangers (“entertained angels unawares,” Heb 13:2).',
     inspirationalLines: [
@@ -1094,9 +1115,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '66-james',
     imageWikiTitle: 'Cathedral of St. James, Jerusalem',
     imageFallbackTitles: ['James, brother of Jesus', 'Epistle of James'],
-    imageTitle: 'Historic Sanctuary of Saint James in the Old City of Jerusalem',
-    imageAttribution: 'Armenian Quarter, Old City of Jerusalem, Holy Land',
-    imageMedium: 'Architecture',
+    imageTitle: 'Faith Without Works Is Dead: Caring for the Widow and Orphan (James 2:14–17; 1:27)',
+    imageAttribution: 'In a shadowed Jerusalem stone doorway pierced by morning sunlight, a husband wraps a warm cloak around a shivering orphan while his wife gives bread and warm broth to a weary widow.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. James “the Just,” kinsman of the Lord and first Bishop of Jerusalem (martyred AD 62)',
     dateWritten: 'c. AD 48–62 (one of the earliest New Testament letters, addressed to “the twelve tribes in the dispersion”)',
     quotation: {
@@ -1123,7 +1145,7 @@ export const NT_BOOKS: BibleGuideBook[] = [
       'Ch. 5: Warning to oppressive rich; Anointing of the Sick by presbyters and Confession of sins (5:14–16)'
     ],
     difficultPassages:
-      'Martin Luther famously struggled with James (calling it an “epistle of straw”) because James 2:24 is the ONLY verse in the entire Bible containing the phrase “faith alone”—and it explicitly *rejects* it (“not by faith alone”)! Catholic exegesis effortlessly reconciles Paul and James: Paul rejects trying to earn initial justification by Mosaic Law works (Rom 3:28), while James rejects dead intellectual belief devoid of love (Jas 2:19—even demons “believe”!). Both Apostles agree 100%: we are justified by living “faith working through love” (Gal 5:6).',
+      'Martin Luther famously struggled with James (calling it an “epistle of straw”) because James 2:24 is the ONLY verse in the entire Bible containing the phrase “faith alone”—and it explicitly rejects it (“not by faith alone”)! Catholic exegesis effortlessly reconciles Paul and James: Paul rejects trying to earn initial justification by Mosaic Law works (Rom 3:28), while James rejects dead intellectual belief devoid of love (Jas 2:19—even demons “believe”!). Both Apostles agree 100%: we are justified by living “faith working through love” (Gal 5:6).',
     catholicBeliefsAndDogmas:
       'Sacrament of Anointing of the Sick—“Is anyone among you sick? He should summon the presbyters (priests) of the church, and they should pray over him and anoint him with oil in the name of the Lord… if he has committed any sins, he will be forgiven” (Jas 5:14–15; Council of Trent; CCC 1510); Justification by Faith AND Works of Charity (Jas 2:14–26; CCC 1993); Oral Confession of Sins (“Confess your sins to one another,” Jas 5:16); and Intercessory Prayer of the Righteous (“The fervent prayer of a righteous person is very powerful,” Jas 5:16).',
     inspirationalLines: [
@@ -1150,9 +1172,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '67-1-peter',
     imageWikiTitle: 'St. Peter\'s Basilica',
     imageFallbackTitles: ['Saint Peter\'s tomb', 'Statue of Saint Peter'],
-    imageTitle: 'Saint Peter’s Basilica Rising Above the Tomb of the Prince of the Apostles, Vatican City',
-    imageAttribution: 'Vatican City, Rome (Historic Basilica Architecture)',
-    imageMedium: 'Architecture',
+    imageTitle: 'Shepherd the Flock of God: St. Peter Writing from Rome (1 Peter 5:1–4; 1:6–9)',
+    imageAttribution: 'Beneath the warm flame of a terracotta oil lamp in a Roman stone room, aged Apostle Peter rests his weathered hands upon a parchment scroll while Silvanus writes and Mark holds a second scroll.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. Peter the Apostle, Bishop of Rome (assisted by Silvanus/Silas, 5:12)',
     dateWritten: 'c. AD 62–64 (written from Rome—cryptically named “Babylon,” 5:13—just before Nero’s persecution)',
     quotation: {
@@ -1205,9 +1228,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '68-2-peter',
     imageWikiTitle: 'Transfiguration (Raphael)',
     imageFallbackTitles: ['Mount Tabor', 'Church of the Transfiguration'],
-    imageTitle: 'The Transfiguration (1516–1520), Oil on Panel by Raphael (Eyewitnessed by Peter in 2 Pet 1:16–18)',
-    imageAttribution: 'Pinacoteca Vaticana, Vatican Museums, Vatican City',
-    imageMedium: 'Painting',
+    imageTitle: 'The Transfiguration on the Holy Mountain (2 Peter 1:16–19)',
+    imageAttribution: 'Radiant in dazzling white garments above the rocky summit, Jesus stands between Moses and Elijah as Peter, James, and John fall back in awe amid swirling night clouds.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. Peter the Apostle (his farewell testament shortly before martyrdom in Rome)',
     dateWritten: 'c. AD 65–68 (or completed by his close Petrine school shortly thereafter)',
     quotation: {
@@ -1260,9 +1284,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageWikiTitle: 'John the Evangelist',
     imageFallbackTitles: ['Last Supper (Leonardo da Vinci)', 'First Epistle of John'],
     imageLocalFallback: '/public/images/sacred-art/leonardo_last_supper.jpg',
-    imageTitle: 'The Beloved Disciple Resting Near Christ (Detail of Leonardo’s Last Supper, c. 1498)',
-    imageAttribution: 'Santa Maria delle Grazie, Milan, Italy (UNESCO World Heritage Mural)',
-    imageMedium: 'Fresco & Mosaic',
+    imageTitle: '“God Is Love”: Aged St. John Teaching in Ephesus (1 John 4:7–12; 1:1–5)',
+    imageAttribution: 'In warm Ephesian lamplight, ancient white-haired Apostle John rests his thin weathered hands tenderly over the clasped hands of young disciples kneeling to hear his message of abiding charity.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. John the Apostle, the Beloved Disciple in his serene old age at Ephesus',
     dateWritten: 'c. AD 90–100 (written to Asian churches combatting early Docetist/Gnostic denials of the Incarnation)',
     quotation: {
@@ -1270,7 +1295,7 @@ export const NT_BOOKS: BibleGuideBook[] = [
       reference: '1 John 4:7–8'
     },
     summary:
-      'Simple as crystal yet deep as the ocean, 1 John is the Beloved Disciple’s pastoral masterpiece against early heretics (Docetists) who claimed Jesus only *seemed* to have a real physical body and claimed spiritual enlightenment excused them from moral obedience and loving their brothers. Opening with tactile eyewitness testimony—“what we have heard, what we have seen with our eyes, what we looked upon and touched with our hands” (1:1)—John weaves three spiraling tests of authentic Christian communion: Truth (confessing Jesus Christ truly came in the flesh), Righteousness (walking in the light and confessing our sins), and Love (laying down our lives for one another, because “God is love,” 4:8, 16).',
+      'Simple as crystal yet deep as the ocean, 1 John is the Beloved Disciple’s pastoral masterpiece against early heretics (Docetists) who claimed Jesus only seemed to have a real physical body and claimed spiritual enlightenment excused them from moral obedience and loving their brothers. Opening with tactile eyewitness testimony—“what we have heard, what we have seen with our eyes, what we looked upon and touched with our hands” (1:1)—John weaves three spiraling tests of authentic Christian communion: Truth (confessing Jesus Christ truly came in the flesh), Righteousness (walking in the light and confessing our sins), and Love (laying down our lives for one another, because “God is love,” 4:8, 16).',
     mainMessage:
       '“God is love”: whoever claims to love the invisible God while hating a visible brother is a liar—real communion with Christ shines through orthodox faith in the Incarnation, moral purity, and concrete charity.',
     pointsToJesus:
@@ -1289,7 +1314,7 @@ export const NT_BOOKS: BibleGuideBook[] = [
       'Ch. 5: Victory of faith, “Water and blood,” and Mortal vs. Venial Sin (“deadly sin” vs. “not deadly,” 5:16–17)'
     ],
     difficultPassages:
-      'Why does 1 John 3:9 say “No one who is begotten by God commits sin,” when 1 John 1:8 says “If we say ‘We are without sin,’ we deceive ourselves”? The Greek verb tense resolves this instantly! 1 John 1:8 refers to committing *acts* of sin (aorist), whereas 3:9 uses the continuous present tense (“does not *keep on living* in habitual, unrepentant mortal sin”). Then 5:16–17 confirms the exact Catholic distinction between *mortal* sin (“deadly sin,” destroying divine life) and *venial* sin (“not deadly,” wounding but not killing charity)!',
+      'Why does 1 John 3:9 say “No one who is begotten by God commits sin,” when 1 John 1:8 says “If we say ‘We are without sin,’ we deceive ourselves”? The Greek verb tense resolves this instantly! 1 John 1:8 refers to committing acts of sin (aorist), whereas 3:9 uses the continuous present tense (“does not keep on living in habitual, unrepentant mortal sin”). Then 5:16–17 confirms the exact Catholic distinction between mortal sin (“deadly sin,” destroying divine life) and venial sin (“not deadly,” wounding but not killing charity)!',
     catholicBeliefsAndDogmas:
       'Distinction Between Mortal & Venial Sin—1 John 5:16–17 explicitly defines “sin that is deadly” vs. “sin that is not deadly” (CCC 1854); the Beatific Vision (“we shall see him as he is,” 1 Jn 3:2; CCC 1028); Confession of Sins (1 Jn 1:9); the Church’s Visible Apostolic Unity (“They went out from us, but they were not really of our number,” 1 Jn 2:19); and “God Is Love” (Pope Benedict XVI’s landmark encyclical Deus Caritas Est).',
     inspirationalLines: [
@@ -1316,9 +1341,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '70-2-john',
     imageWikiTitle: 'Ephesus',
     imageFallbackTitles: ['Basilica of St. John', 'Second Epistle of John'],
-    imageTitle: 'The Ancient Marble Street of Ephesus, Home of “The Presbyter” St. John',
-    imageAttribution: 'Archaeological Site of Ephesus, Turkey (Johannine Church Heartland)',
-    imageMedium: 'Architecture',
+    imageTitle: 'Walking in Truth and Love: The Elect Lady and Her Children (2 John 1:1–6)',
+    imageAttribution: 'Gathered around an oak table by bronze oil lamp, a dignified Christian matron reads the unrolled letter of the Elder aloud to her attentive children, calling them to walk faithfully in truth and love.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. John (“The Presbyter / Elder” — venerable title of the last surviving Apostle)',
     dateWritten: 'c. AD 90–100 (written from Ephesus on a single sheet of papyrus)',
     quotation: {
@@ -1370,9 +1396,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '71-3-john',
     imageWikiTitle: 'Priene',
     imageFallbackTitles: ['Miletus', 'Third Epistle of John'],
-    imageTitle: 'Ancient Coastal Polis Ruins of Western Asia Minor (Mission Circuit of Johannine Churches)',
-    imageAttribution: 'Ionian Archaeological Heritage Site, Turkey',
-    imageMedium: 'Architecture',
+    imageTitle: 'Beloved Gaius Showing Hospitality to Traveling Missionaries (3 John 1:5–8)',
+    imageAttribution: 'In golden lamplight at his stone doorway, joyful Gaius welcomes two dusty young traveling messengers with warm flatbread, a linen towel, and a foot-washing basin—a living portrait of Christian hospitality.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. John (“The Presbyter / Elder”)',
     dateWritten: 'c. AD 90–100 (written from Ephesus on a single sheet of papyrus)',
     quotation: {
@@ -1380,7 +1407,7 @@ export const NT_BOOKS: BibleGuideBook[] = [
       reference: '3 John 1:4, 11'
     },
     summary:
-      'If 2 John warns against welcoming *false* preachers, its companion 3 John celebrates welcoming *true* Catholic missionaries! Addressed personally to beloved layman Gaius, this brief fourteen-verse gem paints a vivid three-person portrait inside an early parish: (1) generous **Gaius**, praised for opening his home and wallet to traveling evangelists so that he becomes a “co-worker in the truth” (v. 8); (2) arrogant **Diotrephes**, a power-hungry local leader “who loves to dominate,” gossips maliciously against St. John’s apostolic authority, refuses to welcome missionaries, and expels faithful parishioners who do; and (3) upright **Demetrius**, attested by everyone and by the truth itself.',
+      'If 2 John warns against welcoming false preachers, its companion 3 John celebrates welcoming true Catholic missionaries! Addressed personally to beloved layman Gaius, this brief fourteen-verse gem paints a vivid three-person portrait inside an early parish: (1) generous Gaius, praised for opening his home and wallet to traveling evangelists so that he becomes a “co-worker in the truth” (v. 8); (2) arrogant Diotrephes, a power-hungry local leader “who loves to dominate,” gossips maliciously against St. John’s apostolic authority, refuses to welcome missionaries, and expels faithful parishioners who do; and (3) upright Demetrius, attested by everyone and by the truth itself.',
     mainMessage:
       'Humble hospitality makes every lay believer a true “co-worker in the truth,” whereas ego-driven clericalism or rebellion against Apostolic authority wounds the Body of Christ.',
     pointsToJesus:
@@ -1425,9 +1452,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '72-jude',
     imageWikiTitle: 'Saint Jude Thaddeus',
     imageFallbackTitles: ['Archangel Michael', 'Epistle of Jude'],
-    imageTitle: 'Saint Jude Thaddeus, Classical Baroque Sacred Portrait (Patron of Courageous Faith)',
-    imageAttribution: 'Historic European Museum Sacred Art Collection (Public Domain)',
-    imageMedium: 'Painting',
+    imageTitle: 'Contend for the Faith Once Delivered (Jude 1:3, 20–25)',
+    imageAttribution: 'Holding his scroll beneath storm clouds parted by moonlight, Jude lifts a burning clay oil lamp high beside braced faithful believers, urging them to persevere steadfastly in the apostolic faith.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. Jude (Judas), “brother of James” and kinsman of the Lord (traditionally identified with Apostle St. Jude Thaddeus)',
     dateWritten: 'c. AD 65–80 (sharing striking parallels with 2 Peter 2)',
     quotation: {
@@ -1454,7 +1482,7 @@ export const NT_BOOKS: BibleGuideBook[] = [
       'vv. 24–25: Sublime Closing Doxology to the only God our Savior through Jesus Christ'
     ],
     difficultPassages:
-      'Why does Jude cite non-canonical Jewish traditions—Archangel Michael disputing with Satan over Moses’ body (v. 9, from the Assumption of Moses) and a prophecy of Enoch (vv. 14–15, from 1 Enoch)? Catholic exegesis clarifies that quoting a true historical or theological statement from an outside source (just as St. Paul quoted pagan Greek poets in Acts 17:28 and Titus 1:12!) affirms the truth of *that specific point*, without making the entire outside book inspired Scripture. Notably, Jude 9 also shows how God honored Moses’ sacred relics!',
+      'Why does Jude cite non-canonical Jewish traditions—Archangel Michael disputing with Satan over Moses’ body (v. 9, from the Assumption of Moses) and a prophecy of Enoch (vv. 14–15, from 1 Enoch)? Catholic exegesis clarifies that quoting a true historical or theological statement from an outside source (just as St. Paul quoted pagan Greek poets in Acts 17:28 and Titus 1:12!) affirms the truth of that specific point, without making the entire outside book inspired Scripture. Notably, Jude 9 also shows how God honored Moses’ sacred relics!',
     catholicBeliefsAndDogmas:
       'Closure & Unchangeability of Public Revelation (Deposit of Faith)—“the faith once for all handed down (traditioned) to the saints” cannot be reinvented by modern trends (Jude 3; CCC 66, 84); Sin of Schism against God-given priesthood (“perished in the rebellion of Korah,” Jude 11); Veneration of Archangel Michael & Reverence for Sacred Bodies/Relics (Jude 9); and Grace Never Permits Sin (Jude 4).',
     inspirationalLines: [
@@ -1481,9 +1509,10 @@ export const NT_BOOKS: BibleGuideBook[] = [
     imageSlug: '73-revelation',
     imageWikiTitle: 'Ghent Altarpiece',
     imageFallbackTitles: ['Cave of the Apocalypse', 'Patmos'],
-    imageTitle: 'Adoration of the Mystic Lamb (Ghent Altarpiece, 1432), by Hubert & Jan van Eyck',
-    imageAttribution: 'Saint Bavo’s Cathedral, Ghent, Belgium (Supreme Masterpiece of Revelation)',
-    imageMedium: 'Painting',
+    imageTitle: 'The Vision of the Heavenly Jerusalem — Revelation 21:1–4, 10–23',
+    imageAttribution: 'From a rugged mountaintop, John and an angel holding a golden measuring rod behold the foursquare golden city with pearly gates, jeweled foundations, and the river of life.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'St. John the Apostle (exiled on the island of Patmos “because of God’s word,” Rev 1:9)',
     dateWritten: 'c. AD 95 (during Emperor Domitian’s persecution; some date parts earlier c. AD 68–70)',
     quotation: {

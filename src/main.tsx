@@ -1,3 +1,4 @@
+import {useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {registerSW} from 'virtual:pwa-register';
 import App from './App.tsx';
@@ -7,6 +8,11 @@ import {CatholicBibleGuideView} from './components/CatholicBibleGuideView.tsx';
 import './index.css';
 import {installGlobalCurvedQuotes} from './utils/smartQuotes';
 import {installAutoHideScrollbar} from './utils/autoHideScrollbar';
+import {
+  SANCTUM_NAVIGATE_EVENT,
+  resolveSanctumTopRoute,
+  type SanctumTopRoute,
+} from './utils/sanctumNavigation';
 
 if (typeof window !== 'undefined') {
   (window as any).gm_authFailure = () => {
@@ -74,22 +80,41 @@ if (typeof window !== 'undefined') {
 }
 
 const rootEl = document.getElementById('root')!;
-const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
-const isTitleConverterRoute = /^\/(title-converter|uppercase|case-converter)\/?$/i.test(pathname);
-const isKoineGreekRoute = /^\/(koine-greek|greek|biblical-greek)\/?$/i.test(pathname);
-const isCatholicBibleGuideRoute = /^\/(catholic-bible-guide|bible-guide|catholic-bible-guide-pdf)\/?$/i.test(pathname);
 
-if (isTitleConverterRoute) {
-  createRoot(rootEl).render(<TitleConverterView />);
-} else if (isKoineGreekRoute) {
-  createRoot(rootEl).render(<KoineGreekStudyView />);
-} else if (isCatholicBibleGuideRoute) {
-  createRoot(rootEl).render(<CatholicBibleGuideView />);
-} else {
-  installGlobalCurvedQuotes(rootEl);
-  installAutoHideScrollbar();
-  createRoot(rootEl).render(<App />);
+function RootRouter() {
+  const [route, setRoute] = useState<SanctumTopRoute>(() => resolveSanctumTopRoute());
+  const appEnhancementsInstalledRef = useRef(false);
+
+  useEffect(() => {
+    const syncRoute = () => {
+      setRoute(resolveSanctumTopRoute());
+    };
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener(SANCTUM_NAVIGATE_EVENT, syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener(SANCTUM_NAVIGATE_EVENT, syncRoute);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (route === 'app' && !appEnhancementsInstalledRef.current) {
+      appEnhancementsInstalledRef.current = true;
+      installGlobalCurvedQuotes(rootEl);
+      installAutoHideScrollbar();
+    }
+  }, [route]);
+
+  if (route === 'title-converter') {
+    return <TitleConverterView />;
+  }
+  if (route === 'koine-greek') {
+    return <KoineGreekStudyView />;
+  }
+  if (route === 'catholic-bible-guide') {
+    return <CatholicBibleGuideView />;
+  }
+  return <App />;
 }
 
-
-
+createRoot(rootEl).render(<RootRouter />);

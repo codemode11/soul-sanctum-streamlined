@@ -106,11 +106,20 @@ function drawImageContain(doc, imgPath, x, y, boxW, boxH, border = true) {
   doc.rect(x, y, boxW, boxH).fill('#F3F1EC');
   if (fs.existsSync(imgPath)) {
     try {
-      doc.image(imgPath, x + 2, y + 2, {
-        fit: [boxW - 4, boxH - 4],
+      const innerX = x + 2;
+      const innerY = y + 2;
+      const innerW = boxW - 4;
+      const innerH = boxH - 4;
+      doc.save();
+      doc.rect(innerX, innerY, innerW, innerH).clip();
+      const opened = doc.openImage(imgPath);
+      const isPortrait = opened.height > opened.width * 1.05;
+      doc.image(opened, innerX, innerY, {
+        cover: [innerW, innerH],
         align: 'center',
-        valign: 'center',
+        valign: isPortrait ? 'top' : 'center',
       });
+      doc.restore();
     } catch (err) {
       console.warn(`Image embed warning (${imgPath}):`, err.message);
     }
@@ -189,11 +198,11 @@ function drawFittedParagraph(
 
 function drawSectionLabel(doc, label, x, y, color = C.crimson) {
   doc
-    .font('narrowBold')
-    .fontSize(8.2)
+    .font('serifBold')
+    .fontSize(9.8)
     .fillColor(color)
-    .text(label.toUpperCase(), x, y, { characterSpacing: 0.9, lineBreak: false });
-  return y + 11.5;
+    .text(label.toUpperCase(), x, y, { characterSpacing: 0.5, lineBreak: false });
+  return y + 13;
 }
 
 function drawStandardFooter(doc, pageNum, centerNote) {
@@ -244,70 +253,42 @@ function drawBookTimelineFooter(doc, book, isSecondPage, pageNum) {
   const era = getSalvationEra(book.timelinePeriod);
 
   doc.save();
-  // Era-tinted timeline strip with color-coded hairline border
+  // Pure white timeline strip with solid colored double outline only
   doc
-    .lineWidth(0.85)
+    .lineWidth(1.0)
     .rect(MARGIN_X, bandY, CONTENT_W, bandH)
-    .fillAndStroke(era.tint, era.borderColor);
+    .fillAndStroke('#FFFFFF', era.borderColor);
+  doc
+    .lineWidth(0.55)
+    .rect(MARGIN_X + 2.2, bandY + 2.2, CONTENT_W - 4.4, bandH - 4.4)
+    .stroke(era.borderColor);
 
-  // Left color swatch bar marking the active Salvation History period color
-  if (era.color === '#FFFFFF') {
-    doc
-      .lineWidth(0.8)
-      .rect(MARGIN_X, bandY, 5.5, bandH)
-      .fillAndStroke('#FFFFFF', era.borderColor);
-  } else {
-    doc.rect(MARGIN_X, bandY, 5.5, bandH).fill(era.color);
-  }
-
-  // 12-Period Color-Coded Segmented Timeline Bar across the top of the footer
-  const railX = MARGIN_X + 12;
-  const railW = CONTENT_W - 22;
-  const railY = bandY + 6;
-  const segGap = 2;
+  // 12-Period Solid Color-Coded Segmented Timeline Bar (lowered baseline, taller current period, no center circle)
+  const railX = MARGIN_X + 10;
+  const railW = CONTENT_W - 20;
+  const segGap = 2.5;
   const segW = (railW - segGap * 11) / 12;
-  const segH = 4.8;
+  const segH = 4.6;
+  const currentSegH = 9.2;
+  const baseY = bandY + 14.4;
 
   SALVATION_HISTORY_ERAS.forEach((pEra, idx) => {
     const sx = railX + idx * (segW + segGap);
     const isCurrent = pEra.period === book.timelinePeriod;
-    const isPast = pEra.period < book.timelinePeriod;
-    const isWhiteEra = pEra.color === '#FFFFFF';
-    const h = isCurrent ? segH + 1.2 : segH;
-    doc.save();
-    if (isWhiteEra) {
-      doc.fillOpacity(1);
-      doc.strokeOpacity(isCurrent ? 1 : isPast ? 0.8 : 0.45);
-      doc
-        .lineWidth(isCurrent ? 1.0 : 0.65)
-        .rect(sx, railY, segW, h)
-        .fillAndStroke('#FFFFFF', pEra.borderColor);
-    } else {
-      doc.fillOpacity(isCurrent ? 1 : isPast ? 0.72 : 0.28);
-      doc.rect(sx, railY, segW, h).fill(pEra.color);
-      if (pEra.period === 9 && isCurrent) {
-        doc
-          .lineWidth(0.55)
-          .rect(sx, railY, segW, h)
-          .stroke(pEra.borderColor);
-      }
-    }
-    doc.restore();
-    if (isCurrent) {
-      // Crisp active cursor ring centered on the current era's colored bar
-      doc
-        .lineWidth(1.1)
-        .circle(sx + segW / 2, railY + h / 2, 3.6)
-        .fillAndStroke(pEra.color, isWhiteEra || pEra.period === 9 ? pEra.borderColor : C.white);
-    }
+    const h = isCurrent ? currentSegH : segH;
+    const sy = baseY - h;
+    doc
+      .lineWidth(isCurrent ? 1.2 : 0.65)
+      .rect(sx, sy, segW, h)
+      .fillAndStroke(pEra.color, pEra.borderColor);
   });
 
-  // Timeline details line with active era color badge
-  const textY = bandY + 15.5;
+  // Timeline details line with solid color-coded period badge
+  const textY = bandY + 17.5;
   const badgeText = `PERIOD ${book.timelinePeriod}/12`;
   const badgeW = 54;
   doc
-    .lineWidth(0.75)
+    .lineWidth(0.9)
     .rect(railX, textY - 1, badgeW, 10.5)
     .fillAndStroke(era.color, era.borderColor);
   doc
@@ -327,7 +308,7 @@ function drawBookTimelineFooter(doc, book, isSecondPage, pageNum) {
   doc
     .font('narrowBold')
     .fontSize(7.4)
-    .fillColor(era.textColor)
+    .fillColor(C.ink)
     .text(sanitizeText(leftLabel), railX + badgeW + 6, textY + 0.5, {
       width: railW - badgeW - 68,
       lineBreak: false,
@@ -344,13 +325,13 @@ function drawBookTimelineFooter(doc, book, isSecondPage, pageNum) {
     });
 
   // Event / Next Book flow line
-  const eventY = bandY + 28.5;
+  const eventY = bandY + 29.5;
   const flowText = isSecondPage
     ? `Next on Timeline: ${book.timelineTransition}`
     : `${book.name} (${book.timelineDate}): ${book.timelineEvent}  —  continues p. ${pageNum + 1} →`;
 
   doc
-    .font('serifItalic')
+    .font('serif')
     .fontSize(7.7)
     .fillColor(C.inkSoft)
     .text(sanitizeText(flowText), railX, eventY, {
@@ -441,14 +422,24 @@ function renderCoverPage(doc) {
   );
 
   doc
-    .font('serifItalic')
-    .fontSize(8.2)
+    .font('serifBold')
+    .fontSize(9.2)
+    .fillColor(C.ink)
+    .text(
+      'Jesus Expounding the Scriptures at Emmaus (Luke 24:25–27)',
+      imgX,
+      imgY + imgH + 6,
+      { width: imgW, align: 'center' }
+    );
+  doc
+    .font('serif')
+    .fontSize(7.9)
     .fillColor(C.muted)
     .text(
-      'Frontispiece: Disputation of the Holy Sacrament (La Disputa, 1509–1510), Fresco by Raphael — Stanza della Segnatura, Vatican Museums',
+      'The risen Christ points with his scarred hand across the scrolls of Moses and the Prophets as Cleopas and his companion listen with burning hearts along the road to Emmaus.',
       imgX,
-      imgY + imgH + 7,
-      { width: imgW, align: 'center' }
+      imgY + imgH + 19,
+      { width: imgW, align: 'center', lineGap: 1.2 }
     );
 
   // Curatorial dossier band
@@ -718,7 +709,7 @@ function renderTocPages(doc) {
   const rightGuide = [
     '• Points to Jesus & New Testament Use: Typology, prophecy, and how Christ and the Apostles cite and fulfill the book.',
     '• Difficult Passages & Catholic Exegesis: Honest, faithful Catholic answers to challenging verses using the Fathers and Catechism.',
-    '• Catholic Beliefs & Dogmas Supported: Exact Scriptural foundations for the Eucharist, Papacy, Marian dogmas, Sacraments, and Purgatory.',
+    '• Catholic Beliefs, Sacraments, and Dogmas Supported: Exact Scriptural foundations for the Eucharist, Papacy, Marian dogmas, Sacraments, and Purgatory.',
     '• Continuous Genesis→Revelation Timeline: Running along the foot of every single book page, linking salvation history page by page.',
   ];
 
@@ -803,15 +794,21 @@ function renderCanonHistoryPages(doc) {
       plateH,
       true
     );
-    const capStr = sanitizeText(
-      `${sec.imageMedium}: ${sec.imageTitle} — ${sec.imageAttribution}`
-    );
-    doc.font('serifItalic').fontSize(7.8).fillColor(C.muted);
-    const capH = doc.heightOfString(capStr, { width: CONTENT_W });
-    doc.text(capStr, MARGIN_X, plateY + plateH + 4, {
+    const capTitle = sanitizeText(sec.imageTitle);
+    const capBody = sanitizeText(sec.imageAttribution);
+    doc.font('serifBold').fontSize(8.2).fillColor(C.ink);
+    const capTitleH = doc.heightOfString(capTitle, { width: CONTENT_W });
+    doc.text(capTitle, MARGIN_X, plateY + plateH + 4, {
       width: CONTENT_W,
       align: 'center',
     });
+    doc.font('serif').fontSize(7.6).fillColor(C.muted);
+    const capBodyH = doc.heightOfString(capBody, { width: CONTENT_W });
+    doc.text(capBody, MARGIN_X, plateY + plateH + 5 + capTitleH, {
+      width: CONTENT_W,
+      align: 'center',
+    });
+    const capH = capTitleH + capBodyH + 2;
 
     // Body prose paragraphs
     let curY = plateY + plateH + capH + 12;
@@ -830,26 +827,23 @@ function renderCanonHistoryPages(doc) {
       curY += h + 8;
     }
 
-    // Archival Key Fact callout
-    const factY = idx === 3 ? 530 : Math.max(curY + 4, 646);
-    const factH = idx === 3 ? 58 : 78;
-    doc
-      .rect(MARGIN_X, factY, CONTENT_W, factH)
-      .fillAndStroke(C.panelWarm, C.crimsonBorder);
+    // Historical Archive Note (plain unboxed prose, no container)
+    const factY = idx === 3 ? 532 : Math.max(curY + 6, 646);
+    const factH = idx === 3 ? 62 : 76;
     doc
       .font('narrowBold')
       .fontSize(7.8)
       .fillColor(C.crimson)
-      .text('HISTORICAL ARCHIVE NOTE', MARGIN_X + 12, factY + 8, {
+      .text('HISTORICAL ARCHIVE NOTE', MARGIN_X, factY, {
         characterSpacing: 0.9,
       });
     drawFittedParagraph(
       doc,
       sec.keyFact,
-      MARGIN_X + 12,
-      factY + 20,
-      CONTENT_W - 24,
-      factH - 26,
+      MARGIN_X,
+      factY + 12,
+      CONTENT_W,
+      factH - 14,
       {
         font: 'serifItalic',
         startSize: 9.0,
@@ -951,127 +945,136 @@ function renderMasterTimelinePages(doc) {
       .strokeColor(C.gold)
       .stroke();
 
-    // Compact 12-Color Salvation History Legend Bar
+    // Compact 12-Period Solid Color-Coded Legend Bar
     const legY = 98;
-    const legGap = 2;
+    const legGap = 3;
     const legW = (CONTENT_W - legGap * 11) / 12;
-    SALVATION_HISTORY_ERAS.forEach((pEra, i) => {
+    SALVATION_HISTORY_ERAS.forEach((pEra) => {
+      const i = pEra.period - 1;
       const lx = MARGIN_X + i * (legW + legGap);
+      const onThisPage = half.eras.some((e) => e.period === pEra.period);
       doc
-        .lineWidth(0.75)
-        .rect(lx, legY, legW, 8.5)
+        .lineWidth(onThisPage ? 1.3 : 0.8)
+        .rect(lx, legY, legW, 10)
         .fillAndStroke(pEra.color, pEra.borderColor);
       doc
         .font('sansBold')
-        .fontSize(5.9)
+        .fontSize(6.2)
         .fillColor(pEra.onColor)
-        .text(String(pEra.period), lx, legY + 1.3, {
+        .text(String(pEra.period).padStart(2, '0'), lx, legY + 1.8, {
           width: legW,
           align: 'center',
           lineBreak: false,
         });
     });
 
-    // Vertical color-coded timeline spine
+    // Vertical timeline spine (color-coded numbered medallions)
     const spineX = MARGIN_X + 22;
-    const startY = 118;
+    const startY = 120;
     const cardH = 94;
     const gap = 10;
 
     half.eras.forEach((era, idx) => {
       const cy = startY + idx * (cardH + gap);
-      const isWhiteEra = era.color === '#FFFFFF';
 
-      // Color-coded spine connector to next era
+      // Spine connector line in era's outline color
       if (idx < half.eras.length - 1) {
         doc
           .moveTo(spineX, cy + 28)
           .lineTo(spineX, cy + cardH + gap + 28)
-          .lineWidth(2.4)
+          .lineWidth(1.5)
           .strokeColor(era.borderColor)
           .stroke();
       }
 
-      // Color-coded numbered medallion on spine
+      // Color-coded numbered medallion with crisp inner ring
       doc
-        .lineWidth(isWhiteEra || era.period === 9 ? 1.5 : 1.0)
+        .lineWidth(1.5)
         .circle(spineX, cy + 28, 14.5)
-        .fillAndStroke(era.color, isWhiteEra || era.period === 9 ? era.borderColor : C.white);
+        .fillAndStroke(era.color, era.borderColor);
+      doc
+        .lineWidth(0.6)
+        .circle(spineX, cy + 28, 11.8)
+        .stroke(era.color === '#FFFFFF' ? era.borderColor : era.onColor);
       doc
         .font('sansBold')
-        .fontSize(10)
+        .fontSize(9.5)
         .fillColor(era.onColor)
-        .text(String(era.period), spineX - 14, cy + 23, {
+        .text(String(era.period).padStart(2, '0'), spineX - 14, cy + 23.2, {
           width: 28,
           align: 'center',
         });
 
-      // Horizontal connector in era's border color
+      // Horizontal connector line in era's outline color
       doc
         .moveTo(spineX + 14.5, cy + 28)
         .lineTo(spineX + 28, cy + 28)
-        .lineWidth(1.4)
+        .lineWidth(1.3)
         .strokeColor(era.borderColor)
         .stroke();
 
-      // Era card softly tinted in era.tint with era.borderColor border & left swatch
+      // Pure white era card with solid architectural double outline in era.borderColor
       const bx = spineX + 28;
       const bw = CONTENT_W - (bx - MARGIN_X);
       doc
-        .lineWidth(1.0)
+        .lineWidth(1.4)
         .rect(bx, cy, bw, cardH)
-        .fillAndStroke(era.tint, era.borderColor);
-      if (isWhiteEra) {
-        doc
-          .lineWidth(0.9)
-          .rect(bx, cy, 5.5, cardH)
-          .fillAndStroke('#FFFFFF', era.borderColor);
-      } else {
-        doc.rect(bx, cy, 5.5, cardH).fill(era.color);
-      }
+        .fillAndStroke('#FFFFFF', era.borderColor);
+      doc
+        .lineWidth(0.6)
+        .rect(bx + 3, cy + 3, bw - 6, cardH - 6)
+        .stroke(era.borderColor);
 
       doc
         .font('serifBold')
-        .fontSize(12)
+        .fontSize(12.2)
         .fillColor(C.ink)
-        .text(`${era.period}. ${era.name}`, bx + 14, cy + 8, {
+        .text(`${era.period}. ${era.name}`, bx + 14, cy + 9, {
           width: bw - 145,
         });
       doc
         .font('sansBold')
-        .fontSize(8.2)
-        .fillColor(era.textColor)
-        .text(sanitizeText(era.dateRange), bx + 14, cy + 10.5, {
-          width: bw - 26,
+        .fontSize(8.0)
+        .fillColor(C.inkSoft)
+        .text(sanitizeText(era.dateRange), bx + 14, cy + 11, {
+          width: bw - 28,
           align: 'right',
         });
 
       const metaText = sanitizeText(
         `BOOKS: ${era.booksRange}  ·  MEDIATOR: ${era.covenantMediator}`
       );
-      doc.font('narrowBold').fontSize(6.6).fillColor(era.textColor);
-      const metaH = doc.heightOfString(metaText, { width: bw - 26 });
-      doc.text(metaText, bx + 14, cy + 24.5, { width: bw - 26 });
+      doc.font('narrowBold').fontSize(6.6).fillColor(C.muted);
+      const metaH = doc.heightOfString(metaText, { width: bw - 28 });
+      doc.text(metaText, bx + 14, cy + 25.5, { width: bw - 28 });
 
-      const sumTop = cy + 24.5 + metaH + 3;
-      const sumAvail = Math.max(22, cy + 75 - sumTop);
-      drawFittedParagraph(doc, era.summary, bx + 14, sumTop, bw - 26, sumAvail, {
+      const sumTop = cy + 25.5 + metaH + 3.5;
+      const sumAvail = Math.max(22, cy + 72 - sumTop);
+      drawFittedParagraph(doc, era.summary, bx + 14, sumTop, bw - 28, sumAvail, {
         font: 'serif',
-        startSize: 9.8,
-        minSize: 8.2,
+        startSize: 9.6,
+        minSize: 8.1,
         lineGap: 1.4,
         color: C.inkSoft,
       });
 
+      // Subtle hairline separating milestone line
       doc
-        .font('serifItalic')
-        .fontSize(9.0)
-        .fillColor(era.textColor)
+        .moveTo(bx + 14, cy + 73.5)
+        .lineTo(bx + bw - 14, cy + 73.5)
+        .lineWidth(0.4)
+        .strokeColor(C.hairline)
+        .stroke();
+
+      doc
+        .font('serif')
+        .fontSize(8.8)
+        .fillColor(C.ink)
         .text(
           sanitizeText(`Milestone: ${era.keyMilestone}`),
           bx + 14,
-          cy + 76.5,
-          { width: bw - 26, ellipsis: true, lineBreak: false }
+          cy + 77,
+          { width: bw - 28, ellipsis: true, lineBreak: false }
         );
     });
 
@@ -1141,10 +1144,10 @@ function renderBookSpread(doc, book) {
     .strokeColor(C.gold)
     .stroke();
 
-  // HERO ROW (Y = 88..288): Left Framed Museum Image + Right Dossier & Focal Quotation
+  // HERO ROW (Y = 88..294): Left Framed Plate + Right Dossier & Focal Quotation
   const heroY = 88;
   const imgW = 286;
-  const imgH = 178;
+  const imgH = 166;
   drawImageContain(
     doc,
     path.join(IMG_DIR, `${book.imageSlug}.jpg`),
@@ -1155,15 +1158,25 @@ function renderBookSpread(doc, book) {
     true
   );
 
-  // Image caption directly below plate
+  // Caption directly below plate: bold title + explanation of the biblical scene
+  const capTitleY = heroY + imgH + 4;
+  const capTitleH = drawFittedParagraph(
+    doc,
+    book.imageTitle,
+    MARGIN_X,
+    capTitleY,
+    imgW,
+    12,
+    { font: 'serifBold', startSize: 7.8, minSize: 6.4, lineGap: 0.9, color: C.ink }
+  );
   drawFittedParagraph(
     doc,
-    `${book.imageMedium}: ${book.imageTitle} (${book.imageAttribution})`,
+    book.imageAttribution,
     MARGIN_X,
-    heroY + imgH + 4,
+    capTitleY + Math.max(9.5, capTitleH + 1),
     imgW,
-    24,
-    { font: 'serifItalic', startSize: 8.6, minSize: 7.4, lineGap: 1.2, color: C.muted }
+    Math.max(16, 294 - (capTitleY + Math.max(9.5, capTitleH + 1))),
+    { font: 'serif', startSize: 7.0, minSize: 5.8, lineGap: 1.0, color: C.muted }
   );
 
   // Right column dossier + focal quotation
@@ -1279,10 +1292,10 @@ function renderBookSpread(doc, book) {
   const msgH = 56;
   doc.rect(MARGIN_X, msgY, CONTENT_W, msgH).fillAndStroke(C.panel, C.goldSoft);
   doc
-    .font('narrowBold')
-    .fontSize(7.6)
+    .font('serifBold')
+    .fontSize(9.2)
     .fillColor(C.gold)
-    .text('THE MAIN MESSAGE', MARGIN_X + 12, msgY + 7, { characterSpacing: 0.85 });
+    .text('THE MAIN MESSAGE', MARGIN_X + 12, msgY + 6, { characterSpacing: 0.5 });
   drawFittedParagraph(
     doc,
     book.mainMessage,
@@ -1401,11 +1414,11 @@ function renderBookSpread(doc, book) {
     .rect(MARGIN_X, topY, halfW, topBoxH)
     .fillAndStroke(C.panel, C.panelBorder);
   doc
-    .font('narrowBold')
-    .fontSize(7.6)
+    .font('serifBold')
+    .fontSize(9.0)
     .fillColor(C.crimson)
-    .text('HOW THIS BOOK POINTS TO JESUS', MARGIN_X + 10, topY + 9, {
-      characterSpacing: 0.7,
+    .text('HOW THIS BOOK POINTS TO JESUS', MARGIN_X + 10, topY + 8, {
+      characterSpacing: 0.4,
     });
   drawFittedParagraph(
     doc,
@@ -1430,16 +1443,16 @@ function renderBookSpread(doc, book) {
     .rect(ntColX, topY, halfW, topBoxH)
     .fillAndStroke(C.panel, C.panelBorder);
   doc
-    .font('narrowBold')
-    .fontSize(7.4)
+    .font('serifBold')
+    .fontSize(8.4)
     .fillColor(C.gold)
     .text(
       book.testament === 'Old Testament'
         ? 'HOW THIS BOOK IS USED IN THE NEW TESTAMENT'
         : 'NEW TESTAMENT & LITURGICAL WITNESS',
       ntColX + 10,
-      topY + 9,
-      { characterSpacing: 0.55 }
+      topY + 8.5,
+      { characterSpacing: 0.25 }
     );
   drawFittedParagraph(
     doc,
@@ -1463,14 +1476,14 @@ function renderBookSpread(doc, book) {
   const diffH = 156;
   doc.rect(MARGIN_X, diffY, CONTENT_W, diffH).fillAndStroke(C.panel, C.panelBorder);
   doc
-    .font('narrowBold')
-    .fontSize(7.8)
+    .font('serifBold')
+    .fontSize(9.2)
     .fillColor(C.crimson)
     .text(
       'DIFFICULT PASSAGES & HOW CATHOLIC EXEGESIS EXPLAINS THEM',
       MARGIN_X + 12,
-      diffY + 10,
-      { characterSpacing: 0.75 }
+      diffY + 8.5,
+      { characterSpacing: 0.4 }
     );
   drawFittedParagraph(
     doc,
@@ -1496,14 +1509,14 @@ function renderBookSpread(doc, book) {
     .rect(MARGIN_X, dogmaY, CONTENT_W, dogmaH)
     .fillAndStroke(C.darkBrown, C.darkBrownBorder);
   doc
-    .font('narrowBold')
-    .fontSize(7.8)
+    .font('serifBold')
+    .fontSize(9.2)
     .fillColor(C.darkBrownGold)
     .text(
-      'CATHOLIC BELIEFS, SACRAMENTS & DOGMAS SUPPORTED BY THIS BOOK',
+      'CATHOLIC BELIEFS, SACRAMENTS, AND DOGMAS SUPPORTED',
       MARGIN_X + 12,
-      dogmaY + 10,
-      { characterSpacing: 0.75 }
+      dogmaY + 8.5,
+      { characterSpacing: 0.4 }
     );
   drawFittedParagraph(
     doc,
@@ -1529,11 +1542,11 @@ function renderBookSpread(doc, book) {
     .rect(MARGIN_X, inspY, CONTENT_W, inspH)
     .fillAndStroke(C.white, C.goldSoft);
   doc
-    .font('narrowBold')
-    .fontSize(7.8)
+    .font('serifBold')
+    .fontSize(9.2)
     .fillColor(C.gold)
-    .text('STANDALONE LINES FOR INSPIRATION & MEDITATION', MARGIN_X + 12, inspY + 9, {
-      characterSpacing: 0.8,
+    .text('STANDALONE LINES FOR INSPIRATION & MEDITATION', MARGIN_X + 12, inspY + 8, {
+      characterSpacing: 0.45,
     });
 
   const slotH = (inspH - 28) / book.inspirationalLines.length;

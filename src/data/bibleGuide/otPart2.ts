@@ -14,9 +14,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '22-job',
     imageWikiTitle: 'Job Taunted by His Wife',
     imageFallbackTitles: ['Book of Job', 'Job (biblical figure)'],
-    imageTitle: 'Job Taunted by His Wife (c. 1630–1635), Oil on Canvas by Georges de La Tour',
-    imageAttribution: 'Musée Départemental d’Art Ancien et Contemporain, Épinal, France',
-    imageMedium: 'Painting',
+    imageTitle: 'The Lord Answering Job Out of the Whirlwind — Job 38:1–7',
+    imageAttribution: 'Kneeling on wind-lashed stone with hand pressed to his mouth, Job looks upward in awe as a towering lightning-lit whirlwind descends through swirling storm clouds.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Anonymous inspired Hebrew poetic master (set in the ancient patriarchal age)',
     dateWritten: 'Patriarchal setting; poetic masterpiece composed c. 600–400 BC',
     quotation: {
@@ -72,9 +73,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '23-psalms',
     imageWikiTitle: 'Utrecht Psalter',
     imageFallbackTitles: ['St Albans Psalter', 'Book of Psalms'],
-    imageTitle: 'Illuminated Folio from the Utrecht Psalter (c. 820–835), Carolingian Manuscript',
-    imageAttribution: 'Utrecht University Library (UNESCO Memory of the World)',
-    imageMedium: 'Artifact & Manuscript',
+    imageTitle: 'King David Singing the Penitential Psalm — Psalm 51',
+    imageAttribution: 'Crown laid aside beside scroll, reed pen, and oil lamp as David plays the ten-stringed kinnor lyre.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'King David (73 psalms), Sons of Korah, Asaph, Solomon, Moses (Ps 90), and Temple Levites',
     dateWritten: 'Composed over a millennium, c. 1400–400 BC; arranged in 5 books mirroring the Pentateuch',
     quotation: {
@@ -130,9 +132,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '24-proverbs',
     imageWikiTitle: 'The School of Athens',
     imageFallbackTitles: ['Solomon', 'Hagia Sophia'],
-    imageTitle: 'Architectural Fresco of Classical & Divine Wisdom (Raphael, 1509–1511)',
-    imageAttribution: 'Stanza della Segnatura, Vatican Museums, Vatican City',
-    imageMedium: 'Fresco & Mosaic',
+    imageTitle: 'King Solomon Writing the Proverbs — Proverbs 1:1–7',
+    imageAttribution: 'Crown laid aside beside a bronze balance scale, oil lamp, and pomegranate, Solomon pauses over his scroll with a young scribe waiting in shadow.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'King Solomon (primary author), plus sages Agur (Ch. 30) and King Lemuel’s mother (Ch. 31)',
     dateWritten: 'Solomonic core c. 950 BC; compiled under King Hezekiah (Prov 25:1) by c. 700 BC',
     quotation: {
@@ -188,9 +191,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '25-ecclesiastes',
     imageWikiTitle: 'Vanitas',
     imageFallbackTitles: ['Still Life with a Skull', 'Hourglass'],
-    imageTitle: 'Vanitas Still Life (17th Century), Classical Meditation on Transience & Eternity',
-    imageAttribution: 'Dutch Golden Age Museum Collection (Public Domain)',
-    imageMedium: 'Painting',
+    imageTitle: 'Qoheleth Contemplating Vanity of Vanities — Ecclesiastes 1:2; 12:1–7',
+    imageAttribution: 'Beside a tilted tarnished crown, smoking extinguished lamp, cracked pitcher, and withered fig leaves, the Preacher meditates calmly on eternity.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Qoheleth (“The Preacher / Assembler”), speaking in the royal persona of Solomon',
     dateWritten: 'c. 450–250 BC (late Persian or early Hellenistic period)',
     quotation: {
@@ -202,7 +206,7 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     mainMessage:
       'Life lived solely “under the sun”—closed off from God and eternity—dissolves like vapor; true joy comes only when we stop worshipping fleeting things and receive them gratefully from our eternal Creator.',
     pointsToJesus:
-      'Ecclesiastes intentionally creates a piercing ache that only the Resurrection can heal. By exposing the emptiness of every purely worldly kingdom and mortality’s shadow, Qoheleth prepares humanity for Jesus Christ—the One who comes from *above* the sun to conquer death and make our earthly labor eternally meaningful (1 Cor 15:58).',
+      'Ecclesiastes intentionally creates a piercing ache that only the Resurrection can heal. By exposing the emptiness of every purely worldly kingdom and mortality’s shadow, Qoheleth prepares humanity for Jesus Christ—the One who comes from above the sun to conquer death and make our earthly labor eternally meaningful (1 Cor 15:58).',
     usedInNewTestament:
       'St. Paul echoes Qoheleth’s theme in Romans 8:20 (“creation was made subject to futility” — Greek mataiotes, the exact Septuagint word for Ecclesiastes’ “vanity!”) to announce that Christ’s Resurrection liberates creation from futility. Jesus’ parable of the Rich Fool storing up barns before dying that night (Lk 12:16–21) directly mirrors Ecclesiastes 2:18–21.',
     mainCharacters: [
@@ -243,9 +247,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '26-song-of-songs',
     imageWikiTitle: 'Ecstasy of Saint Teresa',
     imageFallbackTitles: ['Santa Maria della Vittoria', 'Gian Lorenzo Bernini'],
-    imageTitle: 'The Ecstasy of Saint Teresa (1647–1652), Marble Sculpture by Gian Lorenzo Bernini',
-    imageAttribution: 'Cornaro Chapel, Santa Maria della Vittoria, Rome',
-    imageMedium: 'Sculpture',
+    imageTitle: 'The Bride and Bridegroom in the Enclosed Garden — Song of Songs 2:10–13; 4:12',
+    imageAttribution: 'Under blossoming fig branches, grapevines, and pomegranates beside a stone fountain pool, the bridegroom gestures toward white lilies before his modest bride.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Traditionally attributed to King Solomon (a collection of exquisite Hebrew love lyric poetry)',
     dateWritten: 'Solomonic poetic roots c. 950 BC; finalized c. 500–300 BC',
     quotation: {
@@ -300,9 +305,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '27-wisdom',
     imageWikiTitle: 'Hagia Sophia',
     imageFallbackTitles: ['Library of Alexandria', 'Chartres Cathedral'],
-    imageTitle: 'Hagia Sophia (“Holy Wisdom,” AD 537), Byzantine Imperial Basilica',
-    imageAttribution: 'Istanbul (Constantinople), Architectural Monument to Divine Wisdom',
-    imageMedium: 'Architecture',
+    imageTitle: 'Solomon Choosing Wisdom Above Riches — Wisdom 7:7–26; 9:4',
+    imageAttribution: 'Pushing aside an open chest of gold coins and jeweled crown, young Solomon reaches toward veiled Lady Wisdom holding a scroll and glowing crystal lamp.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Anonymous inspired Alexandrian Jewish sage speaking in the literary persona of King Solomon',
     dateWritten: 'c. 100–50 BC (the latest-written book of the Old Testament, composed directly in Greek)',
     quotation: {
@@ -357,9 +363,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '28-sirach',
     imageWikiTitle: 'Cairo Geniza',
     imageFallbackTitles: ['Masada', 'Scroll'],
-    imageTitle: 'Ancient Hebrew Manuscript Fragments of Ben Sira Discovered at Masada & Cairo Geniza',
-    imageAttribution: 'Historic Biblical Manuscript Archive (Public Domain)',
-    imageMedium: 'Artifact & Manuscript',
+    imageTitle: 'Ben Sira Teaching in the House of Instruction — Sirach 51:23',
+    imageAttribution: 'Seated beneath arched limestone shadows with an unrolled Hebrew scroll, aged sage Ben Sira instructs earnest students on woven reed mats.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Jesus ben Sira (Yeshua son of Eleazar, scribe of Jerusalem; translated into Greek by his grandson in 132 BC)',
     dateWritten: 'Composed in Hebrew in Jerusalem c. 190–180 BC; Greek translation c. 132 BC',
     quotation: {
@@ -415,9 +422,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '29-isaiah',
     imageWikiTitle: 'Isaiah (Michelangelo)',
     imageFallbackTitles: ['Great Isaiah Scroll', 'Sistine Chapel ceiling'],
-    imageTitle: 'The Prophet Isaiah (1509), Sistine Chapel Fresco by Michelangelo',
-    imageAttribution: 'Sistine Chapel, Apostolic Palace, Vatican City',
-    imageMedium: 'Fresco & Mosaic',
+    imageTitle: 'The Calling of Isaiah — Isaiah 6:1–8',
+    imageAttribution: 'Through swirling incense smoke in the Temple, a six-winged seraph sweeps down with bronze tongs holding a glowing live coal before kneeling Isaiah’s lips.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Prophet Isaiah of Jerusalem (Ch. 1–39) and his inspired prophetic school during and after the Exile (Ch. 40–66)',
     dateWritten: 'Ministry 740–700 BC; complete 66-chapter scroll unified by the 6th–5th century BC',
     quotation: {
@@ -474,9 +482,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '30-jeremiah',
     imageWikiTitle: 'Jeremiah (Michelangelo)',
     imageFallbackTitles: ['Jeremiah Lamenting the Destruction of Jerusalem', 'Sistine Chapel ceiling'],
-    imageTitle: 'The Prophet Jeremiah (1511), Sistine Chapel Fresco by Michelangelo',
-    imageAttribution: 'Sistine Chapel, Apostolic Palace, Vatican City',
-    imageMedium: 'Fresco & Mosaic',
+    imageTitle: 'Jeremiah at the Potter’s House — Jeremiah 18:1–6',
+    imageAttribution: 'In a shadowed Jerusalem workshop, the potter reshapes wet clay on the wheel as hooded Prophet Jeremiah reflects on God reforming Israel.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Prophet Jeremiah of Anathoth, dictated to his loyal scribe Baruch (Jer 36:4)',
     dateWritten: 'Ministry 627–580 BC (spanning Josiah’s reform through the fall of Jerusalem in 587 BC)',
     quotation: {
@@ -532,9 +541,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '31-lamentations',
     imageWikiTitle: 'Jeremiah Lamenting the Destruction of Jerusalem',
     imageFallbackTitles: ['Destruction of Solomon\'s Temple', 'Western Wall'],
-    imageTitle: 'Jeremiah Lamenting the Destruction of Jerusalem (1630), Oil on Panel by Rembrandt',
-    imageAttribution: 'Rijksmuseum, Amsterdam, Netherlands',
-    imageMedium: 'Painting',
+    imageTitle: 'Jeremiah Mourning Over the Ruins of Jerusalem — Lamentations 1:1–2; 3:22–23',
+    imageAttribution: 'Seated beneath a shattered archway beside a scroll, weeping Jeremiah gazes past ruined walls toward a sliver of hopeful dawn light.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Traditionally the Prophet Jeremiah (or an eyewitness Jerusalem poet immediately after 587 BC)',
     dateWritten: 'c. 586–570 BC (written directly amid the ruins of Jerusalem)',
     quotation: {
@@ -588,9 +598,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '32-baruch',
     imageWikiTitle: 'Ishtar Gate',
     imageFallbackTitles: ['Babylon', 'Pergamon Museum'],
-    imageTitle: 'The Glazed-Brick Ishtar Gate of Ancient Babylon (c. 575 BC)',
-    imageAttribution: 'Pergamon Museum, Berlin (Archaeological Monument of the Exile)',
-    imageMedium: 'Architecture',
+    imageTitle: 'Baruch Reading the Scroll to the Exiles in Babylon — Baruch 1:1–4',
+    imageAttribution: 'Beneath a hanging oil lamp with a Mesopotamian ziggurat glimpsed through the night arch, Baruch reads prophecy to weeping Jewish exiles.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Attributed to Baruch ben Neriah, scribe of Jeremiah (incorporating Chapter 6, the Letter of Jeremiah)',
     dateWritten: 'Set in Babylonian Exile (582 BC); compiled in final Greek canonical form c. 200–100 BC',
     quotation: {
@@ -644,9 +655,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '33-ezekiel',
     imageWikiTitle: 'Ezekiel (Michelangelo)',
     imageFallbackTitles: ['Sistine Chapel ceiling', 'Tetramorph'],
-    imageTitle: 'The Prophet Ezekiel (1510), Sistine Chapel Fresco by Michelangelo',
-    imageAttribution: 'Sistine Chapel, Apostolic Palace, Vatican City',
-    imageMedium: 'Fresco & Mosaic',
+    imageTitle: 'The Valley of Dry Bones — Ezekiel 37:1–10',
+    imageAttribution: 'As Ezekiel prophesies beneath storm clouds, golden light pours over the valley and scattered bones rise into living figures clothed in mist.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Prophet-Priest Ezekiel, deported to Babylon in 597 BC',
     dateWritten: 'Dated prophecies spanning 593–571 BC (compiled in Babylon during the Exile)',
     quotation: {
@@ -701,9 +713,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '34-daniel',
     imageWikiTitle: 'Daniel in the Lions\' Den (Rubens)',
     imageFallbackTitles: ['Daniel (Michelangelo)', 'Sistine Chapel ceiling'],
-    imageTitle: 'Daniel in the Lions’ Den (c. 1614–1616), Oil on Canvas by Peter Paul Rubens',
-    imageAttribution: 'National Gallery of Art, Washington, D.C.',
-    imageMedium: 'Painting',
+    imageTitle: 'Daniel in the Lions’ Den — Daniel 6:16–23',
+    imageAttribution: 'Kneeling inside a shaft of morning light, Daniel prays calmly as lions rest subdued and an angel lays a steadying hand near the lion’s mane.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Inspired Jewish apocalyptic seer preserving ancient Babylonian court traditions of Daniel (14 chapters in the Catholic canon)',
     dateWritten: 'Set in Babylon/Persia (605–536 BC); finalized in Hebrew, Aramaic, and Greek c. 167–164 BC',
     quotation: {
@@ -721,7 +734,7 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     mainCharacters: [
       'Daniel — Steadfast statesman, prayerful visionary, and wise defender of the innocent',
       'Hananiah, Mishael & Azariah (Shadrach, Meshach, Abednego) — Youths praising God inside the flames',
-      'Archangels Gabriel & Michael — Heavenly protectors first named in Sacred Scripture',
+      'Archangels Gabriel & Michael — Heavenly messengers and protectors named in Daniel',
       'Susanna (Ch. 13) — Chaste woman falsely accused and vindicated by young Daniel’s cross-examination',
       'Kings Nebuchadnezzar, Belshazzar & Darius — Pagan monarchs humbled by the God of heaven'
     ],
@@ -760,9 +773,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '35-hosea',
     imageWikiTitle: 'Hosea',
     imageFallbackTitles: ['Book of Hosea', 'Twelve Minor Prophets'],
-    imageTitle: 'The Prophet Hosea, Classical Architectural Statue of the Twelve Prophets',
-    imageAttribution: 'Historic Cathedral Prophetic Sculpture (Public Domain)',
-    imageMedium: 'Sculpture',
+    imageTitle: 'Hosea Redeeming Gomer in Compassion — Hosea 3:1–3',
+    imageAttribution: 'Setting silver shekels beside a wooden bushel of barley before a stern merchant, Hosea gazes with forgiving mercy toward weeping Gomer.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Prophet Hosea son of Beeri, preaching to the Northern Kingdom of Israel',
     dateWritten: 'c. 755–725 BC (final decades before Assyria’s 722 BC conquest of Samaria)',
     quotation: {
@@ -816,9 +830,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '36-joel',
     imageWikiTitle: 'Joel (Michelangelo)',
     imageFallbackTitles: ['Pentecost', 'Sistine Chapel ceiling'],
-    imageTitle: 'The Prophet Joel (1509), Sistine Chapel Fresco by Michelangelo',
-    imageAttribution: 'Sistine Chapel, Apostolic Palace, Vatican City',
-    imageMedium: 'Fresco & Mosaic',
+    imageTitle: 'Joel Calling the Elders to Sacred Fast and Promise of the Spirit (Joel 2:12–17, 28)',
+    imageAttribution: 'Between the Temple porch and the bronze altar, priests and elders weep in sackcloth as Joel lifts his eyes and hand toward golden light, calling Judah to rend their hearts and receive the promised outpouring of the Spirit.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Prophet Joel son of Pethuel, ministering in Judah and Jerusalem',
     dateWritten: 'c. 500–400 BC (post-exilic Judah, though some scholars place it earlier c. 830 BC)',
     quotation: {
@@ -871,9 +886,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '37-amos',
     imageWikiTitle: 'Book of Amos',
     imageFallbackTitles: ['Tekoa', 'Bethel'],
-    imageTitle: 'Ancient Judean Wilderness Hills of Tekoa, Home of the Shepherd-Prophet Amos',
-    imageAttribution: 'Judean Desert Heritage Landscape, Holy Land',
-    imageMedium: 'Architecture',
+    imageTitle: 'Amos Holding the Plumb Line Before Priest Amaziah (Amos 7:7–15; 5:24)',
+    imageAttribution: 'Bearing a shepherd’s crook and a bronze plumb bob, Amos confronts the ornate priest Amaziah beside the sanctuary incense vessel, announcing that God’s justice measures Israel like a true wall.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Amos of Tekoa — a Judean shepherd and dresser of sycamore figs called north to Bethel',
     dateWritten: 'c. 760–750 BC (earliest of the writing prophets, during prosperous reign of Jeroboam II)',
     quotation: {
@@ -899,7 +915,7 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
       'Ch. 8–9: Famine for hearing God’s Word (8:11) and raising up the Fallen Hut of David (9:11)'
     ],
     difficultPassages:
-      'Does Amos 5:21–24 (“I hate, I spurn your feasts… take away the noise of your songs”) reject liturgical worship itself? Catholic exegesis stresses that Hebrew prophetic hyperbole contrasts *hypocritical* ritual divorced from charity with true worship. God commanded Israel’s feasts; what He abhors is using liturgy as a bribe while trampling widows and rigging scales—just as Jesus insists we reconcile with our brother before bringing our gift to the altar (Mt 5:23–24).',
+      'Does Amos 5:21–24 (“I hate, I spurn your feasts… take away the noise of your songs”) reject liturgical worship itself? Catholic exegesis stresses that Hebrew prophetic hyperbole contrasts hypocritical ritual divorced from charity with true worship. God commanded Israel’s feasts; what He abhors is using liturgy as a bribe while trampling widows and rigging scales—just as Jesus insists we reconcile with our brother before bringing our gift to the altar (Mt 5:23–24).',
     catholicBeliefsAndDogmas:
       'Catholic Social Teaching & Preferential Option for the Poor—Amos is a pillar of Rerum Novarum and papal encyclicals condemning dishonest wages, greed, and indifference to the suffering (Amos 2:6–7, 5:24, 8:4–6; CCC 2443–2449); the Universal Catholicity of the Church including all Gentiles (Amos 9:11–12; Acts 15:16); and Prophetic Courage standing up to corrupt power.',
     inspirationalLines: [
@@ -926,9 +942,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '38-obadiah',
     imageWikiTitle: 'Petra',
     imageFallbackTitles: ['Al-Khazneh', 'Edom'],
-    imageTitle: 'The Rock-Carved Mountain Cliffs of Petra in Ancient Edom (Mount Seir)',
-    imageAttribution: 'Petra Archaeological Site, Jordan (Historic Edomite Stronghold)',
-    imageMedium: 'Architecture',
+    imageTitle: 'Obadiah Prophesying Against the Pride of Edom (Obadiah 1:1–4)',
+    imageAttribution: 'From a shadowed crag beneath wheeling eagles, Obadiah points across a dark chasm toward Edom’s rock-carved crimson sandstone watchtowers, foretelling that the Lord will humble those who nest among the stars.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Prophet Obadiah (“Servant of the LORD”)',
     dateWritten: 'c. 586–550 BC (shortly after Edom betrayed Jerusalem during Babylon’s 587 BC siege)',
     quotation: {
@@ -981,9 +998,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '39-jonah',
     imageWikiTitle: 'Jonah (Michelangelo)',
     imageFallbackTitles: ['Jonah and the Whale', 'Sistine Chapel ceiling'],
-    imageTitle: 'The Prophet Jonah (1511), Sistine Chapel Fresco above the Altar by Michelangelo',
-    imageAttribution: 'Sistine Chapel, Apostolic Palace, Vatican City',
-    imageMedium: 'Fresco & Mosaic',
+    imageTitle: 'Jonah Delivered onto the Shore by the Great Fish (Jonah 2:10)',
+    imageAttribution: 'Soaked and kneeling on the rocky shoreline, Jonah looks upward into golden dawn light in thanksgiving as the great fish recedes into foaming surf behind him.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Anonymous inspired storyteller narrating the mission of Jonah son of Amittai (cf. 2 Kgs 14:25)',
     dateWritten: 'Jonah lived c. 785–745 BC; satirical prophetic narrative crafted c. 500–400 BC',
     quotation: {
@@ -991,7 +1009,7 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
       reference: 'Jonah 4:2, 11'
     },
     summary:
-      'Unlike every other prophetic book, Jonah is a brilliant, humorous four-chapter story *about* a reluctant prophet whose small heart collides with God’s boundless mercy. Ordered to preach repentance to Nineveh—capital of Israel’s most hated enemy, Assyria—Jonah flees in the exact opposite direction toward Tarshish. A tempest rises; pagan sailors pray more devoutly than Jonah; tossed overboard, Jonah is rescued by a great fish, prays a psalm of gratitude from its belly, and is set ashore. Walking through Nineveh with a reluctant five-word Hebrew sermon, he watches the entire pagan city—king, citizens, even cows—fast in sackcloth and receive God’s pardon! Angry that God spared his enemies, Jonah sits sulking under a withered gourd while God gently challenges his narrow nationalism.',
+      'Unlike every other prophetic book, Jonah is a brilliant, humorous four-chapter story about a reluctant prophet whose small heart collides with God’s boundless mercy. Ordered to preach repentance to Nineveh—capital of Israel’s most hated enemy, Assyria—Jonah flees in the exact opposite direction toward Tarshish. A tempest rises; pagan sailors pray more devoutly than Jonah; tossed overboard, Jonah is rescued by a great fish, prays a psalm of gratitude from its belly, and is set ashore. Walking through Nineveh with a reluctant five-word Hebrew sermon, he watches the entire pagan city—king, citizens, even cows—fast in sackcloth and receive God’s pardon! Angry that God spared his enemies, Jonah sits sulking under a withered gourd while God gently challenges his narrow nationalism.',
     mainMessage:
       'God’s mercy refuses to stay trapped inside human borders or tribal grudges: the Creator loves even our enemies and longs for every nation to repent and live.',
     pointsToJesus:
@@ -1037,9 +1055,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '40-micah',
     imageWikiTitle: 'Church of the Nativity',
     imageFallbackTitles: ['Bethlehem', 'Grotto of the Nativity'],
-    imageTitle: 'The Basilica of the Nativity in Bethlehem, Built Over the Birthplace Foretold by Micah',
-    imageAttribution: 'Bethlehem, Holy Land (4th-Century Constantinian Basilica)',
-    imageMedium: 'Architecture',
+    imageTitle: 'Micah Foretelling the Ruler Born in Bethlehem (Micah 5:1–4; 6:8)',
+    imageAttribution: 'Standing beside a stone sheepfold and resting flock, Micah points toward the humble hillside town of Bethlehem illuminated beneath parted night clouds, where the promised shepherd-ruler will arise.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Prophet Micah of Moresheth (countryside contemporary of Isaiah in Judah)',
     dateWritten: 'c. 740–700 BC (during reigns of Jotham, Ahaz, and Hezekiah)',
     quotation: {
@@ -1094,9 +1113,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '41-nahum',
     imageWikiTitle: 'Nineveh',
     imageFallbackTitles: ['Lamassu', 'Assyria'],
-    imageTitle: 'Colossal Assyrian Winged Bull (Lamassu) from the Palaces of Nineveh',
-    imageAttribution: 'The British Museum / Louvre Museum (Ancient Nineveh Sculpture)',
-    imageMedium: 'Sculpture',
+    imageTitle: 'Nahum Proclaiming the Fall of Nineveh Over the Dark Tigris (Nahum 1:3–7; 2:6–8)',
+    imageAttribution: 'Gripping his prophetic scroll in the wind and storm, Nahum watches across the dark waters of the Tigris as lightning reveals Nineveh’s river gates burning in judgment while the Lord remains a refuge for the faithful.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Prophet Nahum of Elkosh (meaning “Comfort / Consolation”)',
     dateWritten: 'c. 663–612 BC (between the fall of Thebes and Nineveh’s destruction in 612 BC)',
     quotation: {
@@ -1148,9 +1168,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '42-habakkuk',
     imageWikiTitle: 'Habakkuk (Donatello)',
     imageFallbackTitles: ['Habakkuk Commentary', 'Museo dell\'Opera del Duomo (Florence)'],
-    imageTitle: 'The Prophet Habakkuk (“Lo Zuccone,” 1423–1425), Marble Sculpture by Donatello',
-    imageAttribution: 'Museo dell’Opera del Duomo, Florence, Italy',
-    imageMedium: 'Sculpture',
+    imageTitle: 'Habakkuk Keeping Watch on the Rampart Tower (Habakkuk 2:1–4; 3:17–19)',
+    imageAttribution: 'Atop a limestone watchtower above dark Judean valleys at twilight, Habakkuk rests his hands beside a scroll and writing tablet, lifting his eyes toward a shaft of golden light with steadfast trust that the righteous shall live by faith.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Prophet Habakkuk (whose name means “to embrace / wrestle”)',
     dateWritten: 'c. 608–600 BC (just as Babylon’s Chaldean army rose to invade Judah)',
     quotation: {
@@ -1158,7 +1179,7 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
       reference: 'Habakkuk 2:4; 3:18'
     },
     summary:
-      'Habakkuk is unique among the prophets: rather than preaching to the people on God’s behalf, he argues courageously *with God* on the people’s behalf! In Chapter 1 he asks why God lets injustice flourish in Judah—and is stunned when God replies He is raising up the even fiercer Babylonians as His instrument. Habakkuk protests again: how can a pure God use a ruthless tyrant to punish Judah? Climbing his watchtower to wait for God’s answer (Ch. 2), Habakkuk receives the immortal revelation: “The just one, because of his faith, shall live” (2:4), plus five woes against Babylon’s greed and idolatry. Chapter 3 erupts into one of Scripture’s greatest hymns of unconditional joy even when every harvest fails.',
+      'Habakkuk is unique among the prophets: rather than preaching to the people on God’s behalf, he argues courageously with God on the people’s behalf! In Chapter 1 he asks why God lets injustice flourish in Judah—and is stunned when God replies He is raising up the even fiercer Babylonians as His instrument. Habakkuk protests again: how can a pure God use a ruthless tyrant to punish Judah? Climbing his watchtower to wait for God’s answer (Ch. 2), Habakkuk receives the immortal revelation: “The just one, because of his faith, shall live” (2:4), plus five woes against Babylon’s greed and idolatry. Chapter 3 erupts into one of Scripture’s greatest hymns of unconditional joy even when every harvest fails.',
     mainMessage:
       'When history makes no sense and evil seems to win, climb the watchtower of prayer: God’s justice never fails, and the righteous live by steadfast faithfulness even when the fig tree fails to blossom.',
     pointsToJesus:
@@ -1174,7 +1195,7 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
       'Ch. 3: Majestic prayer-hymn of unconditional joy even amid utter scarcity (3:17–19)'
     ],
     difficultPassages:
-      'Does Habakkuk 2:4 (“The just one shall live by faith”) teach “faith alone” without love or obedience? The Hebrew word emunah means steadfast *faithfulness*, loyalty, and active trust—never mere intellectual assent! Catholic exegesis harmonizes Habakkuk 2:4 seamlessly with Paul (Gal 5:6, “faith working through love”) and James (Jas 2:24): living faith is enduring covenant fidelity sustained by grace.',
+      'Does Habakkuk 2:4 (“The just one shall live by faith”) teach “faith alone” without love or obedience? The Hebrew word emunah means steadfast faithfulness, loyalty, and active trust—never mere intellectual assent! Catholic exegesis harmonizes Habakkuk 2:4 seamlessly with Paul (Gal 5:6, “faith working through love”) and James (Jas 2:24): living faith is enduring covenant fidelity sustained by grace.',
     catholicBeliefsAndDogmas:
       'Catholic Doctrine of Justification by Living Faith—faithfulness that endures trials and works through love (Hab 2:4; Council of Trent; CCC 1993); Contemplative Watchfulness in prayer (“I will stand at my guard post,” Hab 2:1); Reverent Liturgical Silence (“The LORD is in his holy temple; silence before him, all the earth!” Hab 2:20); and Unconditional Joy in Trials (Hab 3:17–19).',
     inspirationalLines: [
@@ -1201,9 +1222,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '43-zephaniah',
     imageWikiTitle: 'Dies irae',
     imageFallbackTitles: ['Book of Zephaniah', 'Last Judgment (Michelangelo)'],
-    imageTitle: 'Medieval Gregorian Chant Manuscript of the Dies Irae (Inspired by Zephaniah 1:15)',
-    imageAttribution: 'Historic Catholic Liturgical Gradual (Public Domain)',
-    imageMedium: 'Artifact & Manuscript',
+    imageTitle: 'Zephaniah Comforting the Humble Remnant in Jerusalem (Zephaniah 3:12–17)',
+    imageAttribution: 'In a shadowed Jerusalem courtyard at dusk, Zephaniah encourages the poor and faithful remnant—laborer, elders, mother, and child—gathered beneath a warm diagonal beam of evening light proclaiming the Lord’s rejoicing mercy.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Prophet Zephaniah, great-great-grandson of King Hezekiah of Judah',
     dateWritten: 'c. 635–625 BC (early reign of King Josiah, inspiring Josiah’s 622 BC reform)',
     quotation: {
@@ -1211,7 +1233,7 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
       reference: 'Zephaniah 3:17'
     },
     summary:
-      'Zephaniah pairs the most solemn warning of cosmic judgment in the Old Testament with one of its tenderest love songs. Chapters 1–2:3 shatter Judah’s smug complacency (“The LORD does neither good nor ill!”) by heralding the awesome “Day of Wrath” (Dies Irae, 1:15) sweeping away idolatry, pride, and indifference, urging the humble poor of the land (the anawim) to seek righteousness. Chapter 2:4–3:8 extends judgment across neighboring nations and corrupt Jerusalem leaders. Then Chapter 3:9–20 explodes into pure Easter joy: God will purify the speech of all nations to call on His Name in unity, shelter a humble remnant, and literally *sing and dance with joy* over Daughter Zion!',
+      'Zephaniah pairs the most solemn warning of cosmic judgment in the Old Testament with one of its tenderest love songs. Chapters 1–2:3 shatter Judah’s smug complacency (“The LORD does neither good nor ill!”) by heralding the awesome “Day of Wrath” (Dies Irae, 1:15) sweeping away idolatry, pride, and indifference, urging the humble poor of the land (the anawim) to seek righteousness. Chapter 2:4–3:8 extends judgment across neighboring nations and corrupt Jerusalem leaders. Then Chapter 3:9–20 explodes into pure Easter joy: God will purify the speech of all nations to call on His Name in unity, shelter a humble remnant, and literally sing and dance with joy over Daughter Zion!',
     mainMessage:
       'Spiritual apathy invites purifying judgment, yet God saves a humble, lowly remnant (the anawim) and rejoices over His redeemed people with a Bridegroom’s joyful song.',
     pointsToJesus:
@@ -1255,9 +1277,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '44-haggai',
     imageWikiTitle: 'Second Temple',
     imageFallbackTitles: ['Holyland Model of Jerusalem', 'Temple Mount'],
-    imageTitle: 'Architectural Reconstruction of the Second Temple in Jerusalem',
-    imageAttribution: 'Israel Museum Holyland Model, Jerusalem (Historic Architecture)',
-    imageMedium: 'Architecture',
+    imageTitle: 'Haggai Urging Zerubbabel and Joshua to Rebuild the Temple (Haggai 1:7–14; 2:4–9)',
+    imageAttribution: 'Amid the ruins of Solomon’s Temple in 520 BC, aged Prophet Haggai points toward newly hewn cedar timbers and limestone blocks before Governor Zerubbabel, High Priest Joshua, and pausing builders bathed in blazing diagonal sunlight.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Prophet Haggai (“My Feast”), ministering in restored Jerusalem',
     dateWritten: 'Precisely dated across four months in 520 BC (August–December, second year of King Darius)',
     quotation: {
@@ -1310,9 +1333,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '45-zechariah',
     imageWikiTitle: 'Zechariah (Michelangelo)',
     imageFallbackTitles: ['Mount of Olives', 'Sistine Chapel ceiling'],
-    imageTitle: 'The Prophet Zechariah (1508–1509), Sistine Chapel Fresco by Michelangelo',
-    imageAttribution: 'Sistine Chapel, Apostolic Palace, Vatican City',
-    imageMedium: 'Fresco & Mosaic',
+    imageTitle: 'Zechariah’s Vision of the Golden Lampstand and Two Olive Trees (Zechariah 4:1–6)',
+    imageAttribution: 'Kneeling in a night courtyard beside a wingless heavenly messenger, Zechariah beholds the golden lampstand flanked by two living olive trees pouring oil into its bowl—“Not by might, nor by power, but by my Spirit.”.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Prophet-Priest Zechariah son of Berechiah (partnering with Haggai in 520 BC)',
     dateWritten: 'Ch. 1–8 dated 520–518 BC; Ch. 9–14 prophetic oracles composed early 5th century BC',
     quotation: {
@@ -1367,9 +1391,10 @@ export const OT_PART_2_BOOKS: BibleGuideBook[] = [
     imageSlug: '46-malachi',
     imageWikiTitle: 'Disputation of the Holy Sacrament',
     imageFallbackTitles: ['Raphael Rooms', 'Eucharist'],
-    imageTitle: 'La Disputa: The Pure Offering from Rising to Setting Sun (1509–1510), by Raphael',
-    imageAttribution: 'Stanza della Segnatura, Vatican Museums, Vatican City',
-    imageMedium: 'Fresco & Mosaic',
+    imageTitle: 'Malachi Foretelling the Pure Offering Among the Nations (Malachi 1:11; 3:1–3)',
+    imageAttribution: 'In the Second Temple courtyard at dawn, Malachi stands beside a stone altar as a humble priest pours pure frankincense over glowing embers, sending a bright plume of smoke upward into the rising morning sun.',
+
+    imageMedium: 'Illustration (Caravaggio Style)',
     author: 'Prophet Malachi (“My Messenger” — either a proper name or inspired prophetic title)',
     dateWritten: 'c. 460–430 BC (contemporary with Ezra and Nehemiah; final prophet of the Old Testament)',
     quotation: {

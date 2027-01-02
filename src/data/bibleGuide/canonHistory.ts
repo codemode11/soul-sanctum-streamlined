@@ -151,7 +151,7 @@ export const SALVATION_HISTORY_ERAS: SalvationHistoryEra[] = [
     keyMilestone: 'Bronze serpent lifted up (Num 21) & the Shema (Deut 6:4)',
     color: '#92400E',
     tint: '#FEF3C7',
-    borderColor: '#92400E',
+    borderColor: '#7C4A21',
     textColor: '#92400E',
     onColor: '#FFFFFF'
   },
@@ -221,7 +221,7 @@ export const SALVATION_HISTORY_ERAS: SalvationHistoryEra[] = [
     keyMilestone: 'Second Temple consecrated (516 BC); universal pure sacrifice foretold (Mal 1:11)',
     color: '#FACC15',
     tint: '#FEFCE8',
-    borderColor: '#CA8A04',
+    borderColor: '#EAB308',
     textColor: '#854D0E',
     onColor: '#1C1917'
   },
@@ -249,7 +249,7 @@ export const SALVATION_HISTORY_ERAS: SalvationHistoryEra[] = [
     keyMilestone: 'Incarnation, Last Supper, Crucifixion, and Resurrection of Jesus Christ',
     color: '#A17404',
     tint: '#FAF3D6',
-    borderColor: '#855E03',
+    borderColor: '#8A6508',
     textColor: '#785302',
     onColor: '#FFFFFF'
   },
@@ -261,11 +261,11 @@ export const SALVATION_HISTORY_ERAS: SalvationHistoryEra[] = [
     covenantMediator: 'The Apostles & the Holy Spirit',
     summary: 'Pentecost launches the Catholic Church to all nations; Apostolic letters unpack grace, sacraments, and charity; Revelation unveils the Lamb’s heavenly liturgy and New Jerusalem.',
     keyMilestone: 'Pentecost, universal mission to Rome, and the New Heaven and New Earth',
-    color: '#FFFFFF',
-    tint: '#FFFFFF',
-    borderColor: '#78716C',
-    textColor: '#3F3A34',
-    onColor: '#1C1917'
+    color: '#475569',
+    tint: '#F1F5F9',
+    borderColor: '#334155',
+    textColor: '#334155',
+    onColor: '#FFFFFF'
   }
 ];
 

@@ -17,7 +17,9 @@ export type ArtworkMedium =
   | 'Sculpture'
   | 'Architecture'
   | 'Artifact & Manuscript'
-  | 'Fresco & Mosaic';
+  | 'Fresco & Mosaic'
+  | 'Illustration (Botticelli Style)'
+  | 'Illustration (Caravaggio Style)';
 
 export interface BibleGuideBook {
   /** 1-based canonical Catholic order (1 = Genesis .. 73 = Revelation) */

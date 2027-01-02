@@ -802,15 +802,24 @@ export function getDivineOfficeHour(
 
   const saint = getSaintForDate(monthNum, dayNum);
   const gospelCitation = reading.gospel.citation || 'Holy Gospel';
-  const liturgicalDay = reading.liturgicalDay || 'Weekday in Ordinary Time';
+  const rawLiturgicalDay = (reading.liturgicalDay || 'Weekday in Ordinary Time').trim();
+  const dedupedDayParts = rawLiturgicalDay.includes(' / ')
+    ? rawLiturgicalDay
+        .split(' / ')
+        .map((p) => p.trim())
+        .filter(Boolean)
+        .filter((part, idx, arr) => arr.findIndex((p) => p.toLowerCase() === part.toLowerCase()) === idx)
+    : [rawLiturgicalDay];
+  const liturgicalDay = dedupedDayParts.join(' / ');
   const liturgicalRank = reading.liturgicalRank || 'Weekday';
   const { primaryLine: liturgicalPrimaryLine, secondaryLine: liturgicalSecondaryLine } = (() => {
     const trimmed = liturgicalDay.trim();
     if (trimmed.includes(' / ')) {
-      const [first, ...rest] = trimmed.split(' / ');
-      const secondary = rest.join(' / ').trim();
+      const [first, ...rest] = trimmed.split(' / ').map((p) => p.trim()).filter(Boolean);
+      const uniqueRest = rest.filter((p) => p.toLowerCase() !== first.toLowerCase());
+      const secondary = uniqueRest.join(' / ').trim();
       return {
-        primaryLine: first.trim(),
+        primaryLine: first,
         secondaryLine: secondary || undefined
       };
     }

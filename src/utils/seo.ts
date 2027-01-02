@@ -1,4 +1,5 @@
 import { ActiveTab } from '../components/Navigation';
+import { getSanctumLocation } from './sanctumNavigation';
 
 export const CANONICAL_SITE_URL = 'https://soul-sanctum.vercel.app';
 export const DEFAULT_OG_IMAGE = `${CANONICAL_SITE_URL}/images/sacred-art/eucharistic_adoration_altar.jpg`;
@@ -226,7 +227,12 @@ const VALID_TABS = new Set<string>(Object.keys(SEO_METADATA_BY_TAB));
 
 export function getInitialTabFromLocation(): ActiveTab {
   if (typeof window === 'undefined') return 'divine-office';
-  const rawSegment = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0] || '';
+  const loc = getSanctumLocation();
+  const tabParam = new URLSearchParams(loc.search).get('tab')?.trim();
+  if (tabParam && VALID_TABS.has(tabParam)) {
+    return tabParam as ActiveTab;
+  }
+  const rawSegment = loc.pathname.replace(/^\/+|\/+$/g, '').split('/')[0] || '';
   if (rawSegment === 'councils') {
     return 'church-history';
   }

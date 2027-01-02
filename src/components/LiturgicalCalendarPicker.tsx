@@ -189,7 +189,11 @@ function getSelectedCommemoration(
 
   // 3. Weekday or Sunday combined with a commemorated saint/feast via " / "
   if (rawTitle.includes(' / ')) {
-    const afterSlash = rawTitle.split(' / ').slice(1).join(' / ').trim();
+    const rawParts = rawTitle.split(' / ').map((p) => p.trim()).filter(Boolean);
+    const uniqueParts = rawParts.filter(
+      (part, idx) => rawParts.findIndex((p) => p.toLowerCase() === part.toLowerCase()) === idx
+    );
+    const afterSlash = (uniqueParts.length > 1 ? uniqueParts.slice(1) : uniqueParts).join(' / ').trim();
     const cleaned = stripLiturgicalPrefix(normalizeAllCapsTitle(afterSlash));
     if (cleaned) return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
   }

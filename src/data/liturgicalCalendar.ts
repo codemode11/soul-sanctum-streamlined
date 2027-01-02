@@ -3063,21 +3063,32 @@ export function getLiturgicalDayInfo(year: number, monthIndex0: number, day: num
           color = fixedEntry.color || 'white';
         }
       } else if (fixedEntry.rank === 'Memorial' || fixedEntry.rank === 'Optional Memorial') {
+        const normalizedTitle = title.trim().toLowerCase();
+        const normalizedFixed = fixedEntry.title.trim().toLowerCase();
+        const alreadyContainsFixed =
+          normalizedTitle === normalizedFixed || normalizedTitle.includes(normalizedFixed);
+
         if (dayOfWeekNum === 0) {
           // Sundays take precedence over Memorials, but we preserve the Saint note for awareness
-          if (fixedEntry.saintName) {
+          if (fixedEntry.saintName && !alreadyContainsFixed) {
             title = `${title} (Commemoration: ${fixedEntry.saintName})`;
           }
         } else if (season === 'Lent') {
           // During Lent, Memorials become Optional Commemorations and keep Violet vestments
-          title = `${title} / Commemoration of ${fixedEntry.saintName || fixedEntry.title.replace(/^(Optional )?Memorial of /, '')}`;
+          if (!alreadyContainsFixed) {
+            title = `${title} / Commemoration of ${fixedEntry.saintName || fixedEntry.title.replace(/^(Optional )?Memorial of /, '')}`;
+          }
           color = 'violet';
         } else if (season === 'Advent' && monthIndex0 === 11 && day >= 17) {
           // Dec 17-24 Late Advent weekdays keep Violet vestments
-          title = `${title} (${fixedEntry.saintName || fixedEntry.title})`;
+          if (!alreadyContainsFixed) {
+            title = `${title} (${fixedEntry.saintName || fixedEntry.title})`;
+          }
           color = 'violet';
         } else {
-          title = `${title} / ${fixedEntry.title}`;
+          if (!alreadyContainsFixed) {
+            title = `${title} / ${fixedEntry.title}`;
+          }
           rank = fixedEntry.rank;
           color = fixedEntry.color || color;
         }

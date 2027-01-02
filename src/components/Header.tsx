@@ -95,17 +95,20 @@ export const Header: React.FC<HeaderProps> = ({
   });
 
   const cleanLiturgicalTitle = liturgicalTitle.replace(/\s*\(Blessed Virgin Mary on Saturday\)/gi, '').trim();
-  const hasMemorialSplit = cleanLiturgicalTitle.includes(' / ');
+  const splitParts = cleanLiturgicalTitle.includes(' / ')
+    ? cleanLiturgicalTitle.split(' / ').map((p) => p.trim()).filter(Boolean)
+    : [cleanLiturgicalTitle];
+  const uniqueTitleParts = splitParts.filter(
+    (part, idx) => splitParts.findIndex((p) => p.toLowerCase() === part.toLowerCase()) === idx
+  );
   const isChristTheKingTitle = /^solemnity of our lord jesus christ,\s*king of the universe$/i.test(cleanLiturgicalTitle);
   const mainTitlePart = isChristTheKingTitle
     ? 'Solemnity of Our Lord Jesus Christ'
-    : hasMemorialSplit
-      ? cleanLiturgicalTitle.split(' / ')[0]
-      : cleanLiturgicalTitle;
+    : uniqueTitleParts[0] || cleanLiturgicalTitle;
   const memorialPart = isChristTheKingTitle
     ? 'King of the Universe'
-    : hasMemorialSplit
-      ? cleanLiturgicalTitle.split(' / ')[1]
+    : uniqueTitleParts.length > 1
+      ? uniqueTitleParts.slice(1).join(' / ')
       : null;
 
   const activeImg =
